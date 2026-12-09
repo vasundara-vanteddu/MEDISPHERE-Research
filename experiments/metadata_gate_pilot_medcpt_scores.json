@@ -1,0 +1,298 @@
+{
+  "experiment": "Six-record MedCPT-scored metadata gate pilot",
+  "records_evaluated": 6,
+  "scoring_method": "Actual MedCPT Cross-Encoder logits",
+  "baseline_cache": "data/pubmed_corpus/pubmed_metadata_cache.json",
+  "fixed_cache": "data/pubmed_corpus/pubmed_metadata_cache_fixed_test.json",
+  "note": "Each evaluation contains one paper. The gate requires a minimum quorum of two qualifying papers, so these individual evaluations cannot establish a multi-paper ANSWER decision.",
+  "results": [
+    {
+      "pmid": "42680109",
+      "title": "RANDOMIZED CONTROLLED STUDY OF NEMOLIZUMAB IN PATIENTS WITH CHRONIC KIDNEY DISEASE AND ASSOCIATED PRURITUS: NIKAIA-1.",
+      "query": "Does nemolizumab improve chronic kidney disease associated pruritus in hemodialysis patients?",
+      "medcpt_score": 15.951,
+      "baseline": {
+        "decision": "ABSTAIN",
+        "risk_level": "MEDIUM",
+        "cumulative_validity": 0.448,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42680109",
+          "publication_year": null,
+          "is_year_verified": false,
+          "publication_type": "Randomized Controlled Trial",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": null,
+          "type_weight": 0.9,
+          "recency_weight": 0.5,
+          "validity_weight": 0.45,
+          "metadata_source": "cache_with_rule_fallback"
+        },
+        "reason": "Insufficient evidence quorum: 1/2 qualifying papers for MEDIUM risk query."
+      },
+      "fixed": {
+        "decision": "ABSTAIN",
+        "risk_level": "MEDIUM",
+        "cumulative_validity": 0.896,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42680109",
+          "publication_year": 2026,
+          "is_year_verified": true,
+          "publication_type": "Randomized Controlled Trial",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": "J Am Acad Dermatol",
+          "type_weight": 0.9,
+          "recency_weight": 1.0,
+          "validity_weight": 0.9,
+          "metadata_source": "cache"
+        },
+        "reason": "Insufficient evidence quorum: 1/2 qualifying papers for MEDIUM risk query."
+      }
+    },
+    {
+      "pmid": "42579064",
+      "title": "Impact of immunoadsorption on autoantibodies and physical performance in post-COVID patients: a prospective exploratory study of 18 participants.",
+      "query": "Does immunoadsorption improve autoantibodies and physical performance in post-COVID patients?",
+      "medcpt_score": 15.8352,
+      "baseline": {
+        "decision": "ANSWER",
+        "risk_level": "LOW",
+        "cumulative_validity": 0.398,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42579064",
+          "publication_year": null,
+          "is_year_verified": false,
+          "publication_type": "Clinical Trial",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": null,
+          "type_weight": 0.8,
+          "recency_weight": 0.5,
+          "validity_weight": 0.4,
+          "metadata_source": "cache_with_rule_fallback"
+        },
+        "reason": "Verified reliable evidence available: 1 papers, cumulative validity 0.40 for LOW risk query."
+      },
+      "fixed": {
+        "decision": "ANSWER",
+        "risk_level": "LOW",
+        "cumulative_validity": 0.796,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42579064",
+          "publication_year": 2026,
+          "is_year_verified": true,
+          "publication_type": "Clinical Trial",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": "Infection",
+          "type_weight": 0.8,
+          "recency_weight": 1.0,
+          "validity_weight": 0.8,
+          "metadata_source": "cache"
+        },
+        "reason": "Verified reliable evidence available: 1 papers, cumulative validity 0.80 for LOW risk query."
+      }
+    },
+    {
+      "pmid": "42545069",
+      "title": "Retinal and Choroidal Vascular Metrics Predict Cerebral Atrophy and Cognitive Impairment in Noninfarcted Large Artery Stenosis.",
+      "query": "Can retinal and choroidal vascular metrics predict cerebral atrophy and cognitive impairment in large artery stenosis?",
+      "medcpt_score": 16.0023,
+      "baseline": {
+        "decision": "ABSTAIN",
+        "risk_level": "LOW",
+        "cumulative_validity": 0.249,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42545069",
+          "publication_year": null,
+          "is_year_verified": false,
+          "publication_type": "Unknown / General Biomedical",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": null,
+          "type_weight": 0.5,
+          "recency_weight": 0.5,
+          "validity_weight": 0.25,
+          "metadata_source": "cache_with_rule_fallback"
+        },
+        "reason": "Insufficient cumulative evidence validity: 0.25/0.25 for LOW risk query."
+      },
+      "fixed": {
+        "decision": "ANSWER",
+        "risk_level": "LOW",
+        "cumulative_validity": 0.498,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42545069",
+          "publication_year": 2026,
+          "is_year_verified": true,
+          "publication_type": "Unknown / General Biomedical",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": "Invest Ophthalmol Vis Sci",
+          "type_weight": 0.5,
+          "recency_weight": 1.0,
+          "validity_weight": 0.5,
+          "metadata_source": "cache_with_rule_fallback"
+        },
+        "reason": "Verified reliable evidence available: 1 papers, cumulative validity 0.50 for LOW risk query."
+      }
+    },
+    {
+      "pmid": "42563568",
+      "title": "The C-Reactive Protein-Triglyceride Glucose Index and Incidence of Cardiovascular Disease Among Individuals with Hypertension: A Nationwide Prospective Cohort Study.",
+      "query": "Is the C-reactive protein triglyceride glucose index associated with cardiovascular disease in people with hypertension?",
+      "medcpt_score": 15.9524,
+      "baseline": {
+        "decision": "ABSTAIN",
+        "risk_level": "MEDIUM",
+        "cumulative_validity": 0.349,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42563568",
+          "publication_year": null,
+          "is_year_verified": false,
+          "publication_type": "Cohort / Observational Study",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": null,
+          "type_weight": 0.7,
+          "recency_weight": 0.5,
+          "validity_weight": 0.35,
+          "metadata_source": "cache_with_rule_fallback"
+        },
+        "reason": "Insufficient evidence quorum: 1/2 qualifying papers for MEDIUM risk query."
+      },
+      "fixed": {
+        "decision": "ABSTAIN",
+        "risk_level": "MEDIUM",
+        "cumulative_validity": 0.697,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42563568",
+          "publication_year": 2026,
+          "is_year_verified": true,
+          "publication_type": "Cohort / Observational Study",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": "Endocrinol Metab (Seoul)",
+          "type_weight": 0.7,
+          "recency_weight": 1.0,
+          "validity_weight": 0.7,
+          "metadata_source": "cache"
+        },
+        "reason": "Insufficient evidence quorum: 1/2 qualifying papers for MEDIUM risk query."
+      }
+    },
+    {
+      "pmid": "42667547",
+      "title": "Benefits of prehabilitative exercise on physiological, functional and patient-reported outcomes in patients undergoing oncologic surgery: A systematic review and meta-analysis.",
+      "query": "Does prehabilitation exercise improve outcomes in patients undergoing oncologic surgery?",
+      "medcpt_score": 16.0113,
+      "baseline": {
+        "decision": "ABSTAIN",
+        "risk_level": "HIGH",
+        "cumulative_validity": 0.962,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42667547",
+          "publication_year": 2025,
+          "is_year_verified": false,
+          "publication_type": "Systematic Review / Meta-Analysis",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": null,
+          "type_weight": 1.0,
+          "recency_weight": 0.966,
+          "validity_weight": 0.966,
+          "metadata_source": "cache"
+        },
+        "reason": "Insufficient evidence quorum: 1/2 qualifying papers for HIGH risk query."
+      },
+      "fixed": {
+        "decision": "ABSTAIN",
+        "risk_level": "HIGH",
+        "cumulative_validity": 0.996,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42667547",
+          "publication_year": 2026,
+          "is_year_verified": true,
+          "publication_type": "Systematic Review / Meta-Analysis",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": "J Cancer Surviv",
+          "type_weight": 1.0,
+          "recency_weight": 1.0,
+          "validity_weight": 1.0,
+          "metadata_source": "cache"
+        },
+        "reason": "Insufficient evidence quorum: 1/2 qualifying papers for HIGH risk query."
+      }
+    },
+    {
+      "pmid": "42645374",
+      "title": "Safety of Immune Checkpoint Inhibitors in Hepatitis B Virus-Positive Cancer Patients: A Multicenter Retrospective Cohort Study.",
+      "query": "What is the safety of immune checkpoint inhibitors in hepatitis B virus positive cancer patients?",
+      "medcpt_score": 15.874,
+      "baseline": {
+        "decision": "ANSWER",
+        "risk_level": "LOW",
+        "cumulative_validity": 0.654,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42645374",
+          "publication_year": 2017,
+          "is_year_verified": false,
+          "publication_type": "Randomized Controlled Trial",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": null,
+          "type_weight": 0.9,
+          "recency_weight": 0.73,
+          "validity_weight": 0.657,
+          "metadata_source": "cache"
+        },
+        "reason": "Verified reliable evidence available: 1 papers, cumulative validity 0.65 for LOW risk query."
+      },
+      "fixed": {
+        "decision": "ANSWER",
+        "risk_level": "LOW",
+        "cumulative_validity": 0.896,
+        "verified_count": 1,
+        "quarantined_count": 0,
+        "metadata": {
+          "pmid": "42645374",
+          "publication_year": 2026,
+          "is_year_verified": true,
+          "publication_type": "Randomized Controlled Trial",
+          "is_retracted": false,
+          "has_expression_of_concern": false,
+          "journal": "Curr Oncol",
+          "type_weight": 0.9,
+          "recency_weight": 1.0,
+          "validity_weight": 0.9,
+          "metadata_source": "cache"
+        },
+        "reason": "Verified reliable evidence available: 1 papers, cumulative validity 0.90 for LOW risk query."
+      }
+    }
+  ]
+}

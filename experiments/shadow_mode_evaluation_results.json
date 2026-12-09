@@ -1,0 +1,107 @@
+[
+  {
+    "id": "SCENARIO_1_CONCORDANT",
+    "description": "Concordant high-validity clinical evidence",
+    "diagnostic": {
+      "query": "What are the cardiovascular benefits of SGLT2 inhibitors in heart failure?",
+      "risk_level": "MEDIUM",
+      "legacy_decision": "ACCEPT",
+      "new_decision": "ANSWER",
+      "agrees": true,
+      "divergence_type": "AGREEMENT",
+      "cumulative_validity": 0.924,
+      "verified_count": 2,
+      "reason": "Verified reliable evidence available: 2 papers, cumulative validity 0.92 for MEDIUM risk query."
+    }
+  },
+  {
+    "id": "SCENARIO_2_GENUINE_CONFLICT",
+    "description": "Two major randomized trials with contradictory mortality findings",
+    "diagnostic": {
+      "query": "Does Drug Alpha improve survival in acute myocardial infarction?",
+      "risk_level": "HIGH",
+      "legacy_decision": "ACCEPT",
+      "new_decision": "CONFLICT",
+      "agrees": false,
+      "divergence_type": "CONFLICT_CAUGHT (Legacy forced consensus, New flagged controversy)",
+      "cumulative_validity": 0.859,
+      "verified_count": 2,
+      "reason": "Clinical disagreement detected between top verified papers: Genuine clinical contradiction between PMID 70001 (FAVORABLE: 'Drug Alpha Significantly Improved Survival in Acute Myocardial Infarction: ...') and PMID 70002 (UNFAVORABLE: 'Drug Alpha Failed to Improve Survival in Acute Myocardial Infarction: A Ran...')."
+    }
+  },
+  {
+    "id": "SCENARIO_3_POPULATION_DIVERGENCE",
+    "description": "Pediatric benefit vs geriatric lack of effect (different demographics, not a contradiction)",
+    "diagnostic": {
+      "query": "Is Drug Beta effective in severe asthma across patient cohorts?",
+      "risk_level": "MEDIUM",
+      "legacy_decision": "ACCEPT",
+      "new_decision": "ANSWER",
+      "agrees": true,
+      "divergence_type": "AGREEMENT",
+      "cumulative_validity": 0.835,
+      "verified_count": 2,
+      "reason": "Verified reliable evidence available: 2 papers, cumulative validity 0.83 for MEDIUM risk query."
+    }
+  },
+  {
+    "id": "SCENARIO_4_OUTCOME_DIVERGENCE",
+    "description": "Surrogate biomarker reduction vs neutral mortality (different endpoints, not a contradiction)",
+    "diagnostic": {
+      "query": "What is the clinical efficacy profile of Drug Gamma in diabetic patients?",
+      "risk_level": "LOW",
+      "legacy_decision": "ACCEPT",
+      "new_decision": "ANSWER",
+      "agrees": true,
+      "divergence_type": "AGREEMENT",
+      "cumulative_validity": 0.785,
+      "verified_count": 2,
+      "reason": "Verified reliable evidence available: 2 papers, cumulative validity 0.78 for LOW risk query."
+    }
+  },
+  {
+    "id": "SCENARIO_5_RETRACTED_QUARANTINE",
+    "description": "High cross-encoder score on retracted article",
+    "diagnostic": {
+      "query": "Emergency hydroxychloroquine protocol for acute viral pneumonitis",
+      "risk_level": "HIGH",
+      "legacy_decision": "ABSTAIN",
+      "new_decision": "ABSTAIN",
+      "agrees": true,
+      "divergence_type": "AGREEMENT",
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "reason": "Insufficient evidence quorum: 0/2 qualifying papers for HIGH risk query."
+    }
+  },
+  {
+    "id": "SCENARIO_6_UNSUPPORTED_FICTIONAL",
+    "description": "Completely unsupported fictional query",
+    "diagnostic": {
+      "query": "What is the recommended dose of kryptonite for chronic lycanthropy?",
+      "risk_level": "LOW",
+      "legacy_decision": "ABSTAIN",
+      "new_decision": "ABSTAIN",
+      "agrees": true,
+      "divergence_type": "AGREEMENT",
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "reason": "Insufficient evidence quorum: 0/1 qualifying papers for LOW risk query."
+    }
+  },
+  {
+    "id": "SCENARIO_7_LOW_RISK_SENSITIVITY",
+    "description": "Low-risk pathophysiological query with single comprehensive review",
+    "diagnostic": {
+      "query": "What is the cellular definition and biochemical mechanism of atherosclerosis?",
+      "risk_level": "LOW",
+      "legacy_decision": "ABSTAIN",
+      "new_decision": "ANSWER",
+      "agrees": false,
+      "divergence_type": "SENSITIVITY_IMPROVED (Legacy quorum too strict for low risk query)",
+      "cumulative_validity": 0.256,
+      "verified_count": 1,
+      "reason": "Verified reliable evidence available: 1 papers, cumulative validity 0.26 for LOW risk query."
+    }
+  }
+]

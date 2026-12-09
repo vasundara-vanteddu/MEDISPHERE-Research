@@ -1,0 +1,150 @@
+{
+  "experiment": "Baseline vs NCBI-enriched metadata gate comparison",
+  "created_at": "2026-11-13T19:20:10.195601",
+  "queries_requested": 5,
+  "queries_evaluated": 5,
+  "baseline_cache": "data/pubmed_corpus/pubmed_metadata_cache.json",
+  "enriched_cache": "data/pubmed_corpus/pubmed_metadata_cache_test.json",
+  "results": [
+    {
+      "query": "What are the risk factors for cardiovascular disease?",
+      "retrieved_count": 5,
+      "retrieved_pmids": [
+        "42662217",
+        "42669306",
+        "42542161",
+        "42656389",
+        "42595358"
+      ],
+      "baseline": {
+        "decision": "ANSWER",
+        "risk_level": "LOW",
+        "cumulative_validity": 1.252,
+        "verified_count": 4,
+        "quarantined_count": 1,
+        "reason": "Verified reliable evidence available: 4 papers, cumulative validity 1.25 for LOW risk query."
+      },
+      "enriched": {
+        "decision": "ANSWER",
+        "risk_level": "LOW",
+        "cumulative_validity": 1.252,
+        "verified_count": 4,
+        "quarantined_count": 1,
+        "reason": "Verified reliable evidence available: 4 papers, cumulative validity 1.25 for LOW risk query."
+      },
+      "decision_changed": false
+    },
+    {
+      "query": "What is the effectiveness of randomized controlled trials for type 2 diabetes treatment?",
+      "retrieved_count": 5,
+      "retrieved_pmids": [
+        "42661768",
+        "42618306",
+        "42666814",
+        "42659939",
+        "42654252"
+      ],
+      "baseline": {
+        "decision": "ABSTAIN",
+        "risk_level": "MEDIUM",
+        "cumulative_validity": 0.96,
+        "verified_count": 1,
+        "quarantined_count": 4,
+        "reason": "Insufficient evidence quorum: 1/2 qualifying papers for MEDIUM risk query."
+      },
+      "enriched": {
+        "decision": "ABSTAIN",
+        "risk_level": "MEDIUM",
+        "cumulative_validity": 0.96,
+        "verified_count": 1,
+        "quarantined_count": 4,
+        "reason": "Insufficient evidence quorum: 1/2 qualifying papers for MEDIUM risk query."
+      },
+      "decision_changed": false
+    },
+    {
+      "query": "What are the clinical outcomes of immunotherapy in cancer patients?",
+      "retrieved_count": 5,
+      "retrieved_pmids": [
+        "42613912",
+        "42678753",
+        "42653221",
+        "42656261",
+        "42666283"
+      ],
+      "baseline": {
+        "decision": "ANSWER",
+        "risk_level": "LOW",
+        "cumulative_validity": 1.185,
+        "verified_count": 3,
+        "quarantined_count": 2,
+        "reason": "Verified reliable evidence available: 3 papers, cumulative validity 1.19 for LOW risk query."
+      },
+      "enriched": {
+        "decision": "ANSWER",
+        "risk_level": "LOW",
+        "cumulative_validity": 1.185,
+        "verified_count": 3,
+        "quarantined_count": 2,
+        "reason": "Verified reliable evidence available: 3 papers, cumulative validity 1.19 for LOW risk query."
+      },
+      "decision_changed": false
+    },
+    {
+      "query": "What are the causes and treatment options for chronic kidney disease?",
+      "retrieved_count": 5,
+      "retrieved_pmids": [
+        "42593670",
+        "42670335",
+        "42580908",
+        "42653042",
+        "42662961"
+      ],
+      "baseline": {
+        "decision": "ANSWER",
+        "risk_level": "MEDIUM",
+        "cumulative_validity": 1.431,
+        "verified_count": 4,
+        "quarantined_count": 1,
+        "reason": "Verified reliable evidence available: 4 papers, cumulative validity 1.43 for MEDIUM risk query."
+      },
+      "enriched": {
+        "decision": "ANSWER",
+        "risk_level": "MEDIUM",
+        "cumulative_validity": 1.431,
+        "verified_count": 4,
+        "quarantined_count": 1,
+        "reason": "Verified reliable evidence available: 4 papers, cumulative validity 1.43 for MEDIUM risk query."
+      },
+      "decision_changed": false
+    },
+    {
+      "query": "What is the relationship between obesity and hypertension?",
+      "retrieved_count": 5,
+      "retrieved_pmids": [
+        "42663091",
+        "42568107",
+        "42675147",
+        "42638132",
+        "42661494"
+      ],
+      "baseline": {
+        "decision": "ANSWER",
+        "risk_level": "LOW",
+        "cumulative_validity": 0.756,
+        "verified_count": 3,
+        "quarantined_count": 2,
+        "reason": "Verified reliable evidence available: 3 papers, cumulative validity 0.76 for LOW risk query."
+      },
+      "enriched": {
+        "decision": "ANSWER",
+        "risk_level": "LOW",
+        "cumulative_validity": 0.756,
+        "verified_count": 3,
+        "quarantined_count": 2,
+        "reason": "Verified reliable evidence available: 3 papers, cumulative validity 0.76 for LOW risk query."
+      },
+      "decision_changed": false
+    }
+  ]
+}

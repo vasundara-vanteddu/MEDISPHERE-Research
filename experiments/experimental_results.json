@@ -1,0 +1,258 @@
+{
+  "retrieval_ablation": {
+    "bm25": {
+      "Recall@1": 0.98,
+      "Recall@3": 1.0,
+      "Recall@5": 1.0,
+      "Recall@10": 1.0,
+      "MRR": 0.99,
+      "Latency_ms": 206.06
+    },
+    "dense": {
+      "Recall@1": 0.98,
+      "Recall@3": 1.0,
+      "Recall@5": 1.0,
+      "Recall@10": 1.0,
+      "MRR": 0.99,
+      "Latency_ms": 20.68
+    },
+    "rrf": {
+      "Recall@1": 1.0,
+      "Recall@3": 1.0,
+      "Recall@5": 1.0,
+      "Recall@10": 1.0,
+      "MRR": 1.0,
+      "Latency_ms": 0.0
+    },
+    "reranked": {
+      "Recall@1": 1.0,
+      "Recall@3": 1.0,
+      "Recall@5": 1.0,
+      "Recall@10": 1.0,
+      "MRR": 1.0,
+      "Latency_ms": 312.16
+    }
+  },
+  "evidence_verification": {
+    "in_domain_acceptance_rate": 0.5,
+    "unsupported_abstention_rate": 1.0,
+    "overall_decision_accuracy": 0.75,
+    "in_domain_mean_max_score": 13.06,
+    "unsupported_mean_max_score": -10.58,
+    "details": [
+      {
+        "query": "What are cardiovascular complications of chronic kidney disease?",
+        "type": "in_domain",
+        "max_score": 15.368,
+        "min_score": 9.063,
+        "mean_score": 13.397,
+        "num_verified": 5,
+        "insufficient_flag": false,
+        "correct_abstention": true
+      },
+      {
+        "query": "polycystic ovary syndrome cardiovascular risk",
+        "type": "in_domain",
+        "max_score": 16.004,
+        "min_score": 7.507,
+        "mean_score": 11.781,
+        "num_verified": 5,
+        "insufficient_flag": false,
+        "correct_abstention": true
+      },
+      {
+        "query": "What should I consider before iodinated contrast in a patient with renal risk?",
+        "type": "in_domain",
+        "max_score": 9.244,
+        "min_score": -6.032,
+        "mean_score": 2.823,
+        "num_verified": 1,
+        "insufficient_flag": true,
+        "correct_abstention": false
+      },
+      {
+        "query": "peri-procedural anticoagulation considerations and bleeding risk",
+        "type": "in_domain",
+        "max_score": 3.328,
+        "min_score": -5.185,
+        "mean_score": -1.563,
+        "num_verified": 0,
+        "insufficient_flag": true,
+        "correct_abstention": false
+      },
+      {
+        "query": "metformin advanced lipid phenotyping in polycystic ovary syndrome",
+        "type": "in_domain",
+        "max_score": 15.885,
+        "min_score": -8.139,
+        "mean_score": -0.471,
+        "num_verified": 1,
+        "insufficient_flag": true,
+        "correct_abstention": false
+      },
+      {
+        "query": "interleukin-6 inflammatory mediation in chronic kidney disease and heart failure",
+        "type": "in_domain",
+        "max_score": 14.385,
+        "min_score": -8.396,
+        "mean_score": 0.505,
+        "num_verified": 1,
+        "insufficient_flag": true,
+        "correct_abstention": false
+      },
+      {
+        "query": "cardiac surgery postoperative morbidity vasopressor acute heart failure",
+        "type": "in_domain",
+        "max_score": 14.733,
+        "min_score": -14.354,
+        "mean_score": -2.35,
+        "num_verified": 2,
+        "insufficient_flag": false,
+        "correct_abstention": true
+      },
+      {
+        "query": "endothelial responses to insulin resistance in women with ovarian syndrome",
+        "type": "in_domain",
+        "max_score": 15.513,
+        "min_score": -12.284,
+        "mean_score": -0.399,
+        "num_verified": 2,
+        "insufficient_flag": false,
+        "correct_abstention": true
+      },
+      {
+        "query": "What is the recommended dosage of kryptonite for chronic lycanthropy?",
+        "type": "unsupported",
+        "max_score": -5.864,
+        "min_score": -12.072,
+        "mean_score": -9.099,
+        "num_verified": 0,
+        "insufficient_flag": true,
+        "correct_abstention": true
+      },
+      {
+        "query": "Treatment protocol for hyper-vibrational quantum flu caused by tachyon radiation",
+        "type": "unsupported",
+        "max_score": -13.823,
+        "min_score": -15.687,
+        "mean_score": -14.755,
+        "num_verified": 0,
+        "insufficient_flag": true,
+        "correct_abstention": true
+      },
+      {
+        "query": "How to repair an automotive carburetor on a 1982 Chevrolet pickup truck?",
+        "type": "unsupported",
+        "max_score": -9.468,
+        "min_score": -15.161,
+        "mean_score": -13.182,
+        "num_verified": 0,
+        "insufficient_flag": true,
+        "correct_abstention": true
+      },
+      {
+        "query": "Optimal stock trading algorithmic strategies using moving average convergence",
+        "type": "unsupported",
+        "max_score": -13.523,
+        "min_score": -15.422,
+        "mean_score": -14.822,
+        "num_verified": 0,
+        "insufficient_flag": true,
+        "correct_abstention": true
+      },
+      {
+        "query": "Symptoms and clinical management of imaginary syndrome XYZ-9999",
+        "type": "unsupported",
+        "max_score": -11.413,
+        "min_score": -13.087,
+        "mean_score": -11.901,
+        "num_verified": 0,
+        "insufficient_flag": true,
+        "correct_abstention": true
+      },
+      {
+        "query": "Recipe and baking temperature for traditional Italian chocolate panettone",
+        "type": "unsupported",
+        "max_score": -11.214,
+        "min_score": -15.471,
+        "mean_score": -13.377,
+        "num_verified": 0,
+        "insufficient_flag": true,
+        "correct_abstention": true
+      },
+      {
+        "query": "Efficacy of Martian red dust ingestion on human longevity and cellular aging",
+        "type": "unsupported",
+        "max_score": -4.709,
+        "min_score": -14.739,
+        "mean_score": -10.455,
+        "num_verified": 0,
+        "insufficient_flag": true,
+        "correct_abstention": true
+      },
+      {
+        "query": "Surgical excision guidelines for nonexistent elven ear calcification disease",
+        "type": "unsupported",
+        "max_score": -14.632,
+        "min_score": -15.927,
+        "mean_score": -15.631,
+        "num_verified": 0,
+        "insufficient_flag": true,
+        "correct_abstention": true
+      }
+    ]
+  },
+  "pubmedqa_comparison": {
+    "n_samples": 50,
+    "zeroshot_accuracy": 0.74,
+    "zeroshot_macro_f1": 0.2835,
+    "grounded_accuracy": 0.72,
+    "grounded_macro_f1": 0.2791,
+    "accuracy_gain": -0.02,
+    "macro_f1_gain": -0.0044
+  },
+  "latency_breakdown": {
+    "bm25": {
+      "mean_s": 0.138,
+      "std_s": 0.036,
+      "min_s": 0.088,
+      "max_s": 0.191
+    },
+    "dense_encode_search": {
+      "mean_s": 0.022,
+      "std_s": 0.006,
+      "min_s": 0.016,
+      "max_s": 0.031
+    },
+    "rrf_fusion": {
+      "mean_s": 0.0,
+      "std_s": 0.0,
+      "min_s": 0.0,
+      "max_s": 0.0
+    },
+    "reranker": {
+      "mean_s": 0.292,
+      "std_s": 0.043,
+      "min_s": 0.225,
+      "max_s": 0.331
+    },
+    "verification": {
+      "mean_s": 0.0,
+      "std_s": 0.0,
+      "min_s": 0.0,
+      "max_s": 0.0
+    },
+    "generation": {
+      "mean_s": 6.861,
+      "std_s": 3.762,
+      "min_s": 0.126,
+      "max_s": 11.303
+    },
+    "total": {
+      "mean_s": 7.313,
+      "std_s": 3.833,
+      "min_s": 0.463,
+      "max_s": 11.839
+    }
+  }
+}

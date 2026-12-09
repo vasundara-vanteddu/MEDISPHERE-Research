@@ -1,0 +1,69 @@
+﻿# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# ==============================
+# Node / Next.js / TypeScript
+# ==============================
+node_modules/
+.next/
+out/
+tsconfig.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# ==============================
+# Large Corpora, Indexes & Models
+# ==============================
+data/
+artifacts/
+*.pkl
+*.bin
+*.faiss
+*.gguf
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.parquet
+
+# ==============================
+# Patient Data & Databases
+# ==============================
+patient_data/*.db
+patient_data/*.sqlite*
+*.db
+*.sqlite
+*.sqlite3
+
+# ==============================
+# Backups, IDE & OS Temporary Files
+# ==============================
+backup_*/
+backup_before_stage1/
+backup_stage3/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,135 @@
+{
+  "experiment": "Six-record metadata validity comparison",
+  "records_compared": 6,
+  "validity_changes": 6,
+  "baseline_cache": "data/pubmed_corpus/pubmed_metadata_cache.json",
+  "fixed_cache": "data/pubmed_corpus/pubmed_metadata_cache_fixed_test.json",
+  "results": [
+    {
+      "pmid": "42680109",
+      "title": "RANDOMIZED CONTROLLED STUDY OF NEMOLIZUMAB IN PATIENTS WITH CHRONIC KIDNEY DISEASE AND ASSOCIATED PRURITUS: NIKAIA-1.",
+      "baseline": {
+        "publication_type": "Randomized Controlled Trial",
+        "publication_year": null,
+        "type_weight": 0.9,
+        "recency_weight": 0.5,
+        "validity_weight": 0.45,
+        "metadata_source": "cache_with_rule_fallback"
+      },
+      "fixed": {
+        "publication_type": "Randomized Controlled Trial",
+        "publication_year": 2026,
+        "type_weight": 0.9,
+        "recency_weight": 1.0,
+        "validity_weight": 0.9,
+        "metadata_source": "cache"
+      },
+      "validity_changed": true
+    },
+    {
+      "pmid": "42579064",
+      "title": "Impact of immunoadsorption on autoantibodies and physical performance in post-COVID patients: a prospective exploratory study of 18 participants.",
+      "baseline": {
+        "publication_type": "Clinical Trial",
+        "publication_year": null,
+        "type_weight": 0.8,
+        "recency_weight": 0.5,
+        "validity_weight": 0.4,
+        "metadata_source": "cache_with_rule_fallback"
+      },
+      "fixed": {
+        "publication_type": "Clinical Trial",
+        "publication_year": 2026,
+        "type_weight": 0.8,
+        "recency_weight": 1.0,
+        "validity_weight": 0.8,
+        "metadata_source": "cache"
+      },
+      "validity_changed": true
+    },
+    {
+      "pmid": "42545069",
+      "title": "Retinal and Choroidal Vascular Metrics Predict Cerebral Atrophy and Cognitive Impairment in Noninfarcted Large Artery Stenosis.",
+      "baseline": {
+        "publication_type": "Unknown / General Biomedical",
+        "publication_year": null,
+        "type_weight": 0.5,
+        "recency_weight": 0.5,
+        "validity_weight": 0.25,
+        "metadata_source": "cache_with_rule_fallback"
+      },
+      "fixed": {
+        "publication_type": "Unknown / General Biomedical",
+        "publication_year": 2026,
+        "type_weight": 0.5,
+        "recency_weight": 1.0,
+        "validity_weight": 0.5,
+        "metadata_source": "cache_with_rule_fallback"
+      },
+      "validity_changed": true
+    },
+    {
+      "pmid": "42563568",
+      "title": "The C-Reactive Protein-Triglyceride Glucose Index and Incidence of Cardiovascular Disease Among Individuals with Hypertension: A Nationwide Prospective Cohort Study.",
+      "baseline": {
+        "publication_type": "Cohort / Observational Study",
+        "publication_year": null,
+        "type_weight": 0.7,
+        "recency_weight": 0.5,
+        "validity_weight": 0.35,
+        "metadata_source": "cache_with_rule_fallback"
+      },
+      "fixed": {
+        "publication_type": "Cohort / Observational Study",
+        "publication_year": 2026,
+        "type_weight": 0.7,
+        "recency_weight": 1.0,
+        "validity_weight": 0.7,
+        "metadata_source": "cache"
+      },
+      "validity_changed": true
+    },
+    {
+      "pmid": "42667547",
+      "title": "Benefits of prehabilitative exercise on physiological, functional and patient-reported outcomes in patients undergoing oncologic surgery: A systematic review and meta-analysis.",
+      "baseline": {
+        "publication_type": "Systematic Review / Meta-Analysis",
+        "publication_year": 2025,
+        "type_weight": 1.0,
+        "recency_weight": 0.966,
+        "validity_weight": 0.966,
+        "metadata_source": "cache"
+      },
+      "fixed": {
+        "publication_type": "Systematic Review / Meta-Analysis",
+        "publication_year": 2026,
+        "type_weight": 1.0,
+        "recency_weight": 1.0,
+        "validity_weight": 1.0,
+        "metadata_source": "cache"
+      },
+      "validity_changed": true
+    },
+    {
+      "pmid": "42645374",
+      "title": "Safety of Immune Checkpoint Inhibitors in Hepatitis B Virus-Positive Cancer Patients: A Multicenter Retrospective Cohort Study.",
+      "baseline": {
+        "publication_type": "Randomized Controlled Trial",
+        "publication_year": 2017,
+        "type_weight": 0.9,
+        "recency_weight": 0.73,
+        "validity_weight": 0.657,
+        "metadata_source": "cache"
+      },
+      "fixed": {
+        "publication_type": "Randomized Controlled Trial",
+        "publication_year": 2026,
+        "type_weight": 0.9,
+        "recency_weight": 1.0,
+        "validity_weight": 0.9,
+        "metadata_source": "cache"
+      },
+      "validity_changed": true
+    }
+  ]
+}

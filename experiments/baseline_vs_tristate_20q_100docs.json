@@ -1,0 +1,609 @@
+{
+  "experiment": "Legacy Binary Gate vs Improved Tri-State Gate",
+  "created_at": "2026-11-13T23:38:13.017342",
+  "dataset": "relevance_threshold_100_doc_labels_batch5.csv",
+  "total_queries": 20,
+  "total_documents": 100,
+  "legacy_threshold": 5.0,
+  "legacy_minimum_evidence": 2,
+  "legacy_decisions": {
+    "ACCEPT": 16,
+    "ABSTAIN": 4
+  },
+  "improved_decisions": {
+    "ANSWER": 15,
+    "ABSTAIN": 5
+  },
+  "decision_agreements": 17,
+  "decision_disagreements": 3,
+  "agreement_percentage": 85.0,
+  "legacy_accepted_documents_total": 68,
+  "improved_verified_documents_total": 53,
+  "improved_quarantined_documents_total": 47,
+  "relevance_label_distribution": {
+    "Relevant": 45,
+    "Partially Relevant": 51,
+    "Irrelevant": 4
+  },
+  "interpretation_note": "This is a controlled gate-behavior comparison, not a clinical accuracy evaluation. Relevance labels were not used by either gate.",
+  "results": [
+    {
+      "query_id": "1",
+      "query": "What are the risk factors for cardiovascular disease?",
+      "document_count": 5,
+      "risk_level": "LOW",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 5,
+        "accepted_pmids": [
+          "42662217",
+          "42669306",
+          "42542161",
+          "42656389",
+          "42595358"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 4,
+        "quarantined_document_count": 1,
+        "cumulative_validity": 1.252,
+        "verified_pmids": [
+          "42662217",
+          "42669306",
+          "42542161",
+          "42595358"
+        ],
+        "reason": "Verified reliable evidence available: 4 papers, cumulative validity 1.25 for LOW risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "2",
+      "query": "Which treatments are effective for type 2 diabetes?",
+      "document_count": 5,
+      "risk_level": "MEDIUM",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 2,
+        "accepted_pmids": [
+          "42641257",
+          "42661768"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 2,
+        "quarantined_document_count": 3,
+        "cumulative_validity": 1.304,
+        "verified_pmids": [
+          "42641257",
+          "42661768"
+        ],
+        "reason": "Verified reliable evidence available: 2 papers, cumulative validity 1.30 for MEDIUM risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "3",
+      "query": "What are the clinical outcomes of cancer immunotherapy?",
+      "document_count": 5,
+      "risk_level": "MEDIUM",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 4,
+        "accepted_pmids": [
+          "42646699",
+          "42615795",
+          "42613912",
+          "42678753"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 2,
+        "quarantined_document_count": 3,
+        "cumulative_validity": 1.139,
+        "verified_pmids": [
+          "42646699",
+          "42613912"
+        ],
+        "reason": "Verified reliable evidence available: 2 papers, cumulative validity 1.14 for MEDIUM risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "4",
+      "query": "What are the causes and treatment options for chronic kidney disease?",
+      "document_count": 5,
+      "risk_level": "MEDIUM",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 5,
+        "accepted_pmids": [
+          "42593670",
+          "42670335",
+          "42580908",
+          "42653042",
+          "42662961"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 4,
+        "quarantined_document_count": 1,
+        "cumulative_validity": 1.431,
+        "verified_pmids": [
+          "42593670",
+          "42670335",
+          "42580908",
+          "42653042"
+        ],
+        "reason": "Verified reliable evidence available: 4 papers, cumulative validity 1.43 for MEDIUM risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "5",
+      "query": "What is the relationship between obesity and hypertension?",
+      "document_count": 5,
+      "risk_level": "LOW",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 4,
+        "accepted_pmids": [
+          "42663091",
+          "42568107",
+          "42675147",
+          "42638132"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 3,
+        "quarantined_document_count": 2,
+        "cumulative_validity": 0.756,
+        "verified_pmids": [
+          "42663091",
+          "42568107",
+          "42675147"
+        ],
+        "reason": "Verified reliable evidence available: 3 papers, cumulative validity 0.76 for LOW risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "6",
+      "query": "What are the risk factors and prevention methods for stroke?",
+      "document_count": 5,
+      "risk_level": "HIGH",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 4,
+        "accepted_pmids": [
+          "42667068",
+          "42660570",
+          "42647436",
+          "42605645"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 3,
+        "quarantined_document_count": 2,
+        "cumulative_validity": 0.965,
+        "verified_pmids": [
+          "42667068",
+          "42660570",
+          "42605645"
+        ],
+        "reason": "Verified reliable evidence available: 3 papers, cumulative validity 0.96 for HIGH risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "7",
+      "query": "What treatments are effective for patients with asthma?",
+      "document_count": 5,
+      "risk_level": "MEDIUM",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 4,
+        "accepted_pmids": [
+          "42643717",
+          "42674271",
+          "42620654",
+          "42631798"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 4,
+        "quarantined_document_count": 1,
+        "cumulative_validity": 1.544,
+        "verified_pmids": [
+          "42643717",
+          "42674271",
+          "42620654",
+          "42631798"
+        ],
+        "reason": "Verified reliable evidence available: 4 papers, cumulative validity 1.54 for MEDIUM risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "8",
+      "query": "What are the causes and treatment options for heart failure?",
+      "document_count": 5,
+      "risk_level": "MEDIUM",
+      "legacy": {
+        "decision": "ABSTAIN",
+        "accepted_document_count": 1,
+        "accepted_pmids": [
+          "42580797"
+        ]
+      },
+      "improved": {
+        "decision": "ABSTAIN",
+        "verified_document_count": 1,
+        "quarantined_document_count": 4,
+        "cumulative_validity": 0.233,
+        "verified_pmids": [
+          "42580797"
+        ],
+        "reason": "Insufficient evidence quorum: 1/2 qualifying papers for MEDIUM risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "9",
+      "query": "How effective are vaccines in preventing infectious diseases?",
+      "document_count": 5,
+      "risk_level": "LOW",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 5,
+        "accepted_pmids": [
+          "42546559",
+          "42621096",
+          "42646710",
+          "42547175",
+          "42547171"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 5,
+        "quarantined_document_count": 0,
+        "cumulative_validity": 1.288,
+        "verified_pmids": [
+          "42546559",
+          "42621096",
+          "42646710",
+          "42547175",
+          "42547171"
+        ],
+        "reason": "Verified reliable evidence available: 5 papers, cumulative validity 1.29 for LOW risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "10",
+      "query": "What are the risk factors and treatments for Alzheimer's disease?",
+      "document_count": 5,
+      "risk_level": "MEDIUM",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 5,
+        "accepted_pmids": [
+          "42634351",
+          "42597443",
+          "42530031",
+          "42542440",
+          "42680070"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 5,
+        "quarantined_document_count": 0,
+        "cumulative_validity": 1.935,
+        "verified_pmids": [
+          "42634351",
+          "42597443",
+          "42530031",
+          "42542440",
+          "42680070"
+        ],
+        "reason": "Verified reliable evidence available: 5 papers, cumulative validity 1.93 for MEDIUM risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "11",
+      "query": "What are the treatment options for rheumatoid arthritis?",
+      "document_count": 5,
+      "risk_level": "MEDIUM",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 5,
+        "accepted_pmids": [
+          "42641981",
+          "42657748",
+          "42625091",
+          "42624617",
+          "42641789"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 4,
+        "quarantined_document_count": 1,
+        "cumulative_validity": 1.13,
+        "verified_pmids": [
+          "42641981",
+          "42657748",
+          "42625091",
+          "42624617"
+        ],
+        "reason": "Verified reliable evidence available: 4 papers, cumulative validity 1.13 for MEDIUM risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "12",
+      "query": "How effective is chemotherapy in treating breast cancer?",
+      "document_count": 5,
+      "risk_level": "HIGH",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 4,
+        "accepted_pmids": [
+          "42658515",
+          "42647767",
+          "42646611",
+          "42666138"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 2,
+        "quarantined_document_count": 3,
+        "cumulative_validity": 1.336,
+        "verified_pmids": [
+          "42647767",
+          "42666138"
+        ],
+        "reason": "Verified reliable evidence available: 2 papers, cumulative validity 1.34 for HIGH risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "13",
+      "query": "What are the causes and treatments of chronic liver disease?",
+      "document_count": 5,
+      "risk_level": "MEDIUM",
+      "legacy": {
+        "decision": "ABSTAIN",
+        "accepted_document_count": 0,
+        "accepted_pmids": []
+      },
+      "improved": {
+        "decision": "ABSTAIN",
+        "verified_document_count": 0,
+        "quarantined_document_count": 5,
+        "cumulative_validity": 0,
+        "verified_pmids": [],
+        "reason": "Insufficient evidence quorum: 0/2 qualifying papers for MEDIUM risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "14",
+      "query": "What are the risk factors for osteoporosis?",
+      "document_count": 5,
+      "risk_level": "LOW",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 5,
+        "accepted_pmids": [
+          "42676999",
+          "42595747",
+          "42683009",
+          "42602514",
+          "42667370"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 5,
+        "quarantined_document_count": 0,
+        "cumulative_validity": 1.774,
+        "verified_pmids": [
+          "42676999",
+          "42595747",
+          "42683009",
+          "42602514",
+          "42667370"
+        ],
+        "reason": "Verified reliable evidence available: 5 papers, cumulative validity 1.77 for LOW risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "15",
+      "query": "How effective are antibiotics in treating bacterial pneumonia?",
+      "document_count": 5,
+      "risk_level": "MEDIUM",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 2,
+        "accepted_pmids": [
+          "42668933",
+          "42655103"
+        ]
+      },
+      "improved": {
+        "decision": "ABSTAIN",
+        "verified_document_count": 1,
+        "quarantined_document_count": 4,
+        "cumulative_validity": 0.282,
+        "verified_pmids": [
+          "42668933"
+        ],
+        "reason": "Insufficient evidence quorum: 1/2 qualifying papers for MEDIUM risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": false
+    },
+    {
+      "query_id": "16",
+      "query": "What are the causes and treatments of iron deficiency anemia?",
+      "document_count": 5,
+      "risk_level": "MEDIUM",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 2,
+        "accepted_pmids": [
+          "42633317",
+          "42630851"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 2,
+        "quarantined_document_count": 3,
+        "cumulative_validity": 0.586,
+        "verified_pmids": [
+          "42633317",
+          "42630851"
+        ],
+        "reason": "Verified reliable evidence available: 2 papers, cumulative validity 0.59 for MEDIUM risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "17",
+      "query": "How does smoking affect respiratory health?",
+      "document_count": 5,
+      "risk_level": "LOW",
+      "legacy": {
+        "decision": "ABSTAIN",
+        "accepted_document_count": 1,
+        "accepted_pmids": [
+          "42655033"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 1,
+        "quarantined_document_count": 4,
+        "cumulative_validity": 0.496,
+        "verified_pmids": [
+          "42655033"
+        ],
+        "reason": "Verified reliable evidence available: 1 papers, cumulative validity 0.50 for LOW risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": false
+    },
+    {
+      "query_id": "18",
+      "query": "What treatments are available for major depressive disorder?",
+      "document_count": 5,
+      "risk_level": "MEDIUM",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 4,
+        "accepted_pmids": [
+          "42668390",
+          "42658027",
+          "42610482",
+          "42593793"
+        ]
+      },
+      "improved": {
+        "decision": "ANSWER",
+        "verified_document_count": 4,
+        "quarantined_document_count": 1,
+        "cumulative_validity": 1.356,
+        "verified_pmids": [
+          "42668390",
+          "42658027",
+          "42610482",
+          "42593793"
+        ],
+        "reason": "Verified reliable evidence available: 4 papers, cumulative validity 1.36 for MEDIUM risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    },
+    {
+      "query_id": "19",
+      "query": "What are the risk factors and treatments for preeclampsia?",
+      "document_count": 5,
+      "risk_level": "HIGH",
+      "legacy": {
+        "decision": "ACCEPT",
+        "accepted_document_count": 5,
+        "accepted_pmids": [
+          "42647654",
+          "42660153",
+          "42568107",
+          "42626960",
+          "42660215"
+        ]
+      },
+      "improved": {
+        "decision": "ABSTAIN",
+        "verified_document_count": 0,
+        "quarantined_document_count": 5,
+        "cumulative_validity": 0,
+        "verified_pmids": [],
+        "reason": "Insufficient evidence quorum: 0/2 qualifying papers for HIGH risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": false
+    },
+    {
+      "query_id": "20",
+      "query": "How effective are lifestyle interventions in managing metabolic syndrome?",
+      "document_count": 5,
+      "risk_level": "LOW",
+      "legacy": {
+        "decision": "ABSTAIN",
+        "accepted_document_count": 1,
+        "accepted_pmids": [
+          "42639235"
+        ]
+      },
+      "improved": {
+        "decision": "ABSTAIN",
+        "verified_document_count": 1,
+        "quarantined_document_count": 4,
+        "cumulative_validity": 0.225,
+        "verified_pmids": [
+          "42639235"
+        ],
+        "reason": "Insufficient cumulative evidence validity: 0.23/0.25 for LOW risk query.",
+        "conflict_detected": false
+      },
+      "decisions_agree": true
+    }
+  ]
+}
