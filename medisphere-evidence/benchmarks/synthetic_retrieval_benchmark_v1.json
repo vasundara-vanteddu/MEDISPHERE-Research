@@ -1,0 +1,50 @@
+{
+  "dataset_version": "1.0.0-synthetic",
+  "is_synthetic": true,
+  "description": "Deterministic synthetic biomedical retrieval corpus and graded QRELs for standalone unit/integration retrieval benchmarking (NOT a substitute for real PubMed IR benchmarks such as TREC/BEIR/BioASQ).",
+  "grading_scale": {
+    "2": "Highly relevant directly answering query topic",
+    "1": "Partially relevant background or related population",
+    "0": "Irrelevant"
+  },
+  "corpus": [
+    {"doc_id": "SYN-RET-01", "pmid": "900001", "title": "Empagliflozin and Mortality in Chronic Heart Failure: A Randomized Trial", "abstract": "Double-blind randomized controlled trial of empagliflozin in adults with heart failure showing reduced cardiovascular mortality and hospitalization.", "publication_year": 2024, "study_type": "rct"},
+    {"doc_id": "SYN-RET-02", "pmid": "900002", "title": "SGLT2 Inhibitors for Heart Failure: Systematic Review and Meta-Analysis", "abstract": "Meta-analysis of randomized trials confirming SGLT2 inhibitors empagliflozin and dapagliflozin reduce heart failure hospitalization and death.", "publication_year": 2023, "study_type": "meta_analysis"},
+    {"doc_id": "SYN-RET-03", "pmid": "900003", "title": "Metformin Renal Dosing in Moderate Chronic Kidney Disease", "abstract": "Prospective cohort study evaluating metformin lactic acidosis risk and eGFR dose adjustment thresholds in chronic kidney disease.", "publication_year": 2024, "study_type": "cohort"},
+    {"doc_id": "SYN-RET-04", "pmid": "900004", "title": "Metformin Safety Guidelines in Impaired Renal Function", "abstract": "Systematic review of metformin dosage reduction and contraindications across CKD stages 3 to 5.", "publication_year": 2023, "study_type": "meta_analysis"},
+    {"doc_id": "SYN-RET-05", "pmid": "900005", "title": "Endovascular Thrombectomy in Acute Ischemic Stroke: Meta-Analysis", "abstract": "Pooled analysis of randomized clinical trials demonstrating functional independence and hemorrhagic transformation rates after mechanical thrombectomy.", "publication_year": 2024, "study_type": "meta_analysis"},
+    {"doc_id": "SYN-RET-06", "pmid": "900006", "title": "Intravenous Thrombolysis vs Thrombectomy Outcomes in Large Vessel Stroke", "abstract": "Multicenter randomized controlled trial comparing endovascular thrombectomy versus alteplase thrombolysis in acute ischemic stroke.", "publication_year": 2023, "study_type": "rct"},
+    {"doc_id": "SYN-RET-07", "pmid": "900007", "title": "Contrast-Associated Acute Kidney Injury Following Iodinated Contrast", "abstract": "Large adult cohort assessing iodinated intravenous contrast nephropathy incidence vs non-contrast CT in chronic kidney disease.", "publication_year": 2024, "study_type": "cohort"},
+    {"doc_id": "SYN-RET-08", "pmid": "900008", "title": "Prevention of Contrast Nephropathy Using Isotonic Hydration", "abstract": "Randomized trial examining renal function outcomes after intravenous iodinated contrast administration.", "publication_year": 2022, "study_type": "rct"},
+    {"doc_id": "SYN-RET-09", "pmid": "900009", "title": "Tranexamic Acid in Trauma Hemorrhage Mortality Trial", "abstract": "Placebo-controlled randomized trial evaluating early tranexamic acid administration on all-cause mortality in trauma bleeding.", "publication_year": 2023, "study_type": "rct"},
+    {"doc_id": "SYN-RET-10", "pmid": "900010", "title": "Anticoagulation Protocols in Acute Pulmonary Embolism", "abstract": "Clinical trial comparing low-molecular-weight heparin and direct oral anticoagulants in acute pulmonary embolism.", "publication_year": 2024, "study_type": "rct"},
+    {"doc_id": "SYN-RET-11", "pmid": "900011", "title": "DOAC vs Warfarin for Pulmonary Embolism: Meta-Analysis", "abstract": "Meta-analysis evaluating recurrent venous thromboembolism and major bleeding rates with anticoagulation in pulmonary embolism.", "publication_year": 2023, "study_type": "meta_analysis"},
+    {"doc_id": "SYN-RET-12", "pmid": "900012", "title": "Apixaban Prophylaxis in Atrial Fibrillation Stroke Prevention", "abstract": "Randomized controlled trial demonstrating reduced ischemic stroke and systemic embolism with apixaban in atrial fibrillation.", "publication_year": 2024, "study_type": "rct"},
+    {"doc_id": "SYN-RET-13", "pmid": "900013", "title": "Warfarin Time-in-Therapeutic-Range Monitoring in Atrial Fibrillation", "abstract": "Cohort analysis of anticoagulation stability and intracranial hemorrhage risk in elderly atrial fibrillation patients.", "publication_year": 2022, "study_type": "cohort"},
+    {"doc_id": "SYN-RET-14", "pmid": "900014", "title": "Cellular Pathophysiology of Insulin Resistance in Skeletal Muscle", "abstract": "Narrative review examining GLUT4 translocation, IRS-1 phosphorylation, and mitochondrial lipotoxicity in insulin resistance.", "publication_year": 2024, "study_type": "review"},
+    {"doc_id": "SYN-RET-15", "pmid": "900015", "title": "Endothelial Dysfunction and Atherogenesis in Coronary Artery Disease", "abstract": "Comprehensive review summarizing nitric oxide bioavailability, LDL oxidation, and atherosclerotic plaque biology.", "publication_year": 2023, "study_type": "review"},
+    {"doc_id": "SYN-RET-16", "pmid": "900016", "title": "Immune Checkpoint Inhibitor Cardiotoxicity and Myocarditis Surveillance", "abstract": "Multicenter observational cohort investigating PD-1 blockade myocarditis and troponin monitoring in oncology patients.", "publication_year": 2024, "study_type": "cohort"},
+    {"doc_id": "SYN-RET-17", "pmid": "900017", "title": "Pembrolizumab Plus Chemotherapy in Non-Small Cell Lung Cancer", "abstract": "Phase 3 randomized controlled trial showing overall survival benefit with pembrolizumab immunotherapy in metastatic NSCLC.", "publication_year": 2024, "study_type": "rct"},
+    {"doc_id": "SYN-RET-18", "pmid": "900018", "title": "Inhaled Corticosteroids and LABA Maintenance in Pediatric Asthma", "abstract": "Randomized clinical trial assessing exacerbation reduction and lung growth in children receiving budesonide-formoterol.", "publication_year": 2023, "study_type": "rct"},
+    {"doc_id": "SYN-RET-19", "pmid": "900019", "title": "Prevalence and Environmental Triggers of Childhood Asthma", "abstract": "Cross-sectional epidemiological survey analyzing allergen exposure and pediatric asthma prevalence worldwide.", "publication_year": 2024, "study_type": "cross_sectional"},
+    {"doc_id": "SYN-RET-20", "pmid": "900020", "title": "Norepinephrine vs Vasopressin in Septic Shock Resuscitation", "abstract": "Randomized controlled trial evaluating first-line vasopressor timing and 28-day survival in adult septic shock.", "publication_year": 2024, "study_type": "rct"},
+    {"doc_id": "SYN-RET-21", "pmid": "900021", "title": "Early Broad-Spectrum Antibiotic Timing in Sepsis Bundles", "abstract": "Cohort study examining sepsis mortality reduction associated with rapid antimicrobial therapy in emergency departments.", "publication_year": 2023, "study_type": "cohort"},
+    {"doc_id": "SYN-RET-22", "pmid": "900022", "title": "Semaglutide Cardiovascular Outcomes in Overweight Adults", "abstract": "Randomized placebo-controlled trial demonstrating MACE reduction with GLP-1 receptor agonist semaglutide without diabetes.", "publication_year": 2024, "study_type": "rct"},
+    {"doc_id": "SYN-RET-23", "pmid": "900023", "title": "Dual Antiplatelet Duration After Coronary Stenting", "abstract": "Meta-analysis comparing 6-month vs 12-month clopidogrel plus aspirin therapy on stent thrombosis and bleeding.", "publication_year": 2023, "study_type": "meta_analysis"},
+    {"doc_id": "SYN-RET-24", "pmid": "900024", "title": "RETRACTED: Unverified Herbal Compound for Acute Myocarditis", "abstract": "Statement of Retraction: This article has been retracted by the editors due to data fabrication.", "publication_year": 2024, "study_type": "rct", "is_retracted": true, "retraction_verified": true}
+  ],
+  "queries": [
+    {"query_id": "Q01", "query": "What are the cardiovascular mortality benefits of SGLT2 inhibitors like empagliflozin in heart failure?", "relevance_map": {"SYN-RET-01": 2, "SYN-RET-02": 2, "SYN-RET-22": 1}},
+    {"query_id": "Q02", "query": "How should metformin dosage be adjusted in patients with chronic kidney disease?", "relevance_map": {"SYN-RET-03": 2, "SYN-RET-04": 2, "SYN-RET-07": 1}},
+    {"query_id": "Q03", "query": "What are functional outcomes of endovascular thrombectomy in acute ischemic stroke?", "relevance_map": {"SYN-RET-05": 2, "SYN-RET-06": 2, "SYN-RET-12": 1}},
+    {"query_id": "Q04", "query": "Does intravenous iodinated contrast increase acute kidney injury risk in renal impairment?", "relevance_map": {"SYN-RET-07": 2, "SYN-RET-08": 2, "SYN-RET-03": 1}},
+    {"query_id": "Q05", "query": "Anticoagulation strategies and bleeding outcomes in acute pulmonary embolism", "relevance_map": {"SYN-RET-10": 2, "SYN-RET-11": 2, "SYN-RET-12": 1}},
+    {"query_id": "Q06", "query": "Oral anticoagulation stroke prevention in atrial fibrillation", "relevance_map": {"SYN-RET-12": 2, "SYN-RET-13": 2, "SYN-RET-10": 1}},
+    {"query_id": "Q07", "query": "What is the cellular mechanism of skeletal muscle insulin resistance?", "relevance_map": {"SYN-RET-14": 2}},
+    {"query_id": "Q08", "query": "Pathophysiology of endothelial dysfunction and atherosclerotic plaques", "relevance_map": {"SYN-RET-15": 2, "SYN-RET-22": 1}},
+    {"query_id": "Q09", "query": "Checkpoint inhibitor immunotherapy outcomes and myocarditis surveillance in lung cancer", "relevance_map": {"SYN-RET-16": 2, "SYN-RET-17": 2}},
+    {"query_id": "Q10", "query": "Efficacy of inhaled corticosteroids and epidemiological triggers in pediatric asthma", "relevance_map": {"SYN-RET-18": 2, "SYN-RET-19": 2}},
+    {"query_id": "Q11", "query": "Vasopressor resuscitation and early antibiotics in adult septic shock", "relevance_map": {"SYN-RET-20": 2, "SYN-RET-21": 2}},
+    {"query_id": "Q12", "query": "Dual antiplatelet therapy duration and tranexamic acid hemorrhage management", "relevance_map": {"SYN-RET-23": 2, "SYN-RET-09": 2}}
+  ]
+}

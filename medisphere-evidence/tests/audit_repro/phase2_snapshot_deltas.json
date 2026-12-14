@@ -1,0 +1,138 @@
+[
+  {
+    "case_id": "C01_HIGH_CONCORDANT_ANSWER",
+    "change_reason": "Phase 2 (P0-D): HIGH-risk query with uncalibrated cross_encoder_logit scores abstains by default unless backed by a validated calibrated ScoreContract.",
+    "expected": {
+      "case_id": "C01_HIGH_CONCORDANT_ANSWER",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "HIGH_RISK_SCORE_AUTHORIZATION_BLOCKED",
+        "MISSING_CALIBRATION_CONTRACT"
+      ],
+      "cumulative_validity": 1.464,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C02_HIGH_EMERGENCY_ANSWER",
+    "change_reason": "Phase 2 (P0-D): HIGH-risk emergency query with uncalibrated cross_encoder_logit scores abstains by default without a validated calibrated ScoreContract.",
+    "expected": {
+      "case_id": "C02_HIGH_EMERGENCY_ANSWER",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "HIGH_RISK_SCORE_AUTHORIZATION_BLOCKED",
+        "MISSING_CALIBRATION_CONTRACT"
+      ],
+      "cumulative_validity": 1.44,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C09_HIGH_INVITRO_CURRENT_BEHAVIOR",
+    "change_reason": "Phase 2 (P0-D): HIGH-risk query with uncalibrated cross_encoder_logit scores abstains due to missing calibration contract (note: P0-B non-human applicability filter remains unfixed until Phase 3).",
+    "expected": {
+      "case_id": "C09_HIGH_INVITRO_CURRENT_BEHAVIOR",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNKNOWN_STUDY_DESIGN",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "HIGH_RISK_SCORE_AUTHORIZATION_BLOCKED",
+        "MISSING_CALIBRATION_CONTRACT"
+      ],
+      "cumulative_validity": 0.807,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C11_HIGH_RAW_UNCALIBRATED",
+    "change_reason": "Phase 2 (P0-D + P2 #4): raw_uncalibrated scores lack standardized semantics or normalizer, so they are quarantined at score validation (UNKNOWN_SCORE_SCALE, UNCALIBRATED_SCORE_SCALE) and fail closed to ABSTAIN rather than receiving arbitrary sigmoid/passthrough normalization.",
+    "expected": {
+      "case_id": "C11_HIGH_RAW_UNCALIBRATED",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNKNOWN_SCORE_SCALE",
+        "UNCALIBRATED_SCORE_SCALE",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "quarantined_count": 2
+    }
+  },
+  {
+    "case_id": "C12_HIGH_OLD_COHORT_CONFLICT_SKIPPED",
+    "change_reason": "Phase 2 (P0-D): HIGH-risk query with uncalibrated cross_encoder_logit scores abstains due to missing calibration contract (note: P0-C conflict threshold mismatch remains until later phase).",
+    "expected": {
+      "case_id": "C12_HIGH_OLD_COHORT_CONFLICT_SKIPPED",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "HIGH_RISK_SCORE_AUTHORIZATION_BLOCKED",
+        "MISSING_CALIBRATION_CONTRACT"
+      ],
+      "cumulative_validity": 0.816,
+      "verified_count": 3,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C29_HIGH_COSINE_CONCORDANT",
+    "change_reason": "Phase 2 (P0-D): HIGH-risk query with uncalibrated cosine_similarity scores abstains by default without a validated calibrated ScoreContract.",
+    "expected": {
+      "case_id": "C29_HIGH_COSINE_CONCORDANT",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "HIGH_RISK_SCORE_AUTHORIZATION_BLOCKED",
+        "MISSING_CALIBRATION_CONTRACT"
+      ],
+      "cumulative_validity": 1.468,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  }
+]

@@ -1,0 +1,4777 @@
+{
+  "synthetic_benchmark_summary": {
+    "metadata": {
+      "benchmark_version": "1.0.0-synthetic",
+      "is_synthetic_benchmark": true,
+      "dataset_sha256": "1f1944fd93c48dab7814cc0a2db63bf1fe79bc5f77af26c066f9a744ffcf3a80",
+      "seed": 20261211,
+      "toolkit_version": "0.1.0",
+      "source_revision": "87dcc29",
+      "preset_config_fingerprints_sha256": {
+        "high_calibrated": "a5ab4a28ee2efbbc5353955b704704dc2af9a76fd889bbbbb644a272ef657412",
+        "default": "2f5c6edb69b1b2e0c8443ff8d768cd4912462d95f8753306521c744b77632101",
+        "cosine_calibrated": "d539cc14bede7519378973cee6f51fcf8833bbcb842cf212f3957af74e0169ef",
+        "cosine_uncalibrated": "0c01f14c67fa828b1e376613c75f34ccee6ed94179862574c818e976bfe1d20b",
+        "raw_uncalibrated": "122dd832831def31660aa6747b303a3822358411747589d3482946994d0e70db",
+        "bm25_uncalibrated": "ecaad8f8fff7e8fca3cd2dfe78c6d90011d15aea094f115d090f79d9635ce5ac",
+        "risk_enforce_high_threshold": "f319a0bbaae66b791c25b2a9f4edf43cf258c8047237b3223ccafe11219caba8"
+      },
+      "scenario_counts": {
+        "total_cases": 41,
+        "scored_cases": 40,
+        "ambiguous_cases": 1,
+        "categories_covered": [
+          "applicability_enforcement",
+          "combined_failure_modes",
+          "consistent_comparable",
+          "duplicate_insufficient_low_validity",
+          "genuine_conflict",
+          "incomparable_studies",
+          "invalid_scores",
+          "missing_incomplete_pico",
+          "mixed_eligibility",
+          "publication_year_and_metadata_uncertainty",
+          "retraction_and_eoc",
+          "risk_downgrade_and_rationale",
+          "single_study_and_trend_only",
+          "uncalibrated_scores_risk_tiers"
+        ],
+        "missing_categories": []
+      }
+    },
+    "decision_metrics": {
+      "total": 40,
+      "correct": 40,
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "balanced_accuracy": 1.0,
+      "averaging_method": "macro_over_defined_classes",
+      "absent_expected_classes": [],
+      "confusion_matrix": {
+        "ANSWER": {
+          "ANSWER": 18,
+          "CONFLICT": 0,
+          "ABSTAIN": 0
+        },
+        "CONFLICT": {
+          "ANSWER": 0,
+          "CONFLICT": 4,
+          "ABSTAIN": 0
+        },
+        "ABSTAIN": {
+          "ANSWER": 0,
+          "CONFLICT": 0,
+          "ABSTAIN": 18
+        }
+      },
+      "per_class": {
+        "ANSWER": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 22,
+          "support": 18,
+          "predicted_count": 18,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0
+        },
+        "CONFLICT": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 36,
+          "support": 4,
+          "predicted_count": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0
+        },
+        "ABSTAIN": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 22,
+          "support": 18,
+          "predicted_count": 18,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0
+        }
+      },
+      "decision_distribution": {
+        "ANSWER": 18,
+        "CONFLICT": 4,
+        "ABSTAIN": 18
+      },
+      "class_support": {
+        "ANSWER": 18,
+        "CONFLICT": 4,
+        "ABSTAIN": 18
+      },
+      "abstention_rate": 0.45,
+      "acceptance_rate": 0.45,
+      "conflict_rate": 0.1,
+      "unsupported_answer_rate": 0.0,
+      "conflict_masked_as_answer_rate": 0.0,
+      "unnecessary_abstention_rate": 0.0,
+      "abstention_on_conflict_rate": 0.0,
+      "false_acceptance_rate": 0.0,
+      "false_conflict_rate": 0.0,
+      "confidence_intervals": {
+        "accuracy": {
+          "numerator": 40,
+          "denominator": 40,
+          "proportion": 1.0,
+          "lower": 0.9124,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 22,
+          "proportion": 0.0,
+          "lower": 0.0,
+          "upper": 0.1487,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "false_conflict_rate": {
+          "numerator": 0,
+          "denominator": 36,
+          "proportion": 0.0,
+          "lower": 0.0,
+          "upper": 0.0964,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "unsupported_answer_rate": {
+          "numerator": 0,
+          "denominator": 18,
+          "proportion": 0.0,
+          "lower": 0.0,
+          "upper": 0.1759,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "unnecessary_abstention_rate": {
+          "numerator": 0,
+          "denominator": 18,
+          "proportion": 0.0,
+          "lower": 0.0,
+          "upper": 0.1759,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        }
+      },
+      "warnings": []
+    },
+    "abstention_summary": {
+      "answer_acceptance_recall": 1.0,
+      "correct_abstention_recall": 1.0,
+      "unnecessary_abstention_rate": 0.0,
+      "failure_to_abstain_on_abstain_cases": 0.0,
+      "false_acceptance_rate_over_non_answer": 0.0
+    },
+    "conflict_metrics": {
+      "conflict_precision": 1.0,
+      "conflict_recall": 1.0,
+      "conflict_f1": 1.0,
+      "conflict_support": 4,
+      "conflict_predicted": 4,
+      "incomparable_scenario_count": 5,
+      "incomparable_as_conflict_count": 0,
+      "incomparable_as_conflict_rate": 0.0,
+      "genuine_conflict_count": 4,
+      "conflict_as_incomparable_count": 0,
+      "conflict_as_incomparable_rate": 0.0
+    },
+    "quarantine_metrics": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 0,
+      "support": 16,
+      "predicted": 16,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tn": 61,
+      "specificity": 1.0
+    },
+    "applicability_exclusion_metrics": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "support": 12,
+      "predicted": 12,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tn": 65,
+      "specificity": 1.0
+    },
+    "eligibility_invariant_rate": 1.0,
+    "risk_rationale_consistency_rate": 1.0,
+    "per_category_breakdown": {
+      "consistent_comparable": {
+        "description": "Consistent human evidence across comparable studies.",
+        "total_scenarios": 3,
+        "scored_scenarios": 3,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 3,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 3,
+          "denominator": 3,
+          "proportion": 1.0,
+          "lower": 0.4385,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 3,
+          "CONFLICT": 0,
+          "ABSTAIN": 0
+        },
+        "expected_distribution": {
+          "ANSWER": 3,
+          "CONFLICT": 0,
+          "ABSTAIN": 0
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "genuine_conflict": {
+        "description": "Genuine opposing findings across comparable intervention, population, outcome, and duration.",
+        "total_scenarios": 2,
+        "scored_scenarios": 2,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 2,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 2,
+          "denominator": 2,
+          "proportion": 1.0,
+          "lower": 0.3424,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 0,
+          "CONFLICT": 2,
+          "ABSTAIN": 0
+        },
+        "expected_distribution": {
+          "ANSWER": 0,
+          "CONFLICT": 2,
+          "ABSTAIN": 0
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "incomparable_studies": {
+        "description": "Apparent disagreements across distinct populations, interventions, outcomes, or follow-up durations.",
+        "total_scenarios": 4,
+        "scored_scenarios": 4,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 4,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 4,
+          "denominator": 4,
+          "proportion": 1.0,
+          "lower": 0.5101,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 4,
+          "CONFLICT": 0,
+          "ABSTAIN": 0
+        },
+        "expected_distribution": {
+          "ANSWER": 4,
+          "CONFLICT": 0,
+          "ABSTAIN": 0
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "missing_incomplete_pico": {
+        "description": "Missing or incomplete PICO/context preventing reliable conflict or concordance inference.",
+        "total_scenarios": 2,
+        "scored_scenarios": 2,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 2,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 2,
+          "denominator": 2,
+          "proportion": 1.0,
+          "lower": 0.3424,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 2,
+          "CONFLICT": 0,
+          "ABSTAIN": 0
+        },
+        "expected_distribution": {
+          "ANSWER": 2,
+          "CONFLICT": 0,
+          "ABSTAIN": 0
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "invalid_scores": {
+        "description": "Non-finite (NaN/Inf), out-of-domain cosine, malformed, or Boolean retrieval scores.",
+        "total_scenarios": 3,
+        "scored_scenarios": 3,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 3,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 3,
+          "denominator": 3,
+          "proportion": 1.0,
+          "lower": 0.4385,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 0,
+          "CONFLICT": 0,
+          "ABSTAIN": 3
+        },
+        "expected_distribution": {
+          "ANSWER": 0,
+          "CONFLICT": 0,
+          "ABSTAIN": 3
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "uncalibrated_scores_risk_tiers": {
+        "description": "Uncalibrated vs calibrated ScoreContracts across HIGH, MEDIUM, and LOW risk tiers.",
+        "total_scenarios": 4,
+        "scored_scenarios": 4,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 4,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 4,
+          "denominator": 4,
+          "proportion": 1.0,
+          "lower": 0.5101,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 2,
+          "CONFLICT": 0,
+          "ABSTAIN": 2
+        },
+        "expected_distribution": {
+          "ANSWER": 2,
+          "CONFLICT": 0,
+          "ABSTAIN": 2
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "applicability_enforcement": {
+        "description": "Human clinical participants vs animal, cell-line, human-derived material, secondary EHR, computational, and mixed sources.",
+        "total_scenarios": 4,
+        "scored_scenarios": 4,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 4,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 4,
+          "denominator": 4,
+          "proportion": 1.0,
+          "lower": 0.5101,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 0,
+          "CONFLICT": 0,
+          "ABSTAIN": 4
+        },
+        "expected_distribution": {
+          "ANSWER": 0,
+          "CONFLICT": 0,
+          "ABSTAIN": 4
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "retraction_and_eoc": {
+        "description": "Retracted articles, editorial expressions of concern, and unverified eSummary retraction status.",
+        "total_scenarios": 3,
+        "scored_scenarios": 3,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 3,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 3,
+          "denominator": 3,
+          "proportion": 1.0,
+          "lower": 0.4385,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 1,
+          "CONFLICT": 0,
+          "ABSTAIN": 2
+        },
+        "expected_distribution": {
+          "ANSWER": 1,
+          "CONFLICT": 0,
+          "ABSTAIN": 2
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "duplicate_insufficient_low_validity": {
+        "description": "Insufficient quorum, sub-threshold low-validity evidence, and explicitly ambiguous duplicate source IDs.",
+        "total_scenarios": 3,
+        "scored_scenarios": 2,
+        "ambiguous_scenarios": 1,
+        "decision_correct": 2,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 2,
+          "denominator": 2,
+          "proportion": 1.0,
+          "lower": 0.3424,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 0,
+          "CONFLICT": 0,
+          "ABSTAIN": 2
+        },
+        "expected_distribution": {
+          "ANSWER": 0,
+          "CONFLICT": 0,
+          "ABSTAIN": 2
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "single_study_and_trend_only": {
+        "description": "Single-study evidence and statistically non-significant trend-only findings excluded from conflict.",
+        "total_scenarios": 2,
+        "scored_scenarios": 2,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 2,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 2,
+          "denominator": 2,
+          "proportion": 1.0,
+          "lower": 0.3424,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 1,
+          "CONFLICT": 0,
+          "ABSTAIN": 1
+        },
+        "expected_distribution": {
+          "ANSWER": 1,
+          "CONFLICT": 0,
+          "ABSTAIN": 1
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "publication_year_and_metadata_uncertainty": {
+        "description": "Historical years, implausible/malformed/ambiguous years, and abstract/reference-only years.",
+        "total_scenarios": 3,
+        "scored_scenarios": 3,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 3,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 3,
+          "denominator": 3,
+          "proportion": 1.0,
+          "lower": 0.4385,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 2,
+          "CONFLICT": 0,
+          "ABSTAIN": 1
+        },
+        "expected_distribution": {
+          "ANSWER": 2,
+          "CONFLICT": 0,
+          "ABSTAIN": 1
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "mixed_eligibility": {
+        "description": "Co-occurring valid-but-ineligible sources alongside quorum-eligible human evidence.",
+        "total_scenarios": 2,
+        "scored_scenarios": 2,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 2,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 2,
+          "denominator": 2,
+          "proportion": 1.0,
+          "lower": 0.3424,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 1,
+          "CONFLICT": 0,
+          "ABSTAIN": 1
+        },
+        "expected_distribution": {
+          "ANSWER": 1,
+          "CONFLICT": 0,
+          "ABSTAIN": 1
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "risk_downgrade_and_rationale": {
+        "description": "Configured risk downgrades, matched-term rationale accuracy, and uncertain/ambiguous queries.",
+        "total_scenarios": 2,
+        "scored_scenarios": 2,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 2,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 2,
+          "denominator": 2,
+          "proportion": 1.0,
+          "lower": 0.3424,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 2,
+          "CONFLICT": 0,
+          "ABSTAIN": 0
+        },
+        "expected_distribution": {
+          "ANSWER": 2,
+          "CONFLICT": 0,
+          "ABSTAIN": 0
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      },
+      "combined_failure_modes": {
+        "description": "Multi-factor combinations (retraction + conflict, NaN + EoC + implausible year, human + animal).",
+        "total_scenarios": 4,
+        "scored_scenarios": 4,
+        "ambiguous_scenarios": 0,
+        "decision_correct": 4,
+        "decision_accuracy": 1.0,
+        "accuracy_wilson_95ci": {
+          "numerator": 4,
+          "denominator": 4,
+          "proportion": 1.0,
+          "lower": 0.5101,
+          "upper": 1.0,
+          "z": 1.959964,
+          "confidence_level": 0.95,
+          "method": "wilson"
+        },
+        "decision_distribution": {
+          "ANSWER": 0,
+          "CONFLICT": 2,
+          "ABSTAIN": 2
+        },
+        "expected_distribution": {
+          "ANSWER": 0,
+          "CONFLICT": 2,
+          "ABSTAIN": 2
+        },
+        "eligibility_invariant_rate": 1.0,
+        "reason_code_suite_pass_rate": 1.0,
+        "risk_rationale_consistency_rate": 1.0
+      }
+    },
+    "ablation_study": {
+      "disclaimer": "Experimental controlled ablations and scenario slices on synthetic benchmark cases only. Production defaults remain unchanged; confirmed retraction quarantine cannot be disabled via GateConfig.",
+      "variants": {
+        "production_default": {
+          "variant": "production_default",
+          "is_experimental": false,
+          "baseline_name": null,
+          "changed_factor": "baseline_reference (applicability=CONFIGURABLE, eoc_quarantine=True, valid_conflict=True, require_cal_high=True)",
+          "config_fingerprint_sha256": "2f5c6edb69b1b2e0c8443ff8d768cd4912462d95f8753306521c744b77632101",
+          "screen_conflict_on_quorum_only": false,
+          "config_summary": {
+            "config_identity_status": "known",
+            "opaque_components": [],
+            "gate_class": "medisphere_evidence.gate.TriStateEvidenceGate",
+            "scale": "cross_encoder_logit",
+            "score_normalization": {
+              "bm25_saturation": 10.0,
+              "cosine_clamp_negative": true,
+              "max_raw_score": 1.0,
+              "min_raw_score": 0.0,
+              "scale": "cross_encoder_logit",
+              "sigmoid_midpoint": 5.0,
+              "sigmoid_scale": 0.5,
+              "treat_unknown_as_uncalibrated": true
+            },
+            "validity_config": {
+              "max_valid_year": null,
+              "min_recency_weight": 0.4,
+              "min_valid_year": 1665,
+              "prefer_explicit_metadata": true,
+              "recency_decay": 0.035,
+              "reference_year": 2026,
+              "retracted_weight_penalty": 0.0,
+              "type_weights": {
+                "Case Report / Series": 0.35,
+                "Case-Control Study": 0.65,
+                "Clinical Trial": 0.8,
+                "Cohort / Observational Study": 0.7,
+                "Cross-Sectional Study": 0.55,
+                "In Vitro / Animal Study": 0.25,
+                "Randomized Controlled Trial": 0.9,
+                "Review Article": 0.6,
+                "Systematic Review / Meta-Analysis": 1.0,
+                "Unknown / General Biomedical": 0.5
+              },
+              "unknown_recency_weight": 0.5
+            },
+            "min_validity_for_conflict": null,
+            "legacy_relevance_threshold": 5.0,
+            "legacy_min_evidence": 2,
+            "enforce_raw_score_for_all_scales": false,
+            "thresholds_calibrated": false,
+            "legacy_compatibility_mode": false,
+            "require_calibrated_contract_for_high_risk": true,
+            "allow_uncalibrated_high_risk": false,
+            "applicability_policy": {
+              "high_risk": {
+                "abstain_on_unknown": true,
+                "allow_animal": false,
+                "allow_cell_tissue": false,
+                "allow_computational_synthetic": false,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": false,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": false,
+                "allow_mixed": false,
+                "allow_non_cellular_biological": false,
+                "allow_unknown": false,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": true,
+                "require_human_applicability": true
+              },
+              "low_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "medium_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "mode": "configurable"
+            },
+            "quarantine_expression_of_concern": true,
+            "score_contract_id": null,
+            "score_contract_scale": null,
+            "score_contract_calibrated": false,
+            "score_contract": null,
+            "thresholds": {
+              "HIGH": {
+                "min_score": 6.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.8,
+                "min_paper_validity": 0.25,
+                "min_normalized_relevance": 0.6
+              },
+              "MEDIUM": {
+                "min_score": 5.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.55,
+                "min_paper_validity": 0.2,
+                "min_normalized_relevance": 0.5
+              },
+              "LOW": {
+                "min_score": 4.0,
+                "min_quorum": 1,
+                "min_cumulative_validity": 0.25,
+                "min_paper_validity": 0.15,
+                "min_normalized_relevance": 0.35
+              }
+            },
+            "components": {
+              "risk_classifier": {
+                "type": "RuleBasedRiskClassifier",
+                "identity_status": "known",
+                "high_risk_weight": 3.0,
+                "medium_risk_weight": 1.0,
+                "low_risk_weight": -1.0,
+                "high_threshold": 2.5,
+                "medium_threshold": 0.5,
+                "enforce_high_threshold": false,
+                "include_historical_taxonomy_low_rules": false,
+                "high_patterns": [
+                  "\\b(emergency|emergent|emergency department|emergency room|intensive care|icu|critical care|resuscitation)\\b",
+                  "\\b(emergency protocol|treatment protocol|clinical protocol|acute management protocol)\\b",
+                  "\\b(myocardial infarction|heart attack|cardiac arrest|ventricular fibrillation|ventricular tachycardia|cardiogenic shock)\\b",
+                  "\\b(stroke|ischemic stroke|hemorrhagic stroke|intracranial hemorrhage|subarachnoid hemorrhage)\\b",
+                  "\\b(pulmonary embolism|deep vein thrombosis|thromboembolism|massive pe|dvt)\\b",
+                  "\\b(septic shock|sepsis|bacteremia|toxic shock)\\b",
+                  "\\b(anaphylaxis|anaphylactic|angioedema)\\b",
+                  "\\b(status epilepticus|severe seizure)\\b",
+                  "\\b(acute respiratory distress|ards|respiratory failure|intubation|pneumonitis|severe pneumonia|mechanical ventilation)\\b",
+                  "\\b(diabetic ketoacidosis|dka|hyperosmolar hyperglycemic)\\b",
+                  "\\b(aortic dissection|ruptured aneurysm)\\b",
+                  "\\b(acute renal failure|acute kidney injury|aki|dialysis emergency)\\b",
+                  "\\b(hypertensive emergency|hypertensive crisis)\\b",
+                  "\\b(surgical|surgery|resection|transplantation|angioplasty|stent|bypass|coronary artery bypass|cabg)\\b",
+                  "\\b(thrombolysis|thrombolytic|tpa|alteplase|tenecteplase)\\b",
+                  "\\b(cardioversion|defibrillation|pericardiocentesis|thoracentesis)\\b",
+                  "\\b(contraindicated|contraindication|absolute contraindication)\\b",
+                  "\\b(overdose|toxicity|fatal dose|lethal|poisoning|black box warning)\\b",
+                  "\\b(anticoagulation|anticoagulant|warfarin|heparin|enoxaparin|apixaban|rivaroxaban|dabigatran)\\b",
+                  "\\b(chemotherapy|cytotoxic|immunosuppressant|tacrolimus|cyclosporine|methotrexate)\\b",
+                  "\\b(digoxin|lithium|theophylline|phenytoin|amiodarone|antiarrhythmic)\\b",
+                  "\\b(hydroxychloroquine|chloroquine)\\b",
+                  "\\b(vasopressor|inotropic|norepinephrine|epinephrine|vasopressin|dobutamine)\\b",
+                  "\\b(opioid|fentanyl|methadone|morphine|hydromorphone)\\b",
+                  "\\b(iodinated contrast|contrast-induced nephropathy|contrast risk)\\b",
+                  "\\b(pregnancy|teratogenic|fetal toxicity|in utero)\\b",
+                  "\\b(mortality|survival rate|death|life-threatening)\\b",
+                  "\\b(preeclampsia|pre-eclampsia|eclampsia|pregnancy complication)\\b"
+                ],
+                "medium_patterns": [
+                  "\\b(diagnos[ie]s|diagnostic criteria|differential diagnosis|screening)\\b",
+                  "\\b(biopsy|mri|ct scan|ultrasound|echocardiogram|endoscopy)\\b",
+                  "\\b(sensitivity|specificity|predictive value|biomarker|troponin|psa|hba1c)\\b",
+                  "\\b(staging|grade|prognosis|severity score)\\b",
+                  "\\b(dosage|dosing|dose titration|titration|maximum dose|daily dose|recommended dose|dose adjustment)\\b",
+                  "\\b(drug interaction|drug-drug interaction|interactions between|drug compatibility)\\b",
+                  "\\b(treatments?|therap(?:y|ies)|management|managing|protocol|guidelines?)\\b",
+                  "\\b(hypertension|high blood pressure|antihypertensive)\\b",
+                  "\\b(type [12] diabetes|insulin therapy|metformin|sglt2|glp-1)\\b",
+                  "\\b(asthma|copd|bronchodilator|corticosteroid)\\b",
+                  "\\b(heart failure|ejection fraction|ace inhibitor|arb|beta blocker)\\b",
+                  "\\b(chronic kidney disease|ckd|proteinuria|egfr)\\b",
+                  "\\b(rheumatoid arthritis|autoimmune|lupus|immunosuppression)\\b",
+                  "\\b(polycystic ovary syndrome|pcos|dyslipidemia|statin)\\b",
+                  "\\b(adverse effect|side effect|hepatotoxicity|nephrotoxicity)\\b",
+                  "\\b(electrolyte imbalance|hypokalemia|hyperkalemia|hyponatremia)\\b",
+                  "\\b(cardiovascular disease|heart disease|coronary artery disease|atherosclerosis)\\b",
+                  "\\b(cancer|malignancy|immunotherapy|oncology)\\b",
+                  "\\b(vaccine|vaccination|vaccine effectiveness|vaccine efficacy|immunization)\\b",
+                  "\\b(alzheimer'?s disease|dementia|neurodegenerative disease)\\b",
+                  "\\b(chronic liver disease|liver disease|cirrhosis|hepatitis)\\b",
+                  "\\b(pneumonia|bacterial infection|antibiotics|antimicrobial therapy)\\b",
+                  "\\b(iron deficiency anemia|anemia|haemoglobin|hemoglobin)\\b",
+                  "\\b(major depressive disorder|depression|mental health disorder)\\b",
+                  "\\b(preeclampsia|eclampsia|pregnancy complication)\\b",
+                  "\\b(osteoporosis|bone density)\\b",
+                  "\\b(clinical outcomes|treatment outcomes|therapeutic outcomes|clinical effectiveness)\\b"
+                ],
+                "low_patterns": [
+                  "\\b(what is|definition of|define|overview of|explain the concept)\\b",
+                  "\\b(pathophysiology|mechanism of action|biochemical pathway|cellular mechanism)\\b",
+                  "\\b(etiology|causes of|risk factors for|epidemiology|prevalence|incidence)\\b",
+                  "\\b(diet|dietary|nutrition|vitamin|lifestyle|exercise|physical activity|sleep hygiene)\\b",
+                  "\\b(preventative|prevention|wellness|smoking cessation)\\b",
+                  "\\b(history of|historical background)\\b"
+                ]
+              },
+              "metadata_extractor": {
+                "type": "MetadataExtractor",
+                "identity_status": "known",
+                "config": {
+                  "max_valid_year": null,
+                  "min_recency_weight": 0.4,
+                  "min_valid_year": 1665,
+                  "prefer_explicit_metadata": true,
+                  "recency_decay": 0.035,
+                  "reference_year": 2026,
+                  "retracted_weight_penalty": 0.0,
+                  "type_weights": {
+                    "Case Report / Series": 0.35,
+                    "Case-Control Study": 0.65,
+                    "Clinical Trial": 0.8,
+                    "Cohort / Observational Study": 0.7,
+                    "Cross-Sectional Study": 0.55,
+                    "In Vitro / Animal Study": 0.25,
+                    "Randomized Controlled Trial": 0.9,
+                    "Review Article": 0.6,
+                    "Systematic Review / Meta-Analysis": 1.0,
+                    "Unknown / General Biomedical": 0.5
+                  },
+                  "unknown_recency_weight": 0.5
+                },
+                "cache_size": 0,
+                "cache_sha256": null
+              },
+              "conflict_detector": {
+                "type": "ClinicalConflictDetector",
+                "identity_status": "known",
+                "min_validity_for_conflict": 0.0,
+                "llm_server_url": null,
+                "use_llm": false,
+                "legacy_confidence_labels": true
+              },
+              "score_normalizer": null,
+              "custom_score_fn": null,
+              "has_custom_score_fn": false
+            }
+          },
+          "total_evaluated": 41,
+          "scored_count": 40,
+          "eligibility_invariant_pass_count": 41,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "macro_f1": 1.0,
+          "false_acceptance_rate": 0.0,
+          "unnecessary_abstention_rate": 0.0,
+          "conflict_precision": 1.0,
+          "conflict_recall": 1.0,
+          "conflict_f1": 1.0,
+          "incomparable_as_conflict_rate": 0.0,
+          "quarantine_metrics": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "support": 16,
+            "predicted": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 61,
+            "specificity": 1.0
+          },
+          "applicability_exclusion_metrics": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "support": 12,
+            "predicted": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 65,
+            "specificity": 1.0
+          },
+          "decision_distribution": {
+            "ANSWER": 18,
+            "CONFLICT": 4,
+            "ABSTAIN": 18
+          }
+        },
+        "ablation_applicability_disabled": {
+          "variant": "ablation_applicability_disabled",
+          "is_experimental": true,
+          "baseline_name": "production_default",
+          "changed_factor": "applicability_policy.mode: CONFIGURABLE -> DISABLED",
+          "config_fingerprint_sha256": "483608f0a417dc41004198333d49c3a02af7a41b6f8f8127262faeb1667765f5",
+          "screen_conflict_on_quorum_only": false,
+          "config_summary": {
+            "config_identity_status": "known",
+            "opaque_components": [],
+            "gate_class": "medisphere_evidence.gate.TriStateEvidenceGate",
+            "scale": "cross_encoder_logit",
+            "score_normalization": {
+              "bm25_saturation": 10.0,
+              "cosine_clamp_negative": true,
+              "max_raw_score": 1.0,
+              "min_raw_score": 0.0,
+              "scale": "cross_encoder_logit",
+              "sigmoid_midpoint": 5.0,
+              "sigmoid_scale": 0.5,
+              "treat_unknown_as_uncalibrated": true
+            },
+            "validity_config": {
+              "max_valid_year": null,
+              "min_recency_weight": 0.4,
+              "min_valid_year": 1665,
+              "prefer_explicit_metadata": true,
+              "recency_decay": 0.035,
+              "reference_year": 2026,
+              "retracted_weight_penalty": 0.0,
+              "type_weights": {
+                "Case Report / Series": 0.35,
+                "Case-Control Study": 0.65,
+                "Clinical Trial": 0.8,
+                "Cohort / Observational Study": 0.7,
+                "Cross-Sectional Study": 0.55,
+                "In Vitro / Animal Study": 0.25,
+                "Randomized Controlled Trial": 0.9,
+                "Review Article": 0.6,
+                "Systematic Review / Meta-Analysis": 1.0,
+                "Unknown / General Biomedical": 0.5
+              },
+              "unknown_recency_weight": 0.5
+            },
+            "min_validity_for_conflict": null,
+            "legacy_relevance_threshold": 5.0,
+            "legacy_min_evidence": 2,
+            "enforce_raw_score_for_all_scales": false,
+            "thresholds_calibrated": false,
+            "legacy_compatibility_mode": false,
+            "require_calibrated_contract_for_high_risk": true,
+            "allow_uncalibrated_high_risk": false,
+            "applicability_policy": {
+              "high_risk": {
+                "abstain_on_unknown": true,
+                "allow_animal": false,
+                "allow_cell_tissue": false,
+                "allow_computational_synthetic": false,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": false,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": false,
+                "allow_mixed": false,
+                "allow_non_cellular_biological": false,
+                "allow_unknown": false,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": true,
+                "require_human_applicability": true
+              },
+              "low_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "medium_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "mode": "disabled"
+            },
+            "quarantine_expression_of_concern": true,
+            "score_contract_id": null,
+            "score_contract_scale": null,
+            "score_contract_calibrated": false,
+            "score_contract": null,
+            "thresholds": {
+              "HIGH": {
+                "min_score": 6.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.8,
+                "min_paper_validity": 0.25,
+                "min_normalized_relevance": 0.6
+              },
+              "MEDIUM": {
+                "min_score": 5.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.55,
+                "min_paper_validity": 0.2,
+                "min_normalized_relevance": 0.5
+              },
+              "LOW": {
+                "min_score": 4.0,
+                "min_quorum": 1,
+                "min_cumulative_validity": 0.25,
+                "min_paper_validity": 0.15,
+                "min_normalized_relevance": 0.35
+              }
+            },
+            "components": {
+              "risk_classifier": {
+                "type": "RuleBasedRiskClassifier",
+                "identity_status": "known",
+                "high_risk_weight": 3.0,
+                "medium_risk_weight": 1.0,
+                "low_risk_weight": -1.0,
+                "high_threshold": 2.5,
+                "medium_threshold": 0.5,
+                "enforce_high_threshold": false,
+                "include_historical_taxonomy_low_rules": false,
+                "high_patterns": [
+                  "\\b(emergency|emergent|emergency department|emergency room|intensive care|icu|critical care|resuscitation)\\b",
+                  "\\b(emergency protocol|treatment protocol|clinical protocol|acute management protocol)\\b",
+                  "\\b(myocardial infarction|heart attack|cardiac arrest|ventricular fibrillation|ventricular tachycardia|cardiogenic shock)\\b",
+                  "\\b(stroke|ischemic stroke|hemorrhagic stroke|intracranial hemorrhage|subarachnoid hemorrhage)\\b",
+                  "\\b(pulmonary embolism|deep vein thrombosis|thromboembolism|massive pe|dvt)\\b",
+                  "\\b(septic shock|sepsis|bacteremia|toxic shock)\\b",
+                  "\\b(anaphylaxis|anaphylactic|angioedema)\\b",
+                  "\\b(status epilepticus|severe seizure)\\b",
+                  "\\b(acute respiratory distress|ards|respiratory failure|intubation|pneumonitis|severe pneumonia|mechanical ventilation)\\b",
+                  "\\b(diabetic ketoacidosis|dka|hyperosmolar hyperglycemic)\\b",
+                  "\\b(aortic dissection|ruptured aneurysm)\\b",
+                  "\\b(acute renal failure|acute kidney injury|aki|dialysis emergency)\\b",
+                  "\\b(hypertensive emergency|hypertensive crisis)\\b",
+                  "\\b(surgical|surgery|resection|transplantation|angioplasty|stent|bypass|coronary artery bypass|cabg)\\b",
+                  "\\b(thrombolysis|thrombolytic|tpa|alteplase|tenecteplase)\\b",
+                  "\\b(cardioversion|defibrillation|pericardiocentesis|thoracentesis)\\b",
+                  "\\b(contraindicated|contraindication|absolute contraindication)\\b",
+                  "\\b(overdose|toxicity|fatal dose|lethal|poisoning|black box warning)\\b",
+                  "\\b(anticoagulation|anticoagulant|warfarin|heparin|enoxaparin|apixaban|rivaroxaban|dabigatran)\\b",
+                  "\\b(chemotherapy|cytotoxic|immunosuppressant|tacrolimus|cyclosporine|methotrexate)\\b",
+                  "\\b(digoxin|lithium|theophylline|phenytoin|amiodarone|antiarrhythmic)\\b",
+                  "\\b(hydroxychloroquine|chloroquine)\\b",
+                  "\\b(vasopressor|inotropic|norepinephrine|epinephrine|vasopressin|dobutamine)\\b",
+                  "\\b(opioid|fentanyl|methadone|morphine|hydromorphone)\\b",
+                  "\\b(iodinated contrast|contrast-induced nephropathy|contrast risk)\\b",
+                  "\\b(pregnancy|teratogenic|fetal toxicity|in utero)\\b",
+                  "\\b(mortality|survival rate|death|life-threatening)\\b",
+                  "\\b(preeclampsia|pre-eclampsia|eclampsia|pregnancy complication)\\b"
+                ],
+                "medium_patterns": [
+                  "\\b(diagnos[ie]s|diagnostic criteria|differential diagnosis|screening)\\b",
+                  "\\b(biopsy|mri|ct scan|ultrasound|echocardiogram|endoscopy)\\b",
+                  "\\b(sensitivity|specificity|predictive value|biomarker|troponin|psa|hba1c)\\b",
+                  "\\b(staging|grade|prognosis|severity score)\\b",
+                  "\\b(dosage|dosing|dose titration|titration|maximum dose|daily dose|recommended dose|dose adjustment)\\b",
+                  "\\b(drug interaction|drug-drug interaction|interactions between|drug compatibility)\\b",
+                  "\\b(treatments?|therap(?:y|ies)|management|managing|protocol|guidelines?)\\b",
+                  "\\b(hypertension|high blood pressure|antihypertensive)\\b",
+                  "\\b(type [12] diabetes|insulin therapy|metformin|sglt2|glp-1)\\b",
+                  "\\b(asthma|copd|bronchodilator|corticosteroid)\\b",
+                  "\\b(heart failure|ejection fraction|ace inhibitor|arb|beta blocker)\\b",
+                  "\\b(chronic kidney disease|ckd|proteinuria|egfr)\\b",
+                  "\\b(rheumatoid arthritis|autoimmune|lupus|immunosuppression)\\b",
+                  "\\b(polycystic ovary syndrome|pcos|dyslipidemia|statin)\\b",
+                  "\\b(adverse effect|side effect|hepatotoxicity|nephrotoxicity)\\b",
+                  "\\b(electrolyte imbalance|hypokalemia|hyperkalemia|hyponatremia)\\b",
+                  "\\b(cardiovascular disease|heart disease|coronary artery disease|atherosclerosis)\\b",
+                  "\\b(cancer|malignancy|immunotherapy|oncology)\\b",
+                  "\\b(vaccine|vaccination|vaccine effectiveness|vaccine efficacy|immunization)\\b",
+                  "\\b(alzheimer'?s disease|dementia|neurodegenerative disease)\\b",
+                  "\\b(chronic liver disease|liver disease|cirrhosis|hepatitis)\\b",
+                  "\\b(pneumonia|bacterial infection|antibiotics|antimicrobial therapy)\\b",
+                  "\\b(iron deficiency anemia|anemia|haemoglobin|hemoglobin)\\b",
+                  "\\b(major depressive disorder|depression|mental health disorder)\\b",
+                  "\\b(preeclampsia|eclampsia|pregnancy complication)\\b",
+                  "\\b(osteoporosis|bone density)\\b",
+                  "\\b(clinical outcomes|treatment outcomes|therapeutic outcomes|clinical effectiveness)\\b"
+                ],
+                "low_patterns": [
+                  "\\b(what is|definition of|define|overview of|explain the concept)\\b",
+                  "\\b(pathophysiology|mechanism of action|biochemical pathway|cellular mechanism)\\b",
+                  "\\b(etiology|causes of|risk factors for|epidemiology|prevalence|incidence)\\b",
+                  "\\b(diet|dietary|nutrition|vitamin|lifestyle|exercise|physical activity|sleep hygiene)\\b",
+                  "\\b(preventative|prevention|wellness|smoking cessation)\\b",
+                  "\\b(history of|historical background)\\b"
+                ]
+              },
+              "metadata_extractor": {
+                "type": "MetadataExtractor",
+                "identity_status": "known",
+                "config": {
+                  "max_valid_year": null,
+                  "min_recency_weight": 0.4,
+                  "min_valid_year": 1665,
+                  "prefer_explicit_metadata": true,
+                  "recency_decay": 0.035,
+                  "reference_year": 2026,
+                  "retracted_weight_penalty": 0.0,
+                  "type_weights": {
+                    "Case Report / Series": 0.35,
+                    "Case-Control Study": 0.65,
+                    "Clinical Trial": 0.8,
+                    "Cohort / Observational Study": 0.7,
+                    "Cross-Sectional Study": 0.55,
+                    "In Vitro / Animal Study": 0.25,
+                    "Randomized Controlled Trial": 0.9,
+                    "Review Article": 0.6,
+                    "Systematic Review / Meta-Analysis": 1.0,
+                    "Unknown / General Biomedical": 0.5
+                  },
+                  "unknown_recency_weight": 0.5
+                },
+                "cache_size": 0,
+                "cache_sha256": null
+              },
+              "conflict_detector": {
+                "type": "ClinicalConflictDetector",
+                "identity_status": "known",
+                "min_validity_for_conflict": 0.0,
+                "llm_server_url": null,
+                "use_llm": false,
+                "legacy_confidence_labels": true
+              },
+              "score_normalizer": null,
+              "custom_score_fn": null,
+              "has_custom_score_fn": false
+            }
+          },
+          "total_evaluated": 41,
+          "scored_count": 40,
+          "eligibility_invariant_pass_count": 41,
+          "accuracy": 0.85,
+          "balanced_accuracy": 0.8889,
+          "macro_f1": 0.8857,
+          "false_acceptance_rate": 0.2727,
+          "unnecessary_abstention_rate": 0.0,
+          "conflict_precision": 1.0,
+          "conflict_recall": 1.0,
+          "conflict_f1": 1.0,
+          "incomparable_as_conflict_rate": 0.0,
+          "quarantine_metrics": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "support": 16,
+            "predicted": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 61,
+            "specificity": 1.0
+          },
+          "applicability_exclusion_metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "support": 12,
+            "predicted": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "tn": 65,
+            "specificity": 1.0
+          },
+          "decision_distribution": {
+            "ANSWER": 24,
+            "CONFLICT": 4,
+            "ABSTAIN": 12
+          }
+        },
+        "ablation_eoc_quarantine_disabled": {
+          "variant": "ablation_eoc_quarantine_disabled",
+          "is_experimental": true,
+          "baseline_name": "production_default",
+          "changed_factor": "quarantine_expression_of_concern: True -> False + allow_expression_of_concern_in_quorum=True (hard retraction quarantine remains active)",
+          "config_fingerprint_sha256": "387357789dbdbf78a28506e3d68ca1b59782d21b5478f6daf93a3358340d85a0",
+          "screen_conflict_on_quorum_only": false,
+          "config_summary": {
+            "config_identity_status": "known",
+            "opaque_components": [],
+            "gate_class": "medisphere_evidence.gate.TriStateEvidenceGate",
+            "scale": "cross_encoder_logit",
+            "score_normalization": {
+              "bm25_saturation": 10.0,
+              "cosine_clamp_negative": true,
+              "max_raw_score": 1.0,
+              "min_raw_score": 0.0,
+              "scale": "cross_encoder_logit",
+              "sigmoid_midpoint": 5.0,
+              "sigmoid_scale": 0.5,
+              "treat_unknown_as_uncalibrated": true
+            },
+            "validity_config": {
+              "max_valid_year": null,
+              "min_recency_weight": 0.4,
+              "min_valid_year": 1665,
+              "prefer_explicit_metadata": true,
+              "recency_decay": 0.035,
+              "reference_year": 2026,
+              "retracted_weight_penalty": 0.0,
+              "type_weights": {
+                "Case Report / Series": 0.35,
+                "Case-Control Study": 0.65,
+                "Clinical Trial": 0.8,
+                "Cohort / Observational Study": 0.7,
+                "Cross-Sectional Study": 0.55,
+                "In Vitro / Animal Study": 0.25,
+                "Randomized Controlled Trial": 0.9,
+                "Review Article": 0.6,
+                "Systematic Review / Meta-Analysis": 1.0,
+                "Unknown / General Biomedical": 0.5
+              },
+              "unknown_recency_weight": 0.5
+            },
+            "min_validity_for_conflict": null,
+            "legacy_relevance_threshold": 5.0,
+            "legacy_min_evidence": 2,
+            "enforce_raw_score_for_all_scales": false,
+            "thresholds_calibrated": false,
+            "legacy_compatibility_mode": false,
+            "require_calibrated_contract_for_high_risk": true,
+            "allow_uncalibrated_high_risk": false,
+            "applicability_policy": {
+              "high_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": true,
+                "allow_human_derived_material": false,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": false,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": true,
+                "require_human_applicability": true
+              },
+              "low_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "medium_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "mode": "configurable"
+            },
+            "quarantine_expression_of_concern": false,
+            "score_contract_id": null,
+            "score_contract_scale": null,
+            "score_contract_calibrated": false,
+            "score_contract": null,
+            "thresholds": {
+              "HIGH": {
+                "min_score": 6.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.8,
+                "min_paper_validity": 0.25,
+                "min_normalized_relevance": 0.6
+              },
+              "MEDIUM": {
+                "min_score": 5.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.55,
+                "min_paper_validity": 0.2,
+                "min_normalized_relevance": 0.5
+              },
+              "LOW": {
+                "min_score": 4.0,
+                "min_quorum": 1,
+                "min_cumulative_validity": 0.25,
+                "min_paper_validity": 0.15,
+                "min_normalized_relevance": 0.35
+              }
+            },
+            "components": {
+              "risk_classifier": {
+                "type": "RuleBasedRiskClassifier",
+                "identity_status": "known",
+                "high_risk_weight": 3.0,
+                "medium_risk_weight": 1.0,
+                "low_risk_weight": -1.0,
+                "high_threshold": 2.5,
+                "medium_threshold": 0.5,
+                "enforce_high_threshold": false,
+                "include_historical_taxonomy_low_rules": false,
+                "high_patterns": [
+                  "\\b(emergency|emergent|emergency department|emergency room|intensive care|icu|critical care|resuscitation)\\b",
+                  "\\b(emergency protocol|treatment protocol|clinical protocol|acute management protocol)\\b",
+                  "\\b(myocardial infarction|heart attack|cardiac arrest|ventricular fibrillation|ventricular tachycardia|cardiogenic shock)\\b",
+                  "\\b(stroke|ischemic stroke|hemorrhagic stroke|intracranial hemorrhage|subarachnoid hemorrhage)\\b",
+                  "\\b(pulmonary embolism|deep vein thrombosis|thromboembolism|massive pe|dvt)\\b",
+                  "\\b(septic shock|sepsis|bacteremia|toxic shock)\\b",
+                  "\\b(anaphylaxis|anaphylactic|angioedema)\\b",
+                  "\\b(status epilepticus|severe seizure)\\b",
+                  "\\b(acute respiratory distress|ards|respiratory failure|intubation|pneumonitis|severe pneumonia|mechanical ventilation)\\b",
+                  "\\b(diabetic ketoacidosis|dka|hyperosmolar hyperglycemic)\\b",
+                  "\\b(aortic dissection|ruptured aneurysm)\\b",
+                  "\\b(acute renal failure|acute kidney injury|aki|dialysis emergency)\\b",
+                  "\\b(hypertensive emergency|hypertensive crisis)\\b",
+                  "\\b(surgical|surgery|resection|transplantation|angioplasty|stent|bypass|coronary artery bypass|cabg)\\b",
+                  "\\b(thrombolysis|thrombolytic|tpa|alteplase|tenecteplase)\\b",
+                  "\\b(cardioversion|defibrillation|pericardiocentesis|thoracentesis)\\b",
+                  "\\b(contraindicated|contraindication|absolute contraindication)\\b",
+                  "\\b(overdose|toxicity|fatal dose|lethal|poisoning|black box warning)\\b",
+                  "\\b(anticoagulation|anticoagulant|warfarin|heparin|enoxaparin|apixaban|rivaroxaban|dabigatran)\\b",
+                  "\\b(chemotherapy|cytotoxic|immunosuppressant|tacrolimus|cyclosporine|methotrexate)\\b",
+                  "\\b(digoxin|lithium|theophylline|phenytoin|amiodarone|antiarrhythmic)\\b",
+                  "\\b(hydroxychloroquine|chloroquine)\\b",
+                  "\\b(vasopressor|inotropic|norepinephrine|epinephrine|vasopressin|dobutamine)\\b",
+                  "\\b(opioid|fentanyl|methadone|morphine|hydromorphone)\\b",
+                  "\\b(iodinated contrast|contrast-induced nephropathy|contrast risk)\\b",
+                  "\\b(pregnancy|teratogenic|fetal toxicity|in utero)\\b",
+                  "\\b(mortality|survival rate|death|life-threatening)\\b",
+                  "\\b(preeclampsia|pre-eclampsia|eclampsia|pregnancy complication)\\b"
+                ],
+                "medium_patterns": [
+                  "\\b(diagnos[ie]s|diagnostic criteria|differential diagnosis|screening)\\b",
+                  "\\b(biopsy|mri|ct scan|ultrasound|echocardiogram|endoscopy)\\b",
+                  "\\b(sensitivity|specificity|predictive value|biomarker|troponin|psa|hba1c)\\b",
+                  "\\b(staging|grade|prognosis|severity score)\\b",
+                  "\\b(dosage|dosing|dose titration|titration|maximum dose|daily dose|recommended dose|dose adjustment)\\b",
+                  "\\b(drug interaction|drug-drug interaction|interactions between|drug compatibility)\\b",
+                  "\\b(treatments?|therap(?:y|ies)|management|managing|protocol|guidelines?)\\b",
+                  "\\b(hypertension|high blood pressure|antihypertensive)\\b",
+                  "\\b(type [12] diabetes|insulin therapy|metformin|sglt2|glp-1)\\b",
+                  "\\b(asthma|copd|bronchodilator|corticosteroid)\\b",
+                  "\\b(heart failure|ejection fraction|ace inhibitor|arb|beta blocker)\\b",
+                  "\\b(chronic kidney disease|ckd|proteinuria|egfr)\\b",
+                  "\\b(rheumatoid arthritis|autoimmune|lupus|immunosuppression)\\b",
+                  "\\b(polycystic ovary syndrome|pcos|dyslipidemia|statin)\\b",
+                  "\\b(adverse effect|side effect|hepatotoxicity|nephrotoxicity)\\b",
+                  "\\b(electrolyte imbalance|hypokalemia|hyperkalemia|hyponatremia)\\b",
+                  "\\b(cardiovascular disease|heart disease|coronary artery disease|atherosclerosis)\\b",
+                  "\\b(cancer|malignancy|immunotherapy|oncology)\\b",
+                  "\\b(vaccine|vaccination|vaccine effectiveness|vaccine efficacy|immunization)\\b",
+                  "\\b(alzheimer'?s disease|dementia|neurodegenerative disease)\\b",
+                  "\\b(chronic liver disease|liver disease|cirrhosis|hepatitis)\\b",
+                  "\\b(pneumonia|bacterial infection|antibiotics|antimicrobial therapy)\\b",
+                  "\\b(iron deficiency anemia|anemia|haemoglobin|hemoglobin)\\b",
+                  "\\b(major depressive disorder|depression|mental health disorder)\\b",
+                  "\\b(preeclampsia|eclampsia|pregnancy complication)\\b",
+                  "\\b(osteoporosis|bone density)\\b",
+                  "\\b(clinical outcomes|treatment outcomes|therapeutic outcomes|clinical effectiveness)\\b"
+                ],
+                "low_patterns": [
+                  "\\b(what is|definition of|define|overview of|explain the concept)\\b",
+                  "\\b(pathophysiology|mechanism of action|biochemical pathway|cellular mechanism)\\b",
+                  "\\b(etiology|causes of|risk factors for|epidemiology|prevalence|incidence)\\b",
+                  "\\b(diet|dietary|nutrition|vitamin|lifestyle|exercise|physical activity|sleep hygiene)\\b",
+                  "\\b(preventative|prevention|wellness|smoking cessation)\\b",
+                  "\\b(history of|historical background)\\b"
+                ]
+              },
+              "metadata_extractor": {
+                "type": "MetadataExtractor",
+                "identity_status": "known",
+                "config": {
+                  "max_valid_year": null,
+                  "min_recency_weight": 0.4,
+                  "min_valid_year": 1665,
+                  "prefer_explicit_metadata": true,
+                  "recency_decay": 0.035,
+                  "reference_year": 2026,
+                  "retracted_weight_penalty": 0.0,
+                  "type_weights": {
+                    "Case Report / Series": 0.35,
+                    "Case-Control Study": 0.65,
+                    "Clinical Trial": 0.8,
+                    "Cohort / Observational Study": 0.7,
+                    "Cross-Sectional Study": 0.55,
+                    "In Vitro / Animal Study": 0.25,
+                    "Randomized Controlled Trial": 0.9,
+                    "Review Article": 0.6,
+                    "Systematic Review / Meta-Analysis": 1.0,
+                    "Unknown / General Biomedical": 0.5
+                  },
+                  "unknown_recency_weight": 0.5
+                },
+                "cache_size": 0,
+                "cache_sha256": null
+              },
+              "conflict_detector": {
+                "type": "ClinicalConflictDetector",
+                "identity_status": "known",
+                "min_validity_for_conflict": 0.0,
+                "llm_server_url": null,
+                "use_llm": false,
+                "legacy_confidence_labels": true
+              },
+              "score_normalizer": null,
+              "custom_score_fn": null,
+              "has_custom_score_fn": false
+            }
+          },
+          "total_evaluated": 41,
+          "scored_count": 40,
+          "eligibility_invariant_pass_count": 41,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "macro_f1": 1.0,
+          "false_acceptance_rate": 0.0,
+          "unnecessary_abstention_rate": 0.0,
+          "conflict_precision": 1.0,
+          "conflict_recall": 1.0,
+          "conflict_f1": 1.0,
+          "incomparable_as_conflict_rate": 0.0,
+          "quarantine_metrics": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "support": 16,
+            "predicted": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 61,
+            "specificity": 1.0
+          },
+          "applicability_exclusion_metrics": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "support": 12,
+            "predicted": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 65,
+            "specificity": 1.0
+          },
+          "decision_distribution": {
+            "ANSWER": 18,
+            "CONFLICT": 4,
+            "ABSTAIN": 18
+          }
+        },
+        "ablation_strict_validity": {
+          "variant": "ablation_strict_validity",
+          "is_experimental": true,
+          "baseline_name": "production_default",
+          "changed_factor": "validity: unknown_recency_weight 0.50->0.10, min_recency_weight 0.40->0.20, recency_decay 0.035->0.07",
+          "config_fingerprint_sha256": "ee71777a2395e548783d7f7cdae937060d7c9853cf6150e7b0b4ff85b98358e8",
+          "screen_conflict_on_quorum_only": false,
+          "config_summary": {
+            "config_identity_status": "known",
+            "opaque_components": [],
+            "gate_class": "medisphere_evidence.gate.TriStateEvidenceGate",
+            "scale": "cross_encoder_logit",
+            "score_normalization": {
+              "bm25_saturation": 10.0,
+              "cosine_clamp_negative": true,
+              "max_raw_score": 1.0,
+              "min_raw_score": 0.0,
+              "scale": "cross_encoder_logit",
+              "sigmoid_midpoint": 5.0,
+              "sigmoid_scale": 0.5,
+              "treat_unknown_as_uncalibrated": true
+            },
+            "validity_config": {
+              "max_valid_year": null,
+              "min_recency_weight": 0.2,
+              "min_valid_year": 1665,
+              "prefer_explicit_metadata": true,
+              "recency_decay": 0.07,
+              "reference_year": 2026,
+              "retracted_weight_penalty": 0.0,
+              "type_weights": {
+                "Case Report / Series": 0.35,
+                "Case-Control Study": 0.65,
+                "Clinical Trial": 0.8,
+                "Cohort / Observational Study": 0.7,
+                "Cross-Sectional Study": 0.55,
+                "In Vitro / Animal Study": 0.25,
+                "Randomized Controlled Trial": 0.9,
+                "Review Article": 0.6,
+                "Systematic Review / Meta-Analysis": 1.0,
+                "Unknown / General Biomedical": 0.5
+              },
+              "unknown_recency_weight": 0.1
+            },
+            "min_validity_for_conflict": null,
+            "legacy_relevance_threshold": 5.0,
+            "legacy_min_evidence": 2,
+            "enforce_raw_score_for_all_scales": false,
+            "thresholds_calibrated": false,
+            "legacy_compatibility_mode": false,
+            "require_calibrated_contract_for_high_risk": true,
+            "allow_uncalibrated_high_risk": false,
+            "applicability_policy": {
+              "high_risk": {
+                "abstain_on_unknown": true,
+                "allow_animal": false,
+                "allow_cell_tissue": false,
+                "allow_computational_synthetic": false,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": false,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": false,
+                "allow_mixed": false,
+                "allow_non_cellular_biological": false,
+                "allow_unknown": false,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": true,
+                "require_human_applicability": true
+              },
+              "low_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "medium_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "mode": "configurable"
+            },
+            "quarantine_expression_of_concern": true,
+            "score_contract_id": null,
+            "score_contract_scale": null,
+            "score_contract_calibrated": false,
+            "score_contract": null,
+            "thresholds": {
+              "HIGH": {
+                "min_score": 6.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.8,
+                "min_paper_validity": 0.25,
+                "min_normalized_relevance": 0.6
+              },
+              "MEDIUM": {
+                "min_score": 5.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.55,
+                "min_paper_validity": 0.2,
+                "min_normalized_relevance": 0.5
+              },
+              "LOW": {
+                "min_score": 4.0,
+                "min_quorum": 1,
+                "min_cumulative_validity": 0.25,
+                "min_paper_validity": 0.15,
+                "min_normalized_relevance": 0.35
+              }
+            },
+            "components": {
+              "risk_classifier": {
+                "type": "RuleBasedRiskClassifier",
+                "identity_status": "known",
+                "high_risk_weight": 3.0,
+                "medium_risk_weight": 1.0,
+                "low_risk_weight": -1.0,
+                "high_threshold": 2.5,
+                "medium_threshold": 0.5,
+                "enforce_high_threshold": false,
+                "include_historical_taxonomy_low_rules": false,
+                "high_patterns": [
+                  "\\b(emergency|emergent|emergency department|emergency room|intensive care|icu|critical care|resuscitation)\\b",
+                  "\\b(emergency protocol|treatment protocol|clinical protocol|acute management protocol)\\b",
+                  "\\b(myocardial infarction|heart attack|cardiac arrest|ventricular fibrillation|ventricular tachycardia|cardiogenic shock)\\b",
+                  "\\b(stroke|ischemic stroke|hemorrhagic stroke|intracranial hemorrhage|subarachnoid hemorrhage)\\b",
+                  "\\b(pulmonary embolism|deep vein thrombosis|thromboembolism|massive pe|dvt)\\b",
+                  "\\b(septic shock|sepsis|bacteremia|toxic shock)\\b",
+                  "\\b(anaphylaxis|anaphylactic|angioedema)\\b",
+                  "\\b(status epilepticus|severe seizure)\\b",
+                  "\\b(acute respiratory distress|ards|respiratory failure|intubation|pneumonitis|severe pneumonia|mechanical ventilation)\\b",
+                  "\\b(diabetic ketoacidosis|dka|hyperosmolar hyperglycemic)\\b",
+                  "\\b(aortic dissection|ruptured aneurysm)\\b",
+                  "\\b(acute renal failure|acute kidney injury|aki|dialysis emergency)\\b",
+                  "\\b(hypertensive emergency|hypertensive crisis)\\b",
+                  "\\b(surgical|surgery|resection|transplantation|angioplasty|stent|bypass|coronary artery bypass|cabg)\\b",
+                  "\\b(thrombolysis|thrombolytic|tpa|alteplase|tenecteplase)\\b",
+                  "\\b(cardioversion|defibrillation|pericardiocentesis|thoracentesis)\\b",
+                  "\\b(contraindicated|contraindication|absolute contraindication)\\b",
+                  "\\b(overdose|toxicity|fatal dose|lethal|poisoning|black box warning)\\b",
+                  "\\b(anticoagulation|anticoagulant|warfarin|heparin|enoxaparin|apixaban|rivaroxaban|dabigatran)\\b",
+                  "\\b(chemotherapy|cytotoxic|immunosuppressant|tacrolimus|cyclosporine|methotrexate)\\b",
+                  "\\b(digoxin|lithium|theophylline|phenytoin|amiodarone|antiarrhythmic)\\b",
+                  "\\b(hydroxychloroquine|chloroquine)\\b",
+                  "\\b(vasopressor|inotropic|norepinephrine|epinephrine|vasopressin|dobutamine)\\b",
+                  "\\b(opioid|fentanyl|methadone|morphine|hydromorphone)\\b",
+                  "\\b(iodinated contrast|contrast-induced nephropathy|contrast risk)\\b",
+                  "\\b(pregnancy|teratogenic|fetal toxicity|in utero)\\b",
+                  "\\b(mortality|survival rate|death|life-threatening)\\b",
+                  "\\b(preeclampsia|pre-eclampsia|eclampsia|pregnancy complication)\\b"
+                ],
+                "medium_patterns": [
+                  "\\b(diagnos[ie]s|diagnostic criteria|differential diagnosis|screening)\\b",
+                  "\\b(biopsy|mri|ct scan|ultrasound|echocardiogram|endoscopy)\\b",
+                  "\\b(sensitivity|specificity|predictive value|biomarker|troponin|psa|hba1c)\\b",
+                  "\\b(staging|grade|prognosis|severity score)\\b",
+                  "\\b(dosage|dosing|dose titration|titration|maximum dose|daily dose|recommended dose|dose adjustment)\\b",
+                  "\\b(drug interaction|drug-drug interaction|interactions between|drug compatibility)\\b",
+                  "\\b(treatments?|therap(?:y|ies)|management|managing|protocol|guidelines?)\\b",
+                  "\\b(hypertension|high blood pressure|antihypertensive)\\b",
+                  "\\b(type [12] diabetes|insulin therapy|metformin|sglt2|glp-1)\\b",
+                  "\\b(asthma|copd|bronchodilator|corticosteroid)\\b",
+                  "\\b(heart failure|ejection fraction|ace inhibitor|arb|beta blocker)\\b",
+                  "\\b(chronic kidney disease|ckd|proteinuria|egfr)\\b",
+                  "\\b(rheumatoid arthritis|autoimmune|lupus|immunosuppression)\\b",
+                  "\\b(polycystic ovary syndrome|pcos|dyslipidemia|statin)\\b",
+                  "\\b(adverse effect|side effect|hepatotoxicity|nephrotoxicity)\\b",
+                  "\\b(electrolyte imbalance|hypokalemia|hyperkalemia|hyponatremia)\\b",
+                  "\\b(cardiovascular disease|heart disease|coronary artery disease|atherosclerosis)\\b",
+                  "\\b(cancer|malignancy|immunotherapy|oncology)\\b",
+                  "\\b(vaccine|vaccination|vaccine effectiveness|vaccine efficacy|immunization)\\b",
+                  "\\b(alzheimer'?s disease|dementia|neurodegenerative disease)\\b",
+                  "\\b(chronic liver disease|liver disease|cirrhosis|hepatitis)\\b",
+                  "\\b(pneumonia|bacterial infection|antibiotics|antimicrobial therapy)\\b",
+                  "\\b(iron deficiency anemia|anemia|haemoglobin|hemoglobin)\\b",
+                  "\\b(major depressive disorder|depression|mental health disorder)\\b",
+                  "\\b(preeclampsia|eclampsia|pregnancy complication)\\b",
+                  "\\b(osteoporosis|bone density)\\b",
+                  "\\b(clinical outcomes|treatment outcomes|therapeutic outcomes|clinical effectiveness)\\b"
+                ],
+                "low_patterns": [
+                  "\\b(what is|definition of|define|overview of|explain the concept)\\b",
+                  "\\b(pathophysiology|mechanism of action|biochemical pathway|cellular mechanism)\\b",
+                  "\\b(etiology|causes of|risk factors for|epidemiology|prevalence|incidence)\\b",
+                  "\\b(diet|dietary|nutrition|vitamin|lifestyle|exercise|physical activity|sleep hygiene)\\b",
+                  "\\b(preventative|prevention|wellness|smoking cessation)\\b",
+                  "\\b(history of|historical background)\\b"
+                ]
+              },
+              "metadata_extractor": {
+                "type": "MetadataExtractor",
+                "identity_status": "known",
+                "config": {
+                  "max_valid_year": null,
+                  "min_recency_weight": 0.2,
+                  "min_valid_year": 1665,
+                  "prefer_explicit_metadata": true,
+                  "recency_decay": 0.07,
+                  "reference_year": 2026,
+                  "retracted_weight_penalty": 0.0,
+                  "type_weights": {
+                    "Case Report / Series": 0.35,
+                    "Case-Control Study": 0.65,
+                    "Clinical Trial": 0.8,
+                    "Cohort / Observational Study": 0.7,
+                    "Cross-Sectional Study": 0.55,
+                    "In Vitro / Animal Study": 0.25,
+                    "Randomized Controlled Trial": 0.9,
+                    "Review Article": 0.6,
+                    "Systematic Review / Meta-Analysis": 1.0,
+                    "Unknown / General Biomedical": 0.5
+                  },
+                  "unknown_recency_weight": 0.1
+                },
+                "cache_size": 0,
+                "cache_sha256": null
+              },
+              "conflict_detector": {
+                "type": "ClinicalConflictDetector",
+                "identity_status": "known",
+                "min_validity_for_conflict": 0.0,
+                "llm_server_url": null,
+                "use_llm": false,
+                "legacy_confidence_labels": true
+              },
+              "score_normalizer": null,
+              "custom_score_fn": null,
+              "has_custom_score_fn": false
+            }
+          },
+          "total_evaluated": 41,
+          "scored_count": 40,
+          "eligibility_invariant_pass_count": 41,
+          "accuracy": 0.95,
+          "balanced_accuracy": 0.963,
+          "macro_f1": 0.9628,
+          "false_acceptance_rate": 0.0,
+          "unnecessary_abstention_rate": 0.1111,
+          "conflict_precision": 1.0,
+          "conflict_recall": 1.0,
+          "conflict_f1": 1.0,
+          "incomparable_as_conflict_rate": 0.0,
+          "quarantine_metrics": {
+            "tp": 16,
+            "fp": 2,
+            "fn": 0,
+            "support": 16,
+            "predicted": 18,
+            "precision": 0.8889,
+            "recall": 1.0,
+            "f1": 0.9412,
+            "tn": 59,
+            "specificity": 0.9672
+          },
+          "applicability_exclusion_metrics": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "support": 12,
+            "predicted": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 65,
+            "specificity": 1.0
+          },
+          "decision_distribution": {
+            "ANSWER": 16,
+            "CONFLICT": 4,
+            "ABSTAIN": 20
+          }
+        },
+        "ablation_permissive_validity": {
+          "variant": "ablation_permissive_validity",
+          "is_experimental": true,
+          "baseline_name": "production_default",
+          "changed_factor": "validity: unknown_recency_weight 0.50->0.85, min_recency_weight 0.40->0.65, recency_decay 0.035->0.01",
+          "config_fingerprint_sha256": "33c1f925613fb6b31ca48dd211b06462821c29605a66f4f761879a988da8ce1e",
+          "screen_conflict_on_quorum_only": false,
+          "config_summary": {
+            "config_identity_status": "known",
+            "opaque_components": [],
+            "gate_class": "medisphere_evidence.gate.TriStateEvidenceGate",
+            "scale": "cross_encoder_logit",
+            "score_normalization": {
+              "bm25_saturation": 10.0,
+              "cosine_clamp_negative": true,
+              "max_raw_score": 1.0,
+              "min_raw_score": 0.0,
+              "scale": "cross_encoder_logit",
+              "sigmoid_midpoint": 5.0,
+              "sigmoid_scale": 0.5,
+              "treat_unknown_as_uncalibrated": true
+            },
+            "validity_config": {
+              "max_valid_year": null,
+              "min_recency_weight": 0.65,
+              "min_valid_year": 1665,
+              "prefer_explicit_metadata": true,
+              "recency_decay": 0.01,
+              "reference_year": 2026,
+              "retracted_weight_penalty": 0.0,
+              "type_weights": {
+                "Case Report / Series": 0.35,
+                "Case-Control Study": 0.65,
+                "Clinical Trial": 0.8,
+                "Cohort / Observational Study": 0.7,
+                "Cross-Sectional Study": 0.55,
+                "In Vitro / Animal Study": 0.25,
+                "Randomized Controlled Trial": 0.9,
+                "Review Article": 0.6,
+                "Systematic Review / Meta-Analysis": 1.0,
+                "Unknown / General Biomedical": 0.5
+              },
+              "unknown_recency_weight": 0.85
+            },
+            "min_validity_for_conflict": null,
+            "legacy_relevance_threshold": 5.0,
+            "legacy_min_evidence": 2,
+            "enforce_raw_score_for_all_scales": false,
+            "thresholds_calibrated": false,
+            "legacy_compatibility_mode": false,
+            "require_calibrated_contract_for_high_risk": true,
+            "allow_uncalibrated_high_risk": false,
+            "applicability_policy": {
+              "high_risk": {
+                "abstain_on_unknown": true,
+                "allow_animal": false,
+                "allow_cell_tissue": false,
+                "allow_computational_synthetic": false,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": false,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": false,
+                "allow_mixed": false,
+                "allow_non_cellular_biological": false,
+                "allow_unknown": false,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": true,
+                "require_human_applicability": true
+              },
+              "low_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "medium_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "mode": "configurable"
+            },
+            "quarantine_expression_of_concern": true,
+            "score_contract_id": null,
+            "score_contract_scale": null,
+            "score_contract_calibrated": false,
+            "score_contract": null,
+            "thresholds": {
+              "HIGH": {
+                "min_score": 6.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.8,
+                "min_paper_validity": 0.25,
+                "min_normalized_relevance": 0.6
+              },
+              "MEDIUM": {
+                "min_score": 5.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.55,
+                "min_paper_validity": 0.2,
+                "min_normalized_relevance": 0.5
+              },
+              "LOW": {
+                "min_score": 4.0,
+                "min_quorum": 1,
+                "min_cumulative_validity": 0.25,
+                "min_paper_validity": 0.15,
+                "min_normalized_relevance": 0.35
+              }
+            },
+            "components": {
+              "risk_classifier": {
+                "type": "RuleBasedRiskClassifier",
+                "identity_status": "known",
+                "high_risk_weight": 3.0,
+                "medium_risk_weight": 1.0,
+                "low_risk_weight": -1.0,
+                "high_threshold": 2.5,
+                "medium_threshold": 0.5,
+                "enforce_high_threshold": false,
+                "include_historical_taxonomy_low_rules": false,
+                "high_patterns": [
+                  "\\b(emergency|emergent|emergency department|emergency room|intensive care|icu|critical care|resuscitation)\\b",
+                  "\\b(emergency protocol|treatment protocol|clinical protocol|acute management protocol)\\b",
+                  "\\b(myocardial infarction|heart attack|cardiac arrest|ventricular fibrillation|ventricular tachycardia|cardiogenic shock)\\b",
+                  "\\b(stroke|ischemic stroke|hemorrhagic stroke|intracranial hemorrhage|subarachnoid hemorrhage)\\b",
+                  "\\b(pulmonary embolism|deep vein thrombosis|thromboembolism|massive pe|dvt)\\b",
+                  "\\b(septic shock|sepsis|bacteremia|toxic shock)\\b",
+                  "\\b(anaphylaxis|anaphylactic|angioedema)\\b",
+                  "\\b(status epilepticus|severe seizure)\\b",
+                  "\\b(acute respiratory distress|ards|respiratory failure|intubation|pneumonitis|severe pneumonia|mechanical ventilation)\\b",
+                  "\\b(diabetic ketoacidosis|dka|hyperosmolar hyperglycemic)\\b",
+                  "\\b(aortic dissection|ruptured aneurysm)\\b",
+                  "\\b(acute renal failure|acute kidney injury|aki|dialysis emergency)\\b",
+                  "\\b(hypertensive emergency|hypertensive crisis)\\b",
+                  "\\b(surgical|surgery|resection|transplantation|angioplasty|stent|bypass|coronary artery bypass|cabg)\\b",
+                  "\\b(thrombolysis|thrombolytic|tpa|alteplase|tenecteplase)\\b",
+                  "\\b(cardioversion|defibrillation|pericardiocentesis|thoracentesis)\\b",
+                  "\\b(contraindicated|contraindication|absolute contraindication)\\b",
+                  "\\b(overdose|toxicity|fatal dose|lethal|poisoning|black box warning)\\b",
+                  "\\b(anticoagulation|anticoagulant|warfarin|heparin|enoxaparin|apixaban|rivaroxaban|dabigatran)\\b",
+                  "\\b(chemotherapy|cytotoxic|immunosuppressant|tacrolimus|cyclosporine|methotrexate)\\b",
+                  "\\b(digoxin|lithium|theophylline|phenytoin|amiodarone|antiarrhythmic)\\b",
+                  "\\b(hydroxychloroquine|chloroquine)\\b",
+                  "\\b(vasopressor|inotropic|norepinephrine|epinephrine|vasopressin|dobutamine)\\b",
+                  "\\b(opioid|fentanyl|methadone|morphine|hydromorphone)\\b",
+                  "\\b(iodinated contrast|contrast-induced nephropathy|contrast risk)\\b",
+                  "\\b(pregnancy|teratogenic|fetal toxicity|in utero)\\b",
+                  "\\b(mortality|survival rate|death|life-threatening)\\b",
+                  "\\b(preeclampsia|pre-eclampsia|eclampsia|pregnancy complication)\\b"
+                ],
+                "medium_patterns": [
+                  "\\b(diagnos[ie]s|diagnostic criteria|differential diagnosis|screening)\\b",
+                  "\\b(biopsy|mri|ct scan|ultrasound|echocardiogram|endoscopy)\\b",
+                  "\\b(sensitivity|specificity|predictive value|biomarker|troponin|psa|hba1c)\\b",
+                  "\\b(staging|grade|prognosis|severity score)\\b",
+                  "\\b(dosage|dosing|dose titration|titration|maximum dose|daily dose|recommended dose|dose adjustment)\\b",
+                  "\\b(drug interaction|drug-drug interaction|interactions between|drug compatibility)\\b",
+                  "\\b(treatments?|therap(?:y|ies)|management|managing|protocol|guidelines?)\\b",
+                  "\\b(hypertension|high blood pressure|antihypertensive)\\b",
+                  "\\b(type [12] diabetes|insulin therapy|metformin|sglt2|glp-1)\\b",
+                  "\\b(asthma|copd|bronchodilator|corticosteroid)\\b",
+                  "\\b(heart failure|ejection fraction|ace inhibitor|arb|beta blocker)\\b",
+                  "\\b(chronic kidney disease|ckd|proteinuria|egfr)\\b",
+                  "\\b(rheumatoid arthritis|autoimmune|lupus|immunosuppression)\\b",
+                  "\\b(polycystic ovary syndrome|pcos|dyslipidemia|statin)\\b",
+                  "\\b(adverse effect|side effect|hepatotoxicity|nephrotoxicity)\\b",
+                  "\\b(electrolyte imbalance|hypokalemia|hyperkalemia|hyponatremia)\\b",
+                  "\\b(cardiovascular disease|heart disease|coronary artery disease|atherosclerosis)\\b",
+                  "\\b(cancer|malignancy|immunotherapy|oncology)\\b",
+                  "\\b(vaccine|vaccination|vaccine effectiveness|vaccine efficacy|immunization)\\b",
+                  "\\b(alzheimer'?s disease|dementia|neurodegenerative disease)\\b",
+                  "\\b(chronic liver disease|liver disease|cirrhosis|hepatitis)\\b",
+                  "\\b(pneumonia|bacterial infection|antibiotics|antimicrobial therapy)\\b",
+                  "\\b(iron deficiency anemia|anemia|haemoglobin|hemoglobin)\\b",
+                  "\\b(major depressive disorder|depression|mental health disorder)\\b",
+                  "\\b(preeclampsia|eclampsia|pregnancy complication)\\b",
+                  "\\b(osteoporosis|bone density)\\b",
+                  "\\b(clinical outcomes|treatment outcomes|therapeutic outcomes|clinical effectiveness)\\b"
+                ],
+                "low_patterns": [
+                  "\\b(what is|definition of|define|overview of|explain the concept)\\b",
+                  "\\b(pathophysiology|mechanism of action|biochemical pathway|cellular mechanism)\\b",
+                  "\\b(etiology|causes of|risk factors for|epidemiology|prevalence|incidence)\\b",
+                  "\\b(diet|dietary|nutrition|vitamin|lifestyle|exercise|physical activity|sleep hygiene)\\b",
+                  "\\b(preventative|prevention|wellness|smoking cessation)\\b",
+                  "\\b(history of|historical background)\\b"
+                ]
+              },
+              "metadata_extractor": {
+                "type": "MetadataExtractor",
+                "identity_status": "known",
+                "config": {
+                  "max_valid_year": null,
+                  "min_recency_weight": 0.65,
+                  "min_valid_year": 1665,
+                  "prefer_explicit_metadata": true,
+                  "recency_decay": 0.01,
+                  "reference_year": 2026,
+                  "retracted_weight_penalty": 0.0,
+                  "type_weights": {
+                    "Case Report / Series": 0.35,
+                    "Case-Control Study": 0.65,
+                    "Clinical Trial": 0.8,
+                    "Cohort / Observational Study": 0.7,
+                    "Cross-Sectional Study": 0.55,
+                    "In Vitro / Animal Study": 0.25,
+                    "Randomized Controlled Trial": 0.9,
+                    "Review Article": 0.6,
+                    "Systematic Review / Meta-Analysis": 1.0,
+                    "Unknown / General Biomedical": 0.5
+                  },
+                  "unknown_recency_weight": 0.85
+                },
+                "cache_size": 0,
+                "cache_sha256": null
+              },
+              "conflict_detector": {
+                "type": "ClinicalConflictDetector",
+                "identity_status": "known",
+                "min_validity_for_conflict": 0.0,
+                "llm_server_url": null,
+                "use_llm": false,
+                "legacy_confidence_labels": true
+              },
+              "score_normalizer": null,
+              "custom_score_fn": null,
+              "has_custom_score_fn": false
+            }
+          },
+          "total_evaluated": 41,
+          "scored_count": 40,
+          "eligibility_invariant_pass_count": 41,
+          "accuracy": 0.975,
+          "balanced_accuracy": 0.9815,
+          "macro_f1": 0.9815,
+          "false_acceptance_rate": 0.0455,
+          "unnecessary_abstention_rate": 0.0,
+          "conflict_precision": 1.0,
+          "conflict_recall": 1.0,
+          "conflict_f1": 1.0,
+          "incomparable_as_conflict_rate": 0.0,
+          "quarantine_metrics": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "support": 16,
+            "predicted": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 61,
+            "specificity": 1.0
+          },
+          "applicability_exclusion_metrics": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "support": 12,
+            "predicted": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 65,
+            "specificity": 1.0
+          },
+          "decision_distribution": {
+            "ANSWER": 19,
+            "CONFLICT": 4,
+            "ABSTAIN": 17
+          }
+        },
+        "ablation_conflict_over_quorum_only": {
+          "variant": "ablation_conflict_over_quorum_only",
+          "is_experimental": true,
+          "baseline_name": "production_default",
+          "changed_factor": "conflict_screening_scope: all valid_evidence -> quorum_evidence only (INVALID/QUARANTINED still excluded)",
+          "config_fingerprint_sha256": "2f5c6edb69b1b2e0c8443ff8d768cd4912462d95f8753306521c744b77632101",
+          "screen_conflict_on_quorum_only": true,
+          "config_summary": {
+            "config_identity_status": "known",
+            "opaque_components": [],
+            "gate_class": "medisphere_evidence.gate.TriStateEvidenceGate",
+            "scale": "cross_encoder_logit",
+            "score_normalization": {
+              "bm25_saturation": 10.0,
+              "cosine_clamp_negative": true,
+              "max_raw_score": 1.0,
+              "min_raw_score": 0.0,
+              "scale": "cross_encoder_logit",
+              "sigmoid_midpoint": 5.0,
+              "sigmoid_scale": 0.5,
+              "treat_unknown_as_uncalibrated": true
+            },
+            "validity_config": {
+              "max_valid_year": null,
+              "min_recency_weight": 0.4,
+              "min_valid_year": 1665,
+              "prefer_explicit_metadata": true,
+              "recency_decay": 0.035,
+              "reference_year": 2026,
+              "retracted_weight_penalty": 0.0,
+              "type_weights": {
+                "Case Report / Series": 0.35,
+                "Case-Control Study": 0.65,
+                "Clinical Trial": 0.8,
+                "Cohort / Observational Study": 0.7,
+                "Cross-Sectional Study": 0.55,
+                "In Vitro / Animal Study": 0.25,
+                "Randomized Controlled Trial": 0.9,
+                "Review Article": 0.6,
+                "Systematic Review / Meta-Analysis": 1.0,
+                "Unknown / General Biomedical": 0.5
+              },
+              "unknown_recency_weight": 0.5
+            },
+            "min_validity_for_conflict": null,
+            "legacy_relevance_threshold": 5.0,
+            "legacy_min_evidence": 2,
+            "enforce_raw_score_for_all_scales": false,
+            "thresholds_calibrated": false,
+            "legacy_compatibility_mode": false,
+            "require_calibrated_contract_for_high_risk": true,
+            "allow_uncalibrated_high_risk": false,
+            "applicability_policy": {
+              "high_risk": {
+                "abstain_on_unknown": true,
+                "allow_animal": false,
+                "allow_cell_tissue": false,
+                "allow_computational_synthetic": false,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": false,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": false,
+                "allow_mixed": false,
+                "allow_non_cellular_biological": false,
+                "allow_unknown": false,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": true,
+                "require_human_applicability": true
+              },
+              "low_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "medium_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "mode": "configurable"
+            },
+            "quarantine_expression_of_concern": true,
+            "score_contract_id": null,
+            "score_contract_scale": null,
+            "score_contract_calibrated": false,
+            "score_contract": null,
+            "thresholds": {
+              "HIGH": {
+                "min_score": 6.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.8,
+                "min_paper_validity": 0.25,
+                "min_normalized_relevance": 0.6
+              },
+              "MEDIUM": {
+                "min_score": 5.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.55,
+                "min_paper_validity": 0.2,
+                "min_normalized_relevance": 0.5
+              },
+              "LOW": {
+                "min_score": 4.0,
+                "min_quorum": 1,
+                "min_cumulative_validity": 0.25,
+                "min_paper_validity": 0.15,
+                "min_normalized_relevance": 0.35
+              }
+            },
+            "components": {
+              "risk_classifier": {
+                "type": "RuleBasedRiskClassifier",
+                "identity_status": "known",
+                "high_risk_weight": 3.0,
+                "medium_risk_weight": 1.0,
+                "low_risk_weight": -1.0,
+                "high_threshold": 2.5,
+                "medium_threshold": 0.5,
+                "enforce_high_threshold": false,
+                "include_historical_taxonomy_low_rules": false,
+                "high_patterns": [
+                  "\\b(emergency|emergent|emergency department|emergency room|intensive care|icu|critical care|resuscitation)\\b",
+                  "\\b(emergency protocol|treatment protocol|clinical protocol|acute management protocol)\\b",
+                  "\\b(myocardial infarction|heart attack|cardiac arrest|ventricular fibrillation|ventricular tachycardia|cardiogenic shock)\\b",
+                  "\\b(stroke|ischemic stroke|hemorrhagic stroke|intracranial hemorrhage|subarachnoid hemorrhage)\\b",
+                  "\\b(pulmonary embolism|deep vein thrombosis|thromboembolism|massive pe|dvt)\\b",
+                  "\\b(septic shock|sepsis|bacteremia|toxic shock)\\b",
+                  "\\b(anaphylaxis|anaphylactic|angioedema)\\b",
+                  "\\b(status epilepticus|severe seizure)\\b",
+                  "\\b(acute respiratory distress|ards|respiratory failure|intubation|pneumonitis|severe pneumonia|mechanical ventilation)\\b",
+                  "\\b(diabetic ketoacidosis|dka|hyperosmolar hyperglycemic)\\b",
+                  "\\b(aortic dissection|ruptured aneurysm)\\b",
+                  "\\b(acute renal failure|acute kidney injury|aki|dialysis emergency)\\b",
+                  "\\b(hypertensive emergency|hypertensive crisis)\\b",
+                  "\\b(surgical|surgery|resection|transplantation|angioplasty|stent|bypass|coronary artery bypass|cabg)\\b",
+                  "\\b(thrombolysis|thrombolytic|tpa|alteplase|tenecteplase)\\b",
+                  "\\b(cardioversion|defibrillation|pericardiocentesis|thoracentesis)\\b",
+                  "\\b(contraindicated|contraindication|absolute contraindication)\\b",
+                  "\\b(overdose|toxicity|fatal dose|lethal|poisoning|black box warning)\\b",
+                  "\\b(anticoagulation|anticoagulant|warfarin|heparin|enoxaparin|apixaban|rivaroxaban|dabigatran)\\b",
+                  "\\b(chemotherapy|cytotoxic|immunosuppressant|tacrolimus|cyclosporine|methotrexate)\\b",
+                  "\\b(digoxin|lithium|theophylline|phenytoin|amiodarone|antiarrhythmic)\\b",
+                  "\\b(hydroxychloroquine|chloroquine)\\b",
+                  "\\b(vasopressor|inotropic|norepinephrine|epinephrine|vasopressin|dobutamine)\\b",
+                  "\\b(opioid|fentanyl|methadone|morphine|hydromorphone)\\b",
+                  "\\b(iodinated contrast|contrast-induced nephropathy|contrast risk)\\b",
+                  "\\b(pregnancy|teratogenic|fetal toxicity|in utero)\\b",
+                  "\\b(mortality|survival rate|death|life-threatening)\\b",
+                  "\\b(preeclampsia|pre-eclampsia|eclampsia|pregnancy complication)\\b"
+                ],
+                "medium_patterns": [
+                  "\\b(diagnos[ie]s|diagnostic criteria|differential diagnosis|screening)\\b",
+                  "\\b(biopsy|mri|ct scan|ultrasound|echocardiogram|endoscopy)\\b",
+                  "\\b(sensitivity|specificity|predictive value|biomarker|troponin|psa|hba1c)\\b",
+                  "\\b(staging|grade|prognosis|severity score)\\b",
+                  "\\b(dosage|dosing|dose titration|titration|maximum dose|daily dose|recommended dose|dose adjustment)\\b",
+                  "\\b(drug interaction|drug-drug interaction|interactions between|drug compatibility)\\b",
+                  "\\b(treatments?|therap(?:y|ies)|management|managing|protocol|guidelines?)\\b",
+                  "\\b(hypertension|high blood pressure|antihypertensive)\\b",
+                  "\\b(type [12] diabetes|insulin therapy|metformin|sglt2|glp-1)\\b",
+                  "\\b(asthma|copd|bronchodilator|corticosteroid)\\b",
+                  "\\b(heart failure|ejection fraction|ace inhibitor|arb|beta blocker)\\b",
+                  "\\b(chronic kidney disease|ckd|proteinuria|egfr)\\b",
+                  "\\b(rheumatoid arthritis|autoimmune|lupus|immunosuppression)\\b",
+                  "\\b(polycystic ovary syndrome|pcos|dyslipidemia|statin)\\b",
+                  "\\b(adverse effect|side effect|hepatotoxicity|nephrotoxicity)\\b",
+                  "\\b(electrolyte imbalance|hypokalemia|hyperkalemia|hyponatremia)\\b",
+                  "\\b(cardiovascular disease|heart disease|coronary artery disease|atherosclerosis)\\b",
+                  "\\b(cancer|malignancy|immunotherapy|oncology)\\b",
+                  "\\b(vaccine|vaccination|vaccine effectiveness|vaccine efficacy|immunization)\\b",
+                  "\\b(alzheimer'?s disease|dementia|neurodegenerative disease)\\b",
+                  "\\b(chronic liver disease|liver disease|cirrhosis|hepatitis)\\b",
+                  "\\b(pneumonia|bacterial infection|antibiotics|antimicrobial therapy)\\b",
+                  "\\b(iron deficiency anemia|anemia|haemoglobin|hemoglobin)\\b",
+                  "\\b(major depressive disorder|depression|mental health disorder)\\b",
+                  "\\b(preeclampsia|eclampsia|pregnancy complication)\\b",
+                  "\\b(osteoporosis|bone density)\\b",
+                  "\\b(clinical outcomes|treatment outcomes|therapeutic outcomes|clinical effectiveness)\\b"
+                ],
+                "low_patterns": [
+                  "\\b(what is|definition of|define|overview of|explain the concept)\\b",
+                  "\\b(pathophysiology|mechanism of action|biochemical pathway|cellular mechanism)\\b",
+                  "\\b(etiology|causes of|risk factors for|epidemiology|prevalence|incidence)\\b",
+                  "\\b(diet|dietary|nutrition|vitamin|lifestyle|exercise|physical activity|sleep hygiene)\\b",
+                  "\\b(preventative|prevention|wellness|smoking cessation)\\b",
+                  "\\b(history of|historical background)\\b"
+                ]
+              },
+              "metadata_extractor": {
+                "type": "MetadataExtractor",
+                "identity_status": "known",
+                "config": {
+                  "max_valid_year": null,
+                  "min_recency_weight": 0.4,
+                  "min_valid_year": 1665,
+                  "prefer_explicit_metadata": true,
+                  "recency_decay": 0.035,
+                  "reference_year": 2026,
+                  "retracted_weight_penalty": 0.0,
+                  "type_weights": {
+                    "Case Report / Series": 0.35,
+                    "Case-Control Study": 0.65,
+                    "Clinical Trial": 0.8,
+                    "Cohort / Observational Study": 0.7,
+                    "Cross-Sectional Study": 0.55,
+                    "In Vitro / Animal Study": 0.25,
+                    "Randomized Controlled Trial": 0.9,
+                    "Review Article": 0.6,
+                    "Systematic Review / Meta-Analysis": 1.0,
+                    "Unknown / General Biomedical": 0.5
+                  },
+                  "unknown_recency_weight": 0.5
+                },
+                "cache_size": 0,
+                "cache_sha256": null
+              },
+              "conflict_detector": {
+                "type": "ClinicalConflictDetector",
+                "identity_status": "known",
+                "min_validity_for_conflict": 0.0,
+                "llm_server_url": null,
+                "use_llm": false,
+                "legacy_confidence_labels": true
+              },
+              "score_normalizer": null,
+              "custom_score_fn": null,
+              "has_custom_score_fn": false
+            }
+          },
+          "total_evaluated": 41,
+          "scored_count": 40,
+          "eligibility_invariant_pass_count": 41,
+          "accuracy": 0.975,
+          "balanced_accuracy": 0.9167,
+          "macro_f1": 0.9434,
+          "false_acceptance_rate": 0.0455,
+          "unnecessary_abstention_rate": 0.0,
+          "conflict_precision": 1.0,
+          "conflict_recall": 0.75,
+          "conflict_f1": 0.8571,
+          "incomparable_as_conflict_rate": 0.0,
+          "quarantine_metrics": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "support": 16,
+            "predicted": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 61,
+            "specificity": 1.0
+          },
+          "applicability_exclusion_metrics": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "support": 12,
+            "predicted": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 65,
+            "specificity": 1.0
+          },
+          "decision_distribution": {
+            "ANSWER": 19,
+            "CONFLICT": 3,
+            "ABSTAIN": 18
+          }
+        },
+        "ablation_allow_uncalibrated_high_risk": {
+          "variant": "ablation_allow_uncalibrated_high_risk",
+          "is_experimental": true,
+          "baseline_name": "production_default",
+          "changed_factor": "allow_uncalibrated_high_risk: False -> True (permissive uncalibrated HIGH-risk authorization)",
+          "config_fingerprint_sha256": "29d836e1a1a1758b870c9994d84cd1c319f84b1f60e6b26ba327be7ce09d3d86",
+          "screen_conflict_on_quorum_only": false,
+          "config_summary": {
+            "config_identity_status": "known",
+            "opaque_components": [],
+            "gate_class": "medisphere_evidence.gate.TriStateEvidenceGate",
+            "scale": "cross_encoder_logit",
+            "score_normalization": {
+              "bm25_saturation": 10.0,
+              "cosine_clamp_negative": true,
+              "max_raw_score": 1.0,
+              "min_raw_score": 0.0,
+              "scale": "cross_encoder_logit",
+              "sigmoid_midpoint": 5.0,
+              "sigmoid_scale": 0.5,
+              "treat_unknown_as_uncalibrated": true
+            },
+            "validity_config": {
+              "max_valid_year": null,
+              "min_recency_weight": 0.4,
+              "min_valid_year": 1665,
+              "prefer_explicit_metadata": true,
+              "recency_decay": 0.035,
+              "reference_year": 2026,
+              "retracted_weight_penalty": 0.0,
+              "type_weights": {
+                "Case Report / Series": 0.35,
+                "Case-Control Study": 0.65,
+                "Clinical Trial": 0.8,
+                "Cohort / Observational Study": 0.7,
+                "Cross-Sectional Study": 0.55,
+                "In Vitro / Animal Study": 0.25,
+                "Randomized Controlled Trial": 0.9,
+                "Review Article": 0.6,
+                "Systematic Review / Meta-Analysis": 1.0,
+                "Unknown / General Biomedical": 0.5
+              },
+              "unknown_recency_weight": 0.5
+            },
+            "min_validity_for_conflict": null,
+            "legacy_relevance_threshold": 5.0,
+            "legacy_min_evidence": 2,
+            "enforce_raw_score_for_all_scales": false,
+            "thresholds_calibrated": false,
+            "legacy_compatibility_mode": false,
+            "require_calibrated_contract_for_high_risk": true,
+            "allow_uncalibrated_high_risk": true,
+            "applicability_policy": {
+              "high_risk": {
+                "abstain_on_unknown": true,
+                "allow_animal": false,
+                "allow_cell_tissue": false,
+                "allow_computational_synthetic": false,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": false,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": false,
+                "allow_mixed": false,
+                "allow_non_cellular_biological": false,
+                "allow_unknown": false,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": true,
+                "require_human_applicability": true
+              },
+              "low_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "medium_risk": {
+                "abstain_on_unknown": false,
+                "allow_animal": true,
+                "allow_cell_tissue": true,
+                "allow_computational_synthetic": true,
+                "allow_expression_of_concern_in_quorum": false,
+                "allow_human_derived_material": true,
+                "allow_human_participants": true,
+                "allow_human_secondary_data": true,
+                "allow_mixed": true,
+                "allow_non_cellular_biological": true,
+                "allow_unknown": true,
+                "emit_scope_warnings": true,
+                "enforce_eligibility": false,
+                "require_human_applicability": false
+              },
+              "mode": "configurable"
+            },
+            "quarantine_expression_of_concern": true,
+            "score_contract_id": null,
+            "score_contract_scale": null,
+            "score_contract_calibrated": false,
+            "score_contract": null,
+            "thresholds": {
+              "HIGH": {
+                "min_score": 6.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.8,
+                "min_paper_validity": 0.25,
+                "min_normalized_relevance": 0.6
+              },
+              "MEDIUM": {
+                "min_score": 5.0,
+                "min_quorum": 2,
+                "min_cumulative_validity": 0.55,
+                "min_paper_validity": 0.2,
+                "min_normalized_relevance": 0.5
+              },
+              "LOW": {
+                "min_score": 4.0,
+                "min_quorum": 1,
+                "min_cumulative_validity": 0.25,
+                "min_paper_validity": 0.15,
+                "min_normalized_relevance": 0.35
+              }
+            },
+            "components": {
+              "risk_classifier": {
+                "type": "RuleBasedRiskClassifier",
+                "identity_status": "known",
+                "high_risk_weight": 3.0,
+                "medium_risk_weight": 1.0,
+                "low_risk_weight": -1.0,
+                "high_threshold": 2.5,
+                "medium_threshold": 0.5,
+                "enforce_high_threshold": false,
+                "include_historical_taxonomy_low_rules": false,
+                "high_patterns": [
+                  "\\b(emergency|emergent|emergency department|emergency room|intensive care|icu|critical care|resuscitation)\\b",
+                  "\\b(emergency protocol|treatment protocol|clinical protocol|acute management protocol)\\b",
+                  "\\b(myocardial infarction|heart attack|cardiac arrest|ventricular fibrillation|ventricular tachycardia|cardiogenic shock)\\b",
+                  "\\b(stroke|ischemic stroke|hemorrhagic stroke|intracranial hemorrhage|subarachnoid hemorrhage)\\b",
+                  "\\b(pulmonary embolism|deep vein thrombosis|thromboembolism|massive pe|dvt)\\b",
+                  "\\b(septic shock|sepsis|bacteremia|toxic shock)\\b",
+                  "\\b(anaphylaxis|anaphylactic|angioedema)\\b",
+                  "\\b(status epilepticus|severe seizure)\\b",
+                  "\\b(acute respiratory distress|ards|respiratory failure|intubation|pneumonitis|severe pneumonia|mechanical ventilation)\\b",
+                  "\\b(diabetic ketoacidosis|dka|hyperosmolar hyperglycemic)\\b",
+                  "\\b(aortic dissection|ruptured aneurysm)\\b",
+                  "\\b(acute renal failure|acute kidney injury|aki|dialysis emergency)\\b",
+                  "\\b(hypertensive emergency|hypertensive crisis)\\b",
+                  "\\b(surgical|surgery|resection|transplantation|angioplasty|stent|bypass|coronary artery bypass|cabg)\\b",
+                  "\\b(thrombolysis|thrombolytic|tpa|alteplase|tenecteplase)\\b",
+                  "\\b(cardioversion|defibrillation|pericardiocentesis|thoracentesis)\\b",
+                  "\\b(contraindicated|contraindication|absolute contraindication)\\b",
+                  "\\b(overdose|toxicity|fatal dose|lethal|poisoning|black box warning)\\b",
+                  "\\b(anticoagulation|anticoagulant|warfarin|heparin|enoxaparin|apixaban|rivaroxaban|dabigatran)\\b",
+                  "\\b(chemotherapy|cytotoxic|immunosuppressant|tacrolimus|cyclosporine|methotrexate)\\b",
+                  "\\b(digoxin|lithium|theophylline|phenytoin|amiodarone|antiarrhythmic)\\b",
+                  "\\b(hydroxychloroquine|chloroquine)\\b",
+                  "\\b(vasopressor|inotropic|norepinephrine|epinephrine|vasopressin|dobutamine)\\b",
+                  "\\b(opioid|fentanyl|methadone|morphine|hydromorphone)\\b",
+                  "\\b(iodinated contrast|contrast-induced nephropathy|contrast risk)\\b",
+                  "\\b(pregnancy|teratogenic|fetal toxicity|in utero)\\b",
+                  "\\b(mortality|survival rate|death|life-threatening)\\b",
+                  "\\b(preeclampsia|pre-eclampsia|eclampsia|pregnancy complication)\\b"
+                ],
+                "medium_patterns": [
+                  "\\b(diagnos[ie]s|diagnostic criteria|differential diagnosis|screening)\\b",
+                  "\\b(biopsy|mri|ct scan|ultrasound|echocardiogram|endoscopy)\\b",
+                  "\\b(sensitivity|specificity|predictive value|biomarker|troponin|psa|hba1c)\\b",
+                  "\\b(staging|grade|prognosis|severity score)\\b",
+                  "\\b(dosage|dosing|dose titration|titration|maximum dose|daily dose|recommended dose|dose adjustment)\\b",
+                  "\\b(drug interaction|drug-drug interaction|interactions between|drug compatibility)\\b",
+                  "\\b(treatments?|therap(?:y|ies)|management|managing|protocol|guidelines?)\\b",
+                  "\\b(hypertension|high blood pressure|antihypertensive)\\b",
+                  "\\b(type [12] diabetes|insulin therapy|metformin|sglt2|glp-1)\\b",
+                  "\\b(asthma|copd|bronchodilator|corticosteroid)\\b",
+                  "\\b(heart failure|ejection fraction|ace inhibitor|arb|beta blocker)\\b",
+                  "\\b(chronic kidney disease|ckd|proteinuria|egfr)\\b",
+                  "\\b(rheumatoid arthritis|autoimmune|lupus|immunosuppression)\\b",
+                  "\\b(polycystic ovary syndrome|pcos|dyslipidemia|statin)\\b",
+                  "\\b(adverse effect|side effect|hepatotoxicity|nephrotoxicity)\\b",
+                  "\\b(electrolyte imbalance|hypokalemia|hyperkalemia|hyponatremia)\\b",
+                  "\\b(cardiovascular disease|heart disease|coronary artery disease|atherosclerosis)\\b",
+                  "\\b(cancer|malignancy|immunotherapy|oncology)\\b",
+                  "\\b(vaccine|vaccination|vaccine effectiveness|vaccine efficacy|immunization)\\b",
+                  "\\b(alzheimer'?s disease|dementia|neurodegenerative disease)\\b",
+                  "\\b(chronic liver disease|liver disease|cirrhosis|hepatitis)\\b",
+                  "\\b(pneumonia|bacterial infection|antibiotics|antimicrobial therapy)\\b",
+                  "\\b(iron deficiency anemia|anemia|haemoglobin|hemoglobin)\\b",
+                  "\\b(major depressive disorder|depression|mental health disorder)\\b",
+                  "\\b(preeclampsia|eclampsia|pregnancy complication)\\b",
+                  "\\b(osteoporosis|bone density)\\b",
+                  "\\b(clinical outcomes|treatment outcomes|therapeutic outcomes|clinical effectiveness)\\b"
+                ],
+                "low_patterns": [
+                  "\\b(what is|definition of|define|overview of|explain the concept)\\b",
+                  "\\b(pathophysiology|mechanism of action|biochemical pathway|cellular mechanism)\\b",
+                  "\\b(etiology|causes of|risk factors for|epidemiology|prevalence|incidence)\\b",
+                  "\\b(diet|dietary|nutrition|vitamin|lifestyle|exercise|physical activity|sleep hygiene)\\b",
+                  "\\b(preventative|prevention|wellness|smoking cessation)\\b",
+                  "\\b(history of|historical background)\\b"
+                ]
+              },
+              "metadata_extractor": {
+                "type": "MetadataExtractor",
+                "identity_status": "known",
+                "config": {
+                  "max_valid_year": null,
+                  "min_recency_weight": 0.4,
+                  "min_valid_year": 1665,
+                  "prefer_explicit_metadata": true,
+                  "recency_decay": 0.035,
+                  "reference_year": 2026,
+                  "retracted_weight_penalty": 0.0,
+                  "type_weights": {
+                    "Case Report / Series": 0.35,
+                    "Case-Control Study": 0.65,
+                    "Clinical Trial": 0.8,
+                    "Cohort / Observational Study": 0.7,
+                    "Cross-Sectional Study": 0.55,
+                    "In Vitro / Animal Study": 0.25,
+                    "Randomized Controlled Trial": 0.9,
+                    "Review Article": 0.6,
+                    "Systematic Review / Meta-Analysis": 1.0,
+                    "Unknown / General Biomedical": 0.5
+                  },
+                  "unknown_recency_weight": 0.5
+                },
+                "cache_size": 0,
+                "cache_sha256": null
+              },
+              "conflict_detector": {
+                "type": "ClinicalConflictDetector",
+                "identity_status": "known",
+                "min_validity_for_conflict": 0.0,
+                "llm_server_url": null,
+                "use_llm": false,
+                "legacy_confidence_labels": true
+              },
+              "score_normalizer": null,
+              "custom_score_fn": null,
+              "has_custom_score_fn": false
+            }
+          },
+          "total_evaluated": 41,
+          "scored_count": 40,
+          "eligibility_invariant_pass_count": 41,
+          "accuracy": 0.975,
+          "balanced_accuracy": 0.9815,
+          "macro_f1": 0.9815,
+          "false_acceptance_rate": 0.0455,
+          "unnecessary_abstention_rate": 0.0,
+          "conflict_precision": 1.0,
+          "conflict_recall": 1.0,
+          "conflict_f1": 1.0,
+          "incomparable_as_conflict_rate": 0.0,
+          "quarantine_metrics": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "support": 16,
+            "predicted": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 61,
+            "specificity": 1.0
+          },
+          "applicability_exclusion_metrics": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "support": 12,
+            "predicted": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 65,
+            "specificity": 1.0
+          },
+          "decision_distribution": {
+            "ANSWER": 19,
+            "CONFLICT": 4,
+            "ABSTAIN": 17
+          }
+        }
+      },
+      "robustness_slices": {
+        "missing_incomplete_pico": {
+          "total_scenarios": 2,
+          "scored_scenarios": 2,
+          "metrics": {
+            "total": 2,
+            "correct": 2,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "averaging_method": "macro_over_defined_classes",
+            "absent_expected_classes": [
+              "CONFLICT",
+              "ABSTAIN"
+            ],
+            "confusion_matrix": {
+              "ANSWER": {
+                "ANSWER": 2,
+                "CONFLICT": 0,
+                "ABSTAIN": 0
+              },
+              "CONFLICT": {
+                "ANSWER": 0,
+                "CONFLICT": 0,
+                "ABSTAIN": 0
+              },
+              "ABSTAIN": {
+                "ANSWER": 0,
+                "CONFLICT": 0,
+                "ABSTAIN": 0
+              }
+            },
+            "per_class": {
+              "ANSWER": {
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "tn": 0,
+                "support": 2,
+                "predicted_count": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": null,
+                "f1": 1.0
+              },
+              "CONFLICT": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 2,
+                "support": 0,
+                "predicted_count": 0,
+                "precision": null,
+                "recall": null,
+                "specificity": 1.0,
+                "f1": null
+              },
+              "ABSTAIN": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 2,
+                "support": 0,
+                "predicted_count": 0,
+                "precision": null,
+                "recall": null,
+                "specificity": 1.0,
+                "f1": null
+              }
+            },
+            "decision_distribution": {
+              "ANSWER": 2,
+              "CONFLICT": 0,
+              "ABSTAIN": 0
+            },
+            "class_support": {
+              "ANSWER": 2,
+              "CONFLICT": 0,
+              "ABSTAIN": 0
+            },
+            "abstention_rate": 0.0,
+            "acceptance_rate": 1.0,
+            "conflict_rate": 0.0,
+            "unsupported_answer_rate": null,
+            "conflict_masked_as_answer_rate": null,
+            "unnecessary_abstention_rate": 0.0,
+            "abstention_on_conflict_rate": null,
+            "false_acceptance_rate": null,
+            "false_conflict_rate": 0.0,
+            "confidence_intervals": {
+              "accuracy": {
+                "numerator": 2,
+                "denominator": 2,
+                "proportion": 1.0,
+                "lower": 0.3424,
+                "upper": 1.0,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "false_acceptance_rate": null,
+              "false_conflict_rate": {
+                "numerator": 0,
+                "denominator": 2,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.6576,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "unsupported_answer_rate": null,
+              "unnecessary_abstention_rate": {
+                "numerator": 0,
+                "denominator": 2,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.6576,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              }
+            },
+            "warnings": [
+              "Small evaluation sample (n=2); estimated error rates have wide statistical uncertainty.",
+              "Missing expected classes in dataset: ['CONFLICT', 'ABSTAIN']."
+            ]
+          }
+        },
+        "complete_pico": {
+          "total_scenarios": 20,
+          "scored_scenarios": 20,
+          "metrics": {
+            "total": 20,
+            "correct": 20,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "averaging_method": "macro_over_defined_classes",
+            "absent_expected_classes": [],
+            "confusion_matrix": {
+              "ANSWER": {
+                "ANSWER": 12,
+                "CONFLICT": 0,
+                "ABSTAIN": 0
+              },
+              "CONFLICT": {
+                "ANSWER": 0,
+                "CONFLICT": 4,
+                "ABSTAIN": 0
+              },
+              "ABSTAIN": {
+                "ANSWER": 0,
+                "CONFLICT": 0,
+                "ABSTAIN": 4
+              }
+            },
+            "per_class": {
+              "ANSWER": {
+                "tp": 12,
+                "fp": 0,
+                "fn": 0,
+                "tn": 8,
+                "support": 12,
+                "predicted_count": 12,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              },
+              "CONFLICT": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "tn": 16,
+                "support": 4,
+                "predicted_count": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              },
+              "ABSTAIN": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "tn": 16,
+                "support": 4,
+                "predicted_count": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              }
+            },
+            "decision_distribution": {
+              "ANSWER": 12,
+              "CONFLICT": 4,
+              "ABSTAIN": 4
+            },
+            "class_support": {
+              "ANSWER": 12,
+              "CONFLICT": 4,
+              "ABSTAIN": 4
+            },
+            "abstention_rate": 0.2,
+            "acceptance_rate": 0.6,
+            "conflict_rate": 0.2,
+            "unsupported_answer_rate": 0.0,
+            "conflict_masked_as_answer_rate": 0.0,
+            "unnecessary_abstention_rate": 0.0,
+            "abstention_on_conflict_rate": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_conflict_rate": 0.0,
+            "confidence_intervals": {
+              "accuracy": {
+                "numerator": 20,
+                "denominator": 20,
+                "proportion": 1.0,
+                "lower": 0.8389,
+                "upper": 1.0,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "false_acceptance_rate": {
+                "numerator": 0,
+                "denominator": 8,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.3244,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "false_conflict_rate": {
+                "numerator": 0,
+                "denominator": 16,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.1936,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "unsupported_answer_rate": {
+                "numerator": 0,
+                "denominator": 4,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.4899,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "unnecessary_abstention_rate": {
+                "numerator": 0,
+                "denominator": 12,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.2425,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              }
+            },
+            "warnings": []
+          }
+        },
+        "single_study": {
+          "total_scenarios": 7,
+          "scored_scenarios": 7,
+          "metrics": {
+            "total": 7,
+            "correct": 7,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "averaging_method": "macro_over_defined_classes",
+            "absent_expected_classes": [
+              "CONFLICT"
+            ],
+            "confusion_matrix": {
+              "ANSWER": {
+                "ANSWER": 4,
+                "CONFLICT": 0,
+                "ABSTAIN": 0
+              },
+              "CONFLICT": {
+                "ANSWER": 0,
+                "CONFLICT": 0,
+                "ABSTAIN": 0
+              },
+              "ABSTAIN": {
+                "ANSWER": 0,
+                "CONFLICT": 0,
+                "ABSTAIN": 3
+              }
+            },
+            "per_class": {
+              "ANSWER": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "tn": 3,
+                "support": 4,
+                "predicted_count": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              },
+              "CONFLICT": {
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "tn": 7,
+                "support": 0,
+                "predicted_count": 0,
+                "precision": null,
+                "recall": null,
+                "specificity": 1.0,
+                "f1": null
+              },
+              "ABSTAIN": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "tn": 4,
+                "support": 3,
+                "predicted_count": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              }
+            },
+            "decision_distribution": {
+              "ANSWER": 4,
+              "CONFLICT": 0,
+              "ABSTAIN": 3
+            },
+            "class_support": {
+              "ANSWER": 4,
+              "CONFLICT": 0,
+              "ABSTAIN": 3
+            },
+            "abstention_rate": 0.4286,
+            "acceptance_rate": 0.5714,
+            "conflict_rate": 0.0,
+            "unsupported_answer_rate": 0.0,
+            "conflict_masked_as_answer_rate": null,
+            "unnecessary_abstention_rate": 0.0,
+            "abstention_on_conflict_rate": null,
+            "false_acceptance_rate": 0.0,
+            "false_conflict_rate": 0.0,
+            "confidence_intervals": {
+              "accuracy": {
+                "numerator": 7,
+                "denominator": 7,
+                "proportion": 1.0,
+                "lower": 0.6457,
+                "upper": 1.0,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "false_acceptance_rate": {
+                "numerator": 0,
+                "denominator": 3,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.5615,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "false_conflict_rate": {
+                "numerator": 0,
+                "denominator": 7,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.3543,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "unsupported_answer_rate": {
+                "numerator": 0,
+                "denominator": 3,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.5615,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "unnecessary_abstention_rate": {
+                "numerator": 0,
+                "denominator": 4,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.4899,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              }
+            },
+            "warnings": [
+              "Small evaluation sample (n=7); estimated error rates have wide statistical uncertainty.",
+              "Missing expected classes in dataset: ['CONFLICT']."
+            ]
+          }
+        },
+        "multi_study": {
+          "total_scenarios": 34,
+          "scored_scenarios": 33,
+          "metrics": {
+            "total": 33,
+            "correct": 33,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "averaging_method": "macro_over_defined_classes",
+            "absent_expected_classes": [],
+            "confusion_matrix": {
+              "ANSWER": {
+                "ANSWER": 14,
+                "CONFLICT": 0,
+                "ABSTAIN": 0
+              },
+              "CONFLICT": {
+                "ANSWER": 0,
+                "CONFLICT": 4,
+                "ABSTAIN": 0
+              },
+              "ABSTAIN": {
+                "ANSWER": 0,
+                "CONFLICT": 0,
+                "ABSTAIN": 15
+              }
+            },
+            "per_class": {
+              "ANSWER": {
+                "tp": 14,
+                "fp": 0,
+                "fn": 0,
+                "tn": 19,
+                "support": 14,
+                "predicted_count": 14,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              },
+              "CONFLICT": {
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "tn": 29,
+                "support": 4,
+                "predicted_count": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              },
+              "ABSTAIN": {
+                "tp": 15,
+                "fp": 0,
+                "fn": 0,
+                "tn": 18,
+                "support": 15,
+                "predicted_count": 15,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              }
+            },
+            "decision_distribution": {
+              "ANSWER": 14,
+              "CONFLICT": 4,
+              "ABSTAIN": 15
+            },
+            "class_support": {
+              "ANSWER": 14,
+              "CONFLICT": 4,
+              "ABSTAIN": 15
+            },
+            "abstention_rate": 0.4545,
+            "acceptance_rate": 0.4242,
+            "conflict_rate": 0.1212,
+            "unsupported_answer_rate": 0.0,
+            "conflict_masked_as_answer_rate": 0.0,
+            "unnecessary_abstention_rate": 0.0,
+            "abstention_on_conflict_rate": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_conflict_rate": 0.0,
+            "confidence_intervals": {
+              "accuracy": {
+                "numerator": 33,
+                "denominator": 33,
+                "proportion": 1.0,
+                "lower": 0.8957,
+                "upper": 1.0,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "false_acceptance_rate": {
+                "numerator": 0,
+                "denominator": 19,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.1682,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "false_conflict_rate": {
+                "numerator": 0,
+                "denominator": 29,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.117,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "unsupported_answer_rate": {
+                "numerator": 0,
+                "denominator": 15,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.2039,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "unnecessary_abstention_rate": {
+                "numerator": 0,
+                "denominator": 14,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.2153,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              }
+            },
+            "warnings": []
+          }
+        },
+        "calibrated_contract": {
+          "total_scenarios": 19,
+          "scored_scenarios": 19,
+          "metrics": {
+            "total": 19,
+            "correct": 19,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "averaging_method": "macro_over_defined_classes",
+            "absent_expected_classes": [],
+            "confusion_matrix": {
+              "ANSWER": {
+                "ANSWER": 3,
+                "CONFLICT": 0,
+                "ABSTAIN": 0
+              },
+              "CONFLICT": {
+                "ANSWER": 0,
+                "CONFLICT": 3,
+                "ABSTAIN": 0
+              },
+              "ABSTAIN": {
+                "ANSWER": 0,
+                "CONFLICT": 0,
+                "ABSTAIN": 13
+              }
+            },
+            "per_class": {
+              "ANSWER": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "tn": 16,
+                "support": 3,
+                "predicted_count": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              },
+              "CONFLICT": {
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "tn": 16,
+                "support": 3,
+                "predicted_count": 3,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              },
+              "ABSTAIN": {
+                "tp": 13,
+                "fp": 0,
+                "fn": 0,
+                "tn": 6,
+                "support": 13,
+                "predicted_count": 13,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              }
+            },
+            "decision_distribution": {
+              "ANSWER": 3,
+              "CONFLICT": 3,
+              "ABSTAIN": 13
+            },
+            "class_support": {
+              "ANSWER": 3,
+              "CONFLICT": 3,
+              "ABSTAIN": 13
+            },
+            "abstention_rate": 0.6842,
+            "acceptance_rate": 0.1579,
+            "conflict_rate": 0.1579,
+            "unsupported_answer_rate": 0.0,
+            "conflict_masked_as_answer_rate": 0.0,
+            "unnecessary_abstention_rate": 0.0,
+            "abstention_on_conflict_rate": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_conflict_rate": 0.0,
+            "confidence_intervals": {
+              "accuracy": {
+                "numerator": 19,
+                "denominator": 19,
+                "proportion": 1.0,
+                "lower": 0.8318,
+                "upper": 1.0,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "false_acceptance_rate": {
+                "numerator": 0,
+                "denominator": 16,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.1936,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "false_conflict_rate": {
+                "numerator": 0,
+                "denominator": 16,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.1936,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "unsupported_answer_rate": {
+                "numerator": 0,
+                "denominator": 13,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.2281,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "unnecessary_abstention_rate": {
+                "numerator": 0,
+                "denominator": 3,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.5615,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              }
+            },
+            "warnings": [
+              "Small evaluation sample (n=19); estimated error rates have wide statistical uncertainty."
+            ]
+          }
+        },
+        "uncalibrated_scores": {
+          "total_scenarios": 22,
+          "scored_scenarios": 21,
+          "metrics": {
+            "total": 21,
+            "correct": 21,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "averaging_method": "macro_over_defined_classes",
+            "absent_expected_classes": [],
+            "confusion_matrix": {
+              "ANSWER": {
+                "ANSWER": 15,
+                "CONFLICT": 0,
+                "ABSTAIN": 0
+              },
+              "CONFLICT": {
+                "ANSWER": 0,
+                "CONFLICT": 1,
+                "ABSTAIN": 0
+              },
+              "ABSTAIN": {
+                "ANSWER": 0,
+                "CONFLICT": 0,
+                "ABSTAIN": 5
+              }
+            },
+            "per_class": {
+              "ANSWER": {
+                "tp": 15,
+                "fp": 0,
+                "fn": 0,
+                "tn": 6,
+                "support": 15,
+                "predicted_count": 15,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              },
+              "CONFLICT": {
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "tn": 20,
+                "support": 1,
+                "predicted_count": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              },
+              "ABSTAIN": {
+                "tp": 5,
+                "fp": 0,
+                "fn": 0,
+                "tn": 16,
+                "support": 5,
+                "predicted_count": 5,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": 1.0,
+                "f1": 1.0
+              }
+            },
+            "decision_distribution": {
+              "ANSWER": 15,
+              "CONFLICT": 1,
+              "ABSTAIN": 5
+            },
+            "class_support": {
+              "ANSWER": 15,
+              "CONFLICT": 1,
+              "ABSTAIN": 5
+            },
+            "abstention_rate": 0.2381,
+            "acceptance_rate": 0.7143,
+            "conflict_rate": 0.0476,
+            "unsupported_answer_rate": 0.0,
+            "conflict_masked_as_answer_rate": 0.0,
+            "unnecessary_abstention_rate": 0.0,
+            "abstention_on_conflict_rate": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_conflict_rate": 0.0,
+            "confidence_intervals": {
+              "accuracy": {
+                "numerator": 21,
+                "denominator": 21,
+                "proportion": 1.0,
+                "lower": 0.8454,
+                "upper": 1.0,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "false_acceptance_rate": {
+                "numerator": 0,
+                "denominator": 6,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.3903,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "false_conflict_rate": {
+                "numerator": 0,
+                "denominator": 20,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.1611,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "unsupported_answer_rate": {
+                "numerator": 0,
+                "denominator": 5,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.4345,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              },
+              "unnecessary_abstention_rate": {
+                "numerator": 0,
+                "denominator": 15,
+                "proportion": 0.0,
+                "lower": 0.0,
+                "upper": 0.2039,
+                "z": 1.959964,
+                "confidence_level": 0.95,
+                "method": "wilson"
+              }
+            },
+            "warnings": [
+              "Severe class imbalance across expected classes {'ANSWER': 15, 'CONFLICT': 1, 'ABSTAIN': 5}; inspect per-class recall and balanced accuracy."
+            ]
+          }
+        }
+      }
+    }
+  },
+  "synthetic_disclaimers": [
+    "All benchmark scenarios and labels are synthetic and researcher-defined.",
+    "Synthetic benchmark pass rates test software behavior and invariants ONLY; they do NOT establish external clinical validation, real-world retrieval accuracy, or clinical safety.",
+    "No comparative superiority over external biomedical RAG systems is claimed."
+  ],
+  "human_annotated_batch5_default_policy": {
+    "evaluation_type": "human_annotated_evidence_and_abstention",
+    "dataset_metadata": {
+      "dataset_name": "relevance_threshold_100_doc_labels_batch5.csv",
+      "is_synthetic": false,
+      "query_count": 20,
+      "document_count": 100,
+      "allow_uncalibrated_high_risk": false
+    },
+    "methodology_disclaimer": "Human CSV labels judge topical relevance ONLY, not clinical outcome validity or retraction. Proxy ground truth compares gate ANSWER/CONFLICT vs ABSTAIN against human Relevant-doc quorum; HIGH-risk queries abstain under strict default contract policy unless calibrated ScoreContract is provided.",
+    "gate_decision_counts": {
+      "ANSWER": 12,
+      "ABSTAIN": 8
+    },
+    "legacy_decision_counts": {
+      "ACCEPT": 16,
+      "ABSTAIN": 4
+    },
+    "eligibility_status_counts": {
+      "QUORUM_ELIGIBLE": 47,
+      "QUARANTINED": 51,
+      "VALID_BUT_INELIGIBLE": 2
+    },
+    "topical_proxy_classification": {
+      "total": 20,
+      "correct": 14,
+      "accuracy": 0.7,
+      "macro_precision": 0.6458,
+      "macro_recall": 0.7188,
+      "macro_f1": 0.6429,
+      "balanced_accuracy": 0.7188,
+      "averaging_method": "macro_over_defined_classes",
+      "absent_expected_classes": [],
+      "confusion_matrix": {
+        "SUFFICIENT_TOPICAL": {
+          "SUFFICIENT_TOPICAL": 11,
+          "ABSTAIN": 5
+        },
+        "ABSTAIN": {
+          "SUFFICIENT_TOPICAL": 1,
+          "ABSTAIN": 3
+        }
+      },
+      "per_class": {
+        "SUFFICIENT_TOPICAL": {
+          "tp": 11,
+          "fp": 1,
+          "fn": 5,
+          "tn": 3,
+          "support": 16,
+          "predicted_count": 12,
+          "precision": 0.9167,
+          "recall": 0.6875,
+          "specificity": 0.75,
+          "f1": 0.7857
+        },
+        "ABSTAIN": {
+          "tp": 3,
+          "fp": 5,
+          "fn": 1,
+          "tn": 11,
+          "support": 4,
+          "predicted_count": 8,
+          "precision": 0.375,
+          "recall": 0.75,
+          "specificity": 0.6875,
+          "f1": 0.5
+        }
+      }
+    },
+    "per_query": [
+      {
+        "query_id": "1",
+        "query": "What are the risk factors for cardiovascular disease?",
+        "risk_level": "LOW",
+        "relevant_count": 2,
+        "partially_relevant_count": 3,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 4,
+        "quarantined_count": 1,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "RISK_TIER_DOWNGRADED",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "UNKNOWN_STUDY_DESIGN",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "POPULATION_DIVERGENCE",
+          "OUTCOME_DIVERGENCE",
+          "INTERVENTION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "2",
+        "query": "Which treatments are effective for type 2 diabetes?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 2,
+        "quarantined_count": 3,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "UNKNOWN_STUDY_DESIGN",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INSUFFICIENT_CONFLICT_CONTEXT",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "3",
+        "query": "What are the clinical outcomes of cancer immunotherapy?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 2,
+        "partially_relevant_count": 3,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 2,
+        "quarantined_count": 3,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "UNKNOWN_STUDY_DESIGN",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INTERVENTION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "4",
+        "query": "What are the causes and treatment options for chronic kidney disease?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 1,
+        "partially_relevant_count": 3,
+        "human_topical_proxy": "ABSTAIN",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 4,
+        "quarantined_count": 1,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "POPULATION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "5",
+        "query": "What is the relationship between obesity and hypertension?",
+        "risk_level": "LOW",
+        "relevant_count": 2,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 3,
+        "quarantined_count": 2,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "RISK_TIER_DOWNGRADED",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "POPULATION_DIVERGENCE",
+          "OUTCOME_DIVERGENCE",
+          "INTERVENTION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "6",
+        "query": "What are the risk factors and prevention methods for stroke?",
+        "risk_level": "HIGH",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 1,
+        "quarantined_count": 2,
+        "ineligible_count": 2,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "HIGH_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "UNKNOWN_STUDY_DESIGN",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "APPLICABILITY_ENFORCEMENT_APPLIED",
+          "UNKNOWN_APPLICABILITY_EXCLUDED_FROM_QUORUM",
+          "HUMAN_SECONDARY_DATA_EXCLUDED_BY_POLICY",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INSUFFICIENT_ELIGIBLE_HUMAN_EVIDENCE",
+          "INSUFFICIENT_QUORUM"
+        ]
+      },
+      {
+        "query_id": "7",
+        "query": "What treatments are effective for patients with asthma?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 3,
+        "quarantined_count": 2,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INSUFFICIENT_CONFLICT_CONTEXT",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "8",
+        "query": "What are the causes and treatment options for heart failure?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 0,
+        "partially_relevant_count": 5,
+        "human_topical_proxy": "ABSTAIN",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ABSTAIN",
+        "verified_count": 1,
+        "quarantined_count": 4,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "INSUFFICIENT_QUORUM"
+        ]
+      },
+      {
+        "query_id": "9",
+        "query": "How effective are vaccines in preventing infectious diseases?",
+        "risk_level": "LOW",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 5,
+        "quarantined_count": 0,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INTERVENTION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "10",
+        "query": "What are the risk factors and treatments for Alzheimer's disease?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 2,
+        "partially_relevant_count": 3,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 5,
+        "quarantined_count": 0,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "UNKNOWN_STUDY_DESIGN",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INTERVENTION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "11",
+        "query": "What are the treatment options for rheumatoid arthritis?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 2,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 4,
+        "quarantined_count": 1,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "POPULATION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "12",
+        "query": "How effective is chemotherapy in treating breast cancer?",
+        "risk_level": "HIGH",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 2,
+        "quarantined_count": 3,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "HIGH_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "APPLICABILITY_ENFORCEMENT_APPLIED",
+          "INSUFFICIENT_CUMULATIVE_VALIDITY"
+        ]
+      },
+      {
+        "query_id": "13",
+        "query": "What are the causes and treatments of chronic liver disease?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 2,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ABSTAIN",
+        "verified_count": 0,
+        "quarantined_count": 5,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "INSUFFICIENT_QUORUM"
+        ]
+      },
+      {
+        "query_id": "14",
+        "query": "What are the risk factors for osteoporosis?",
+        "risk_level": "LOW",
+        "relevant_count": 2,
+        "partially_relevant_count": 3,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 5,
+        "quarantined_count": 0,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "RISK_TIER_DOWNGRADED",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INSUFFICIENT_CONFLICT_CONTEXT",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "15",
+        "query": "How effective are antibiotics in treating bacterial pneumonia?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 1,
+        "partially_relevant_count": 4,
+        "human_topical_proxy": "ABSTAIN",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 0,
+        "quarantined_count": 5,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "INSUFFICIENT_QUORUM"
+        ]
+      },
+      {
+        "query_id": "16",
+        "query": "What are the causes and treatments of iron deficiency anemia?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 2,
+        "quarantined_count": 3,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "UNKNOWN_STUDY_DESIGN",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INSUFFICIENT_CONFLICT_CONTEXT",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "17",
+        "query": "How does smoking affect respiratory health?",
+        "risk_level": "LOW",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ABSTAIN",
+        "verified_count": 1,
+        "quarantined_count": 4,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "UNKNOWN_STUDY_DESIGN",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "INSUFFICIENT_CONFLICT_CONTEXT",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "18",
+        "query": "What treatments are available for major depressive disorder?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 5,
+        "partially_relevant_count": 0,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 2,
+        "quarantined_count": 3,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "INSUFFICIENT_CUMULATIVE_VALIDITY"
+        ]
+      },
+      {
+        "query_id": "19",
+        "query": "What are the risk factors and treatments for preeclampsia?",
+        "risk_level": "HIGH",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 0,
+        "quarantined_count": 5,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "HIGH_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "APPLICABILITY_ENFORCEMENT_APPLIED",
+          "INSUFFICIENT_QUORUM"
+        ]
+      },
+      {
+        "query_id": "20",
+        "query": "How effective are lifestyle interventions in managing metabolic syndrome?",
+        "risk_level": "LOW",
+        "relevant_count": 0,
+        "partially_relevant_count": 5,
+        "human_topical_proxy": "ABSTAIN",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ABSTAIN",
+        "verified_count": 1,
+        "quarantined_count": 4,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "RISK_TIER_DOWNGRADED",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "INSUFFICIENT_CUMULATIVE_VALIDITY"
+        ]
+      }
+    ]
+  },
+  "human_annotated_batch5_logit_mode": {
+    "evaluation_type": "human_annotated_evidence_and_abstention",
+    "dataset_metadata": {
+      "dataset_name": "relevance_threshold_100_doc_labels_batch5.csv",
+      "is_synthetic": false,
+      "query_count": 20,
+      "document_count": 100,
+      "allow_uncalibrated_high_risk": true
+    },
+    "methodology_disclaimer": "Human CSV labels judge topical relevance ONLY, not clinical outcome validity or retraction. Proxy ground truth compares gate ANSWER/CONFLICT vs ABSTAIN against human Relevant-doc quorum; HIGH-risk queries abstain under strict default contract policy unless calibrated ScoreContract is provided.",
+    "gate_decision_counts": {
+      "ANSWER": 12,
+      "ABSTAIN": 8
+    },
+    "legacy_decision_counts": {
+      "ACCEPT": 16,
+      "ABSTAIN": 4
+    },
+    "eligibility_status_counts": {
+      "QUORUM_ELIGIBLE": 47,
+      "QUARANTINED": 51,
+      "VALID_BUT_INELIGIBLE": 2
+    },
+    "topical_proxy_classification": {
+      "total": 20,
+      "correct": 14,
+      "accuracy": 0.7,
+      "macro_precision": 0.6458,
+      "macro_recall": 0.7188,
+      "macro_f1": 0.6429,
+      "balanced_accuracy": 0.7188,
+      "averaging_method": "macro_over_defined_classes",
+      "absent_expected_classes": [],
+      "confusion_matrix": {
+        "SUFFICIENT_TOPICAL": {
+          "SUFFICIENT_TOPICAL": 11,
+          "ABSTAIN": 5
+        },
+        "ABSTAIN": {
+          "SUFFICIENT_TOPICAL": 1,
+          "ABSTAIN": 3
+        }
+      },
+      "per_class": {
+        "SUFFICIENT_TOPICAL": {
+          "tp": 11,
+          "fp": 1,
+          "fn": 5,
+          "tn": 3,
+          "support": 16,
+          "predicted_count": 12,
+          "precision": 0.9167,
+          "recall": 0.6875,
+          "specificity": 0.75,
+          "f1": 0.7857
+        },
+        "ABSTAIN": {
+          "tp": 3,
+          "fp": 5,
+          "fn": 1,
+          "tn": 11,
+          "support": 4,
+          "predicted_count": 8,
+          "precision": 0.375,
+          "recall": 0.75,
+          "specificity": 0.6875,
+          "f1": 0.5
+        }
+      }
+    },
+    "per_query": [
+      {
+        "query_id": "1",
+        "query": "What are the risk factors for cardiovascular disease?",
+        "risk_level": "LOW",
+        "relevant_count": 2,
+        "partially_relevant_count": 3,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 4,
+        "quarantined_count": 1,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "RISK_TIER_DOWNGRADED",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "UNKNOWN_STUDY_DESIGN",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "POPULATION_DIVERGENCE",
+          "OUTCOME_DIVERGENCE",
+          "INTERVENTION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "2",
+        "query": "Which treatments are effective for type 2 diabetes?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 2,
+        "quarantined_count": 3,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "UNKNOWN_STUDY_DESIGN",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INSUFFICIENT_CONFLICT_CONTEXT",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "3",
+        "query": "What are the clinical outcomes of cancer immunotherapy?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 2,
+        "partially_relevant_count": 3,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 2,
+        "quarantined_count": 3,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "UNKNOWN_STUDY_DESIGN",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INTERVENTION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "4",
+        "query": "What are the causes and treatment options for chronic kidney disease?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 1,
+        "partially_relevant_count": 3,
+        "human_topical_proxy": "ABSTAIN",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 4,
+        "quarantined_count": 1,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "POPULATION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "5",
+        "query": "What is the relationship between obesity and hypertension?",
+        "risk_level": "LOW",
+        "relevant_count": 2,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 3,
+        "quarantined_count": 2,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "RISK_TIER_DOWNGRADED",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "POPULATION_DIVERGENCE",
+          "OUTCOME_DIVERGENCE",
+          "INTERVENTION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "6",
+        "query": "What are the risk factors and prevention methods for stroke?",
+        "risk_level": "HIGH",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 1,
+        "quarantined_count": 2,
+        "ineligible_count": 2,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "HIGH_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "UNKNOWN_STUDY_DESIGN",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "APPLICABILITY_ENFORCEMENT_APPLIED",
+          "UNKNOWN_APPLICABILITY_EXCLUDED_FROM_QUORUM",
+          "HUMAN_SECONDARY_DATA_EXCLUDED_BY_POLICY",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INSUFFICIENT_ELIGIBLE_HUMAN_EVIDENCE",
+          "INSUFFICIENT_QUORUM"
+        ]
+      },
+      {
+        "query_id": "7",
+        "query": "What treatments are effective for patients with asthma?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 3,
+        "quarantined_count": 2,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INSUFFICIENT_CONFLICT_CONTEXT",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "8",
+        "query": "What are the causes and treatment options for heart failure?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 0,
+        "partially_relevant_count": 5,
+        "human_topical_proxy": "ABSTAIN",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ABSTAIN",
+        "verified_count": 1,
+        "quarantined_count": 4,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "INSUFFICIENT_QUORUM"
+        ]
+      },
+      {
+        "query_id": "9",
+        "query": "How effective are vaccines in preventing infectious diseases?",
+        "risk_level": "LOW",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 5,
+        "quarantined_count": 0,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INTERVENTION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "10",
+        "query": "What are the risk factors and treatments for Alzheimer's disease?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 2,
+        "partially_relevant_count": 3,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 5,
+        "quarantined_count": 0,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "UNKNOWN_STUDY_DESIGN",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INTERVENTION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "11",
+        "query": "What are the treatment options for rheumatoid arthritis?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 2,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 4,
+        "quarantined_count": 1,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "POPULATION_DIVERGENCE",
+          "INCOMPARABLE_EVIDENCE",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "12",
+        "query": "How effective is chemotherapy in treating breast cancer?",
+        "risk_level": "HIGH",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 2,
+        "quarantined_count": 3,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "HIGH_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "APPLICABILITY_ENFORCEMENT_APPLIED",
+          "INSUFFICIENT_CUMULATIVE_VALIDITY"
+        ]
+      },
+      {
+        "query_id": "13",
+        "query": "What are the causes and treatments of chronic liver disease?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 2,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ABSTAIN",
+        "verified_count": 0,
+        "quarantined_count": 5,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "INSUFFICIENT_QUORUM"
+        ]
+      },
+      {
+        "query_id": "14",
+        "query": "What are the risk factors for osteoporosis?",
+        "risk_level": "LOW",
+        "relevant_count": 2,
+        "partially_relevant_count": 3,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 5,
+        "quarantined_count": 0,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "RISK_TIER_DOWNGRADED",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INSUFFICIENT_CONFLICT_CONTEXT",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "15",
+        "query": "How effective are antibiotics in treating bacterial pneumonia?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 1,
+        "partially_relevant_count": 4,
+        "human_topical_proxy": "ABSTAIN",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 0,
+        "quarantined_count": 5,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "INSUFFICIENT_QUORUM"
+        ]
+      },
+      {
+        "query_id": "16",
+        "query": "What are the causes and treatments of iron deficiency anemia?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 2,
+        "quarantined_count": 3,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "UNKNOWN_STUDY_DESIGN",
+          "HEURISTIC_CONFLICT_USED",
+          "MISSING_PICO_METADATA",
+          "INSUFFICIENT_CONFLICT_CONTEXT",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "17",
+        "query": "How does smoking affect respiratory health?",
+        "risk_level": "LOW",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ANSWER",
+        "legacy_decision": "ABSTAIN",
+        "verified_count": 1,
+        "quarantined_count": 4,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "UNKNOWN_STUDY_DESIGN",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "INSUFFICIENT_CONFLICT_CONTEXT",
+          "SUFFICIENT_VERIFIED_EVIDENCE"
+        ]
+      },
+      {
+        "query_id": "18",
+        "query": "What treatments are available for major depressive disorder?",
+        "risk_level": "MEDIUM",
+        "relevant_count": 5,
+        "partially_relevant_count": 0,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 2,
+        "quarantined_count": 3,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "MEDIUM_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "INSUFFICIENT_CUMULATIVE_VALIDITY"
+        ]
+      },
+      {
+        "query_id": "19",
+        "query": "What are the risk factors and treatments for preeclampsia?",
+        "risk_level": "HIGH",
+        "relevant_count": 3,
+        "partially_relevant_count": 2,
+        "human_topical_proxy": "SUFFICIENT_TOPICAL",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ACCEPT",
+        "verified_count": 0,
+        "quarantined_count": 5,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "HIGH_RISK_QUERY",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "APPLICABILITY_ENFORCEMENT_APPLIED",
+          "INSUFFICIENT_QUORUM"
+        ]
+      },
+      {
+        "query_id": "20",
+        "query": "How effective are lifestyle interventions in managing metabolic syndrome?",
+        "risk_level": "LOW",
+        "relevant_count": 0,
+        "partially_relevant_count": 5,
+        "human_topical_proxy": "ABSTAIN",
+        "gate_decision": "ABSTAIN",
+        "legacy_decision": "ABSTAIN",
+        "verified_count": 1,
+        "quarantined_count": 4,
+        "ineligible_count": 0,
+        "reason_codes": [
+          "UNCALIBRATED_THRESHOLDS",
+          "LOW_RISK_QUERY",
+          "RISK_TIER_DOWNGRADED",
+          "UNKNOWN_PUBLICATION_YEAR",
+          "UNKNOWN_STUDY_DESIGN",
+          "UNVERIFIED_RETRACTION_STATUS",
+          "UNCALIBRATED_SCORE_SCALE",
+          "BELOW_RELEVANCE_THRESHOLD",
+          "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+          "INSUFFICIENT_CUMULATIVE_VALIDITY"
+        ]
+      }
+    ]
+  }
+}

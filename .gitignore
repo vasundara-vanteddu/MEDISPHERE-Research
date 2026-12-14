@@ -1,4 +1,4 @@
-﻿# ==============================
+# ==============================
 # Environment & Secrets
 # ==============================
 .env
@@ -67,3 +67,8 @@ backup_stage3/
 .idea/
 .DS_Store
 Thumbs.db
+medisphere-evidence/dist/
+medisphere-evidence/build/
+medisphere-evidence/dist-check/
+medisphere-evidence/install-check/
+medisphere-evidence/manual-test-env/

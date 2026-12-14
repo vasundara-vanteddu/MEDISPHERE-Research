@@ -1,30 +1,5 @@
-def verify_evidence(
-    results,
-    threshold=5.0,
-    min_evidence=2
-):
-    """
-    Verify whether retrieved evidence is strong enough
-    for downstream answer generation.
+"""Compatibility wrapper delegating legacy verification to medisphere_evidence."""
 
-    Parameters:
-        results: Reranked evidence documents.
-        threshold: Minimum reranker score.
-        min_evidence: Minimum number of supporting documents.
+from medisphere_evidence.gate import legacy_verify_evidence as verify_evidence
 
-    Returns:
-        verified_results: Evidence documents above threshold.
-        insufficient_evidence: Boolean safety flag.
-    """
-
-    verified_results = [
-        result
-        for result in results
-        if result["score"] >= threshold
-    ]
-
-    insufficient_evidence = (
-        len(verified_results) < min_evidence
-    )
-
-    return verified_results, insufficient_evidence
+__all__ = ["verify_evidence"]

@@ -1,0 +1,73 @@
+[
+  {
+    "case_id": "C06_HIGH_RETRACTED_ABSTAIN",
+    "change_reason": "Phase 8 (P1-A resolved): Heuristic self-retraction cue on doc 109 confirms quarantine (retraction_confirmed=True) without falsely claiming external registry verification (retraction_verified=False), emitting UNVERIFIED_RETRACTION_STATUS before RETRACTED_SOURCE_QUARANTINED.",
+    "expected": {
+      "case_id": "C06_HIGH_RETRACTED_ABSTAIN",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "RETRACTED_SOURCE_QUARANTINED",
+        "UNCALIBRATED_SCORE_SCALE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0.477,
+      "verified_count": 1,
+      "quarantined_count": 1
+    }
+  },
+  {
+    "case_id": "C07_HIGH_EOC_QUARANTINED_ABSTAIN",
+    "change_reason": "Phase 8 (P1-A resolved): Text-only expression of concern on doc 111 no longer sets retraction_verified=True without authoritative registry provenance, emitting UNVERIFIED_RETRACTION_STATUS before EDITORIAL_CONCERN_QUARANTINED.",
+    "expected": {
+      "case_id": "C07_HIGH_EOC_QUARANTINED_ABSTAIN",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "EDITORIAL_CONCERN_QUARANTINED",
+        "EXPRESSION_OF_CONCERN_EXCLUDED_FROM_QUORUM",
+        "UNCALIBRATED_SCORE_SCALE",
+        "BELOW_RELEVANCE_THRESHOLD",
+        "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "quarantined_count": 2
+    }
+  },
+  {
+    "case_id": "C30_MEDIUM_ONE_RETRACTED_TWO_CONCORDANT_ANSWER",
+    "change_reason": "Phase 8 (P1-A resolved): Heuristic self-retraction cue on doc 310 emits UNVERIFIED_RETRACTION_STATUS before RETRACTED_SOURCE_QUARANTINED without fabricating external registry verification.",
+    "expected": {
+      "case_id": "C30_MEDIUM_ONE_RETRACTED_TWO_CONCORDANT_ANSWER",
+      "decision": "ANSWER",
+      "risk_level": "MEDIUM",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "MEDIUM_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "RETRACTED_SOURCE_QUARANTINED",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "CONFLICT_CONCORDANT_EVIDENCE",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 1.336,
+      "verified_count": 2,
+      "quarantined_count": 1
+    }
+  }
+]

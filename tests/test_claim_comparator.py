@@ -190,3 +190,34 @@ def test_tesla_vs_evt_af_are_incomparable():
 
     assert result["decision"] == "INCOMPARABLE"
     assert result["category"] == "INCOMPARABLE"
+
+
+def test_whitespace_and_placeholder_interventions_are_insufficient_context(base_claim):
+    for blank_val in ("", "   ", "N/A", "unknown", "Not specified"):
+        claim_a = base_claim.copy()
+        claim_b = base_claim.copy()
+        claim_a["intervention"] = blank_val
+        result = compare_claims(claim_a, claim_b)
+        assert result["decision"] == "INSUFFICIENT_CONTEXT"
+        assert result["category"] == "INSUFFICIENT_CONTEXT"
+
+
+def test_different_study_designs_are_incomparable(base_claim):
+    claim_a = base_claim.copy()
+    claim_b = base_claim.copy()
+    claim_a["study_design"] = "Randomized Controlled Trial"
+    claim_b["study_design"] = "Case Report"
+    result = compare_claims(claim_a, claim_b)
+    assert result["decision"] == "INCOMPARABLE"
+
+
+def test_non_significant_p_or_null_crossing_ci_prevents_formal_contradiction(base_claim):
+    claim_a = base_claim.copy()
+    claim_b = base_claim.copy()
+    claim_a["effect_measure"] = "HR 0.80"
+    claim_b["effect_direction"] = "HARMFUL"
+    claim_b["effect_measure"] = "HR 1.15"
+    claim_b["confidence_interval"] = "95% CI 0.92 to 1.44"
+    claim_b["p_value"] = "p = 0.22"
+    result = compare_claims(claim_a, claim_b)
+    assert result["decision"] == "INSUFFICIENT_CONTEXT"

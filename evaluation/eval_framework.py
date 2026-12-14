@@ -28,6 +28,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from evidence.risk_classifier import classify_query_risk, RiskLevel
 from evidence.tri_state_gate import TriStateEvidenceGate, GateDecision
 from evidence.verification import verify_evidence
+from medisphere_evidence.evaluation import (
+    EvaluationResult,
+    EvidenceEvaluator,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -122,6 +126,58 @@ GATE_DECISION_TEST_CASES = [
         ],
         "expected_decision": "ABSTAIN",  # Both below score threshold
     },
+    {
+        # HIGH risk query with opposing RCTs on identical therapy & mortality endpoint
+        "case_id": "SYNTH_CONFLICT_HIGH_TXA",
+        "query": "Does tranexamic acid reduce mortality in severe trauma hemorrhage?",
+        "reranked_results": [
+            {
+                "pmid": "4001",
+                "score": 8.5,
+                "title": "Tranexamic Acid Significantly Reduced Mortality in Adult Severe Trauma: A Randomized Controlled Trial",
+                "abstract": (
+                    "In a 2023 multicenter randomized controlled trial of adult patients, "
+                    "tranexamic acid significantly improved survival and reduced mortality (p<0.01)."
+                ),
+            },
+            {
+                "pmid": "4002",
+                "score": 8.2,
+                "title": "Tranexamic Acid Failed to Reduce Mortality in Adult Severe Trauma: A Randomized Controlled Trial",
+                "abstract": (
+                    "In this 2024 randomized controlled trial of adult patients, "
+                    "tranexamic acid failed to reduce mortality and showed no survival benefit."
+                ),
+            },
+        ],
+        "expected_decision": "CONFLICT",
+    },
+    {
+        # MEDIUM risk query with opposing RCTs on identical chronic coronary intervention
+        "case_id": "SYNTH_CONFLICT_MEDIUM_COLCHICINE",
+        "query": "What is the clinical effectiveness of colchicine therapy in chronic coronary disease?",
+        "reranked_results": [
+            {
+                "pmid": "5001",
+                "score": 8.1,
+                "title": "Colchicine Significantly Reduced Cardiovascular Events in Chronic Coronary Disease: A Randomized Controlled Trial",
+                "abstract": (
+                    "In this 2023 randomized controlled trial of adult patients, colchicine therapy "
+                    "demonstrated efficacy and significantly reduced recurrent cardiovascular events (p<0.01)."
+                ),
+            },
+            {
+                "pmid": "5002",
+                "score": 7.9,
+                "title": "Colchicine Failed to Improve Outcomes in Chronic Coronary Disease: A Randomized Controlled Trial",
+                "abstract": (
+                    "In this 2024 multicenter randomized controlled trial of adult patients, "
+                    "colchicine therapy failed to reduce cardiovascular events and did not improve clinical outcomes."
+                ),
+            },
+        ],
+        "expected_decision": "CONFLICT",
+    },
 ]
 
 RETRACTION_TEST_CASES = [
@@ -152,31 +208,12 @@ RETRACTION_TEST_CASES = [
 # Evaluator
 # ---------------------------------------------------------------------------
 
-@dataclass
-class EvaluationResult:
-    metric_name: str
-    total: int
-    correct: int
-    accuracy: float
-    per_class: Dict[str, dict] = field(default_factory=dict)
-    failures: List[dict] = field(default_factory=list)
-    notes: List[str] = field(default_factory=list)
-
-    def to_dict(self) -> dict:
-        return {
-            "metric": self.metric_name,
-            "total": self.total,
-            "correct": self.correct,
-            "accuracy": round(self.accuracy, 4),
-            "per_class": self.per_class,
-            "failures": self.failures,
-            "notes": self.notes,
-        }
-
-
 class MediSphereEvaluator:
     """
     Reproducible evaluation framework for MEDISPHERE components.
+
+    Delegates core evaluation math to `medisphere_evidence.evaluation.EvidenceEvaluator`
+    while holding MEDISPHERE's built-in synthetic benchmark cases.
 
     DISCLAIMER: All evaluations use synthetic test cases with manually assigned
     ground-truth labels. This is NOT clinical validation. These tests verify
@@ -186,264 +223,57 @@ class MediSphereEvaluator:
     def __init__(self, results_path: Optional[str] = None):
         self.results_path = results_path or "evaluation/eval_report.json"
         self.gate = TriStateEvidenceGate()
+        self._engine = EvidenceEvaluator(gate=self.gate)
         self._results: List[dict] = []
-
-    # ------------------------------------------------------------------
-    # Risk classification accuracy
-    # ------------------------------------------------------------------
 
     def evaluate_risk_classification(
         self, test_cases: Optional[List[dict]] = None
     ) -> EvaluationResult:
-        """
-        Evaluate risk classification accuracy against labelled test cases.
-
-        Args:
-            test_cases: List of {"query": str, "expected_level": "HIGH"|"MEDIUM"|"LOW"}.
-                        Defaults to built-in RISK_CLASSIFICATION_TEST_CASES.
-
-        Returns:
-            EvaluationResult with accuracy and per-class breakdown.
-
-        Note: Ground-truth labels are manually assigned synthetic labels.
-        """
         cases = test_cases or RISK_CLASSIFICATION_TEST_CASES
-        correct = 0
-        per_class: Dict[str, dict] = {
-            "HIGH": {"tp": 0, "fp": 0, "fn": 0},
-            "MEDIUM": {"tp": 0, "fp": 0, "fn": 0},
-            "LOW": {"tp": 0, "fp": 0, "fn": 0},
-        }
-        failures = []
-
-        for case in cases:
-            query = case["query"]
-            expected = case["expected_level"]
-            assessment = classify_query_risk(query)
-            predicted = assessment.level.value
-
-            if predicted == expected:
-                correct += 1
-                per_class[expected]["tp"] += 1
-            else:
-                per_class[expected]["fn"] += 1
-                per_class[predicted]["fp"] += 1
-                failures.append({
-                    "query": query,
-                    "expected": expected,
-                    "predicted": predicted,
-                    "rationale": assessment.rationale,
-                })
-
-        # Precision / recall per class
-        for cls in per_class:
-            tp = per_class[cls]["tp"]
-            fp = per_class[cls]["fp"]
-            fn = per_class[cls]["fn"]
-            per_class[cls]["precision"] = tp / (tp + fp) if (tp + fp) > 0 else None
-            per_class[cls]["recall"] = tp / (tp + fn) if (tp + fn) > 0 else None
-
-        return EvaluationResult(
-            metric_name="risk_classification_accuracy",
-            total=len(cases),
-            correct=correct,
-            accuracy=correct / len(cases) if cases else 0.0,
-            per_class=per_class,
-            failures=failures,
-            notes=[
-                "Synthetic test cases with manually assigned labels.",
-                "NOT clinical validation. Labels assigned for system testing only.",
-            ],
-        )
-
-    # ------------------------------------------------------------------
-    # Gate decision accuracy
-    # ------------------------------------------------------------------
+        res = self._engine.evaluate_risk_classification(cases)
+        res.notes = [
+            "Synthetic test cases with manually assigned labels.",
+            "NOT clinical validation. Labels assigned for system testing only.",
+        ]
+        return res
 
     def evaluate_gate_decisions(
         self, test_cases: Optional[List[dict]] = None
     ) -> EvaluationResult:
-        """
-        Evaluate tri-state gate decision routing against expected decisions.
-
-        Args:
-            test_cases: List of {"query": str, "reranked_results": list, "expected_decision": str}.
-                        Defaults to built-in GATE_DECISION_TEST_CASES.
-
-        Returns:
-            EvaluationResult with accuracy and decision distribution.
-        """
         cases = test_cases or GATE_DECISION_TEST_CASES
-        correct = 0
-        decision_counts = {"ANSWER": 0, "CONFLICT": 0, "ABSTAIN": 0}
-        failures = []
-
-        for case in cases:
-            query = case["query"]
-            docs = case["reranked_results"]
-            expected = case["expected_decision"]
-
-            gate_result = self.gate.evaluate(query, docs)
-            predicted = gate_result.decision.value
-            decision_counts[predicted] = decision_counts.get(predicted, 0) + 1
-
-            if predicted == expected:
-                correct += 1
-            else:
-                failures.append({
-                    "query": query,
-                    "expected": expected,
-                    "predicted": predicted,
-                    "reason": gate_result.reason,
-                })
-
-        total = len(cases)
-        abstention_rate = decision_counts.get("ABSTAIN", 0) / total if total > 0 else 0.0
-        conflict_rate = decision_counts.get("CONFLICT", 0) / total if total > 0 else 0.0
-
-        return EvaluationResult(
-            metric_name="gate_decision_accuracy",
-            total=total,
-            correct=correct,
-            accuracy=correct / total if total > 0 else 0.0,
-            per_class={
-                "decision_distribution": decision_counts,
-                "abstention_rate": round(abstention_rate, 4),
-                "conflict_rate": round(conflict_rate, 4),
-            },
-            failures=failures,
-            notes=[
-                "Synthetic test cases. Expected decisions manually assigned.",
-                "NOT clinical validation.",
-            ],
-        )
-
-    # ------------------------------------------------------------------
-    # Retraction exclusion
-    # ------------------------------------------------------------------
+        res = self._engine.evaluate_gate_decisions(cases)
+        res.notes = [
+            "Synthetic test cases. Expected decisions manually assigned.",
+            "NOT clinical validation.",
+        ]
+        return res
 
     def evaluate_retraction_exclusion(
         self, test_cases: Optional[List[dict]] = None
     ) -> EvaluationResult:
-        """
-        Evaluate whether retracted papers are correctly quarantined by the gate.
-
-        Returns:
-            EvaluationResult with quarantine precision/recall.
-
-        Limitation: Only tests retraction detection from abstract text markers
-        and NCBI pubtype. Does NOT cover Retraction Watch or PubMed XML CommentsCorrections.
-        """
         cases = test_cases or RETRACTION_TEST_CASES
-        total_retracted = 0
-        correctly_quarantined = 0
-        failures = []
-
-        for case in cases:
-            docs = case["docs"]
-            expected_quarantined = case["expected_quarantined"]
-            gate_result = self.gate.evaluate("test query for retraction check", docs)
-
-            quarantined_pmids = {
-                str(d.get("pmid", "")) for d in gate_result.quarantined_evidence
-            }
-
-            for pmid in expected_quarantined:
-                total_retracted += 1
-                if pmid in quarantined_pmids:
-                    correctly_quarantined += 1
-                else:
-                    failures.append({
-                        "pmid": pmid,
-                        "note": case.get("note", ""),
-                        "quarantined_pmids": list(quarantined_pmids),
-                    })
-
-        recall = correctly_quarantined / total_retracted if total_retracted > 0 else 0.0
-
-        return EvaluationResult(
-            metric_name="retraction_exclusion_recall",
-            total=total_retracted,
-            correct=correctly_quarantined,
-            accuracy=recall,
-            failures=failures,
-            notes=[
-                "Retraction recall: fraction of known-retracted/EoC papers quarantined.",
-                "Only covers abstract-text retraction markers and NCBI pubtype field.",
-                "NOT comprehensive: Retraction Watch and PubMed XML CommentsCorrections NOT implemented.",
-            ],
-        )
-
-    # ------------------------------------------------------------------
-    # Legacy vs Tri-State comparison
-    # ------------------------------------------------------------------
+        res = self._engine.evaluate_retraction_exclusion(cases)
+        res.notes = [
+            "Retraction recall: fraction of known-retracted/EoC papers quarantined.",
+            "Only covers abstract-text retraction markers and NCBI pubtype field.",
+            "NOT comprehensive: Retraction Watch and PubMed XML CommentsCorrections NOT implemented.",
+        ]
+        return res
 
     def compare_legacy_vs_tristate(
         self, test_cases: Optional[List[dict]] = None
     ) -> dict:
-        """
-        Run both the legacy binary gate and new tri-state gate on the same test cases.
-        Returns agreement rate and counts of divergence types.
-
-        Uses GATE_DECISION_TEST_CASES by default.
-        """
         cases = test_cases or GATE_DECISION_TEST_CASES
-        total = len(cases)
-        agreed = 0
-        conflict_caught = 0
-        safety_enhanced = 0
-        sensitivity_improved = 0
-        rows = []
-
-        for case in cases:
-            query = case["query"]
-            docs = case["reranked_results"]
-
-            comparison = self.gate.shadow_compare(query, docs)
-            legacy = comparison["legacy_decision"]
-            new = comparison["new_decision"]
-            agrees = comparison["agrees"]
-
-            if agrees:
-                agreed += 1
-            elif legacy == "ACCEPT" and new == "CONFLICT":
-                conflict_caught += 1
-            elif legacy == "ACCEPT" and new == "ABSTAIN":
-                safety_enhanced += 1
-            elif legacy == "ABSTAIN" and new == "ANSWER":
-                sensitivity_improved += 1
-
-            rows.append({
-                "query": query[:80],
-                "legacy": legacy,
-                "new": new,
-                "agrees": agrees,
-                "divergence": comparison["divergence_type"],
-            })
-
-        return {
-            "metric": "legacy_vs_tristate_comparison",
-            "total": total,
-            "agreement_rate": round(agreed / total, 4) if total > 0 else 0.0,
-            "conflict_caught_by_new_gate": conflict_caught,
-            "safety_enhanced_abstentions": safety_enhanced,
-            "sensitivity_improved_answers": sensitivity_improved,
-            "rows": rows,
-            "notes": [
-                "Synthetic test cases only.",
-                "These counts reflect system behaviour, not clinical safety improvements.",
-            ],
-        }
-
-    # ------------------------------------------------------------------
-    # Full report
-    # ------------------------------------------------------------------
+        res = self._engine.compare_legacy_vs_tristate(cases)
+        res["notes"] = [
+            "Synthetic test cases only.",
+            "These counts reflect system behaviour, not clinical safety improvements.",
+        ]
+        return res
 
     def generate_report(self, output_path: Optional[str] = None) -> dict:
         """
         Run all evaluations and save results to JSON.
-
-        Returns a summary dict. Full results saved to output_path.
 
         DISCLAIMER: All results are from synthetic test cases.
         Do not interpret these as clinical performance metrics.
@@ -466,20 +296,15 @@ class MediSphereEvaluator:
             "legacy_vs_tristate": comparison,
         }
 
-        # Ensure output directory exists
-        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        self._engine.save_report(report, path)
 
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(report, f, indent=2)
-
-        summary = {
+        return {
             "risk_classification_accuracy": risk_result.accuracy,
             "gate_decision_accuracy": gate_result.accuracy,
             "retraction_exclusion_recall": retraction_result.accuracy,
             "legacy_vs_tristate_agreement_rate": comparison["agreement_rate"],
             "report_saved_to": path,
         }
-        return summary
 
 
 # ---------------------------------------------------------------------------
@@ -518,17 +343,22 @@ if __name__ == "__main__":
             print(f"     Q: {f['query'][:60]} | Expected={f['expected']} | Got={f['predicted']}")
     print()
 
-    print("3. Retraction Exclusion Recall...")
+    print("3. Retraction Exclusion Confusion Summary...")
     r3 = evaluator.evaluate_retraction_exclusion()
-    print(f"   {r3.correct}/{r3.total} correctly quarantined — Recall: {r3.accuracy:.1%}")
+    print(
+        f"   {r3.correct}/{r3.total} documents correct — Accuracy: {r3.accuracy:.1%} "
+        f"(Recall={r3.per_class.get('recall')}, Precision={r3.per_class.get('precision')}, "
+        f"FQR={r3.per_class.get('false_quarantine_rate')})"
+    )
     if r3.failures:
-        print(f"   Missed: {r3.failures}")
+        print(f"   Missed / False Quarantine: {r3.failures}")
     print()
 
     print("4. Legacy vs Tri-State Gate Comparison...")
     r4 = evaluator.compare_legacy_vs_tristate()
     print(f"   Agreement rate: {r4['agreement_rate']:.1%}")
-    print(f"   Conflicts caught by new gate: {r4['conflict_caught_by_new_gate']}")
+    print(f"   Conflicts caught (ACCEPT->CONFLICT): {r4['conflict_caught_by_new_gate']}")
+    print(f"   Conflicts detected from abstain (ABSTAIN->CONFLICT): {r4['conflict_detected_from_abstain']}")
     print(f"   Safety-enhanced abstentions: {r4['safety_enhanced_abstentions']}")
     print(f"   Sensitivity-improved answers: {r4['sensitivity_improved_answers']}")
     print()

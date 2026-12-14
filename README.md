@@ -1,4 +1,4 @@
-﻿# MEDISPHERE — Evidence-Grounded Medical Retrieval-Augmented Generation for Clinical Decision Support
+# MEDISPHERE — Evidence-Grounded Medical Retrieval-Augmented Generation for Clinical Decision Support
 
 > **Research & Clinical Safety Disclaimer**
 >
@@ -60,14 +60,14 @@ Claim Intelligence (`evidence/claim_extractor.py`, `evidence/claim_comparator.py
 
 ---
 
-## 4. Current Modularity & Dependencies
+## 4. Standalone Evidence Toolkit (`medisphere-evidence`) & Application Integration
 
-Note that MEDISPHERE is currently an **integrated research application**, not yet an independently packaged PyPI library:
+The core risk-aware tri-state evidence verification engine is now packaged as an **independently installable, zero-dependency Python library** in [`medisphere-evidence/`](medisphere-evidence/):
 
-- `evidence/` is largely self-contained in standard Python, except `evidence/claim_extractor.py` imports `LLAMA_SERVER_URL` from `generation/llm.py`.
-- `pipeline.py` couples retrieval (`retrieval/`), reranking (`reranking/`), verification (`evidence/`), generation (`generation/`), and citations (`citations/`).
-- `backend/main.py` depends on `pipeline.MediRAGPipeline` and `patient_data/patient_repository.py`. Note that `patient_data/patients.db` is excluded from this repository; `patient_repository.py` safely returns `[]` / `None` when no local SQLite file is present.
-- `backend/app.py` requires local corpus JSON, BM25 pickle, FAISS binary index, and Hugging Face MedCPT weights at startup.
+- **Install standalone**: `pip install -e ./medisphere-evidence` (requires Python >= 3.10 standard library only for the core gate; optional `[llm]` extra adds `requests` for HTTP claim extraction).
+- **Retriever & LLM independent**: Accepts generic `EvidenceItem` objects (`source_id`, `title`, `text`, `score`, `score_scale`, `metadata`) from BM25, FAISS, dense vector DBs, or APIs with configurable score normalization (`cross_encoder_logit`, `cosine_similarity`, `bm25`, `normalized`, or custom `ScoreNormalizer`) and first-class provenance/uncertainty reporting (`ReasonCode`, `UncertaintyInfo`, `DecisionTraceStep`). No FastAPI, PyTorch, FAISS, BM25, Qwen, or llama.cpp required.
+- **Compatibility wrappers in `evidence/`**: Modules under `evidence/` act as thin compatibility facades delegating to `medisphere_evidence` with zero duplicated decision logic. Host-specific LLM configuration (`LLAMA_SERVER_URL` from `generation/llm.py`) remains isolated inside the `evidence/claim_extractor.py` compatibility wrapper.
+- **Application modules**: `pipeline.py` couples retrieval (`retrieval/`), reranking (`reranking/`), verification (`evidence/`), generation (`generation/`), and citations (`citations/`). `backend/main.py` depends on `pipeline.MediRAGPipeline` and `patient_data/patient_repository.py` (which returns `[]` / `None` safely when `patients.db` is absent). `backend/app.py` requires the local corpus, BM25 pickle, FAISS index, and MedCPT weights at startup.
 
 ---
 
@@ -80,11 +80,17 @@ MEDISPHERE-Research/
 ├── citations/               # Deterministic PubMed citation builder
 ├── components/              # Shared UI primitives
 ├── database/                # Database package placeholder
-├── evaluation/              # Reproducible synthetic evaluation framework
-├── evidence/                # Risk classifier, metadata extractor, conflict detector, tri-state gate, claim intelligence
+├── evaluation/              # Reproducible synthetic evaluation runner (delegates to medisphere_evidence.evaluation)
+├── evidence/                # Thin compatibility wrappers preserving app imports & signatures
 ├── experiments/             # Threshold calibration scripts and recorded experiment outputs
 ├── generation/              # Local Qwen2.5-7B-Instruct client for llama.cpp server
 ├── lib/                     # Frontend utility helpers
+├── medisphere-evidence/     # Standalone installable evidence-verification toolkit (zero core deps)
+│   ├── pyproject.toml
+│   ├── src/medisphere_evidence/
+│   ├── tests/
+│   ├── examples/
+│   └── docs/
 ├── paper/                   # Manuscript sources and compiled research paper artifacts
 ├── patient_data/            # patient_repository.py (no patients.db included)
 ├── preprocess/              # Benchmark dataset splitting helper
@@ -180,6 +186,9 @@ Key API endpoints:
 The unit, regression, API, and frontend component tests run **without** requiring the corpus, FAISS/BM25 indexes, GPU, or a live `llama.cpp` server (using synthetic fixtures and mocked extraction):
 
 ```powershell
+# Standalone toolkit unit & integration tests (can run in an isolated venv with zero ML deps)
+python -m unittest discover -s medisphere-evidence\tests -v
+
 # Backend & Evidence Gate test suite
 .\.venv\Scripts\python.exe -m pytest tests -v
 

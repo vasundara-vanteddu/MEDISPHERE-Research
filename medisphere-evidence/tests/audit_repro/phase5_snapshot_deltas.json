@@ -1,0 +1,302 @@
+[
+  {
+    "case_id": "C01_HIGH_CONCORDANT_ANSWER",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied (verified human participants qualify; HIGH-risk calibration block unchanged).",
+    "expected": {
+      "case_id": "C01_HIGH_CONCORDANT_ANSWER",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "HIGH_RISK_SCORE_AUTHORIZATION_BLOCKED",
+        "MISSING_CALIBRATION_CONTRACT"
+      ],
+      "cumulative_validity": 1.464,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C02_HIGH_EMERGENCY_ANSWER",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied (verified human participants qualify; HIGH-risk calibration block unchanged).",
+    "expected": {
+      "case_id": "C02_HIGH_EMERGENCY_ANSWER",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "HIGH_RISK_SCORE_AUTHORIZATION_BLOCKED",
+        "MISSING_CALIBRATION_CONTRACT"
+      ],
+      "cumulative_validity": 1.44,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C03_HIGH_DIRECT_CONFLICT",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied on conflicting human RCT evidence.",
+    "expected": {
+      "case_id": "C03_HIGH_DIRECT_CONFLICT",
+      "decision": "CONFLICT",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "CLINICAL_CONFLICT_DETECTED"
+      ],
+      "cumulative_validity": 1.469,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C05_HIGH_LOW_SCORE_ABSTAIN",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied after score/validity quarantine.",
+    "expected": {
+      "case_id": "C05_HIGH_LOW_SCORE_ABSTAIN",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNKNOWN_STUDY_DESIGN",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "BELOW_RELEVANCE_THRESHOLD",
+        "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "quarantined_count": 2
+    }
+  },
+  {
+    "case_id": "C06_HIGH_RETRACTED_ABSTAIN",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied with retracted paper quarantined.",
+    "expected": {
+      "case_id": "C06_HIGH_RETRACTED_ABSTAIN",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "RETRACTED_SOURCE_QUARANTINED",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0.477,
+      "verified_count": 1,
+      "quarantined_count": 1
+    }
+  },
+  {
+    "case_id": "C07_HIGH_EOC_QUARANTINED_ABSTAIN",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied and expression-of-concern source excluded from quorum.",
+    "expected": {
+      "case_id": "C07_HIGH_EOC_QUARANTINED_ABSTAIN",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "EDITORIAL_CONCERN_QUARANTINED",
+        "EXPRESSION_OF_CONCERN_EXCLUDED_FROM_QUORUM",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "BELOW_RELEVANCE_THRESHOLD",
+        "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "quarantined_count": 2
+    }
+  },
+  {
+    "case_id": "C08_HIGH_QUORUM_ONE_ABSTAIN",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied on single-RCT ABSTAIN.",
+    "expected": {
+      "case_id": "C08_HIGH_QUORUM_ONE_ABSTAIN",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0.759,
+      "verified_count": 1,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C09_HIGH_INVITRO_CURRENT_BEHAVIOR",
+    "change_reason": "Phase 5 (P0-B resolved): IN_VITRO papers are excluded from HIGH-risk human authorizing quorum (verified_count=0, cumulative_validity=0) while still participating in conflict screening.",
+    "expected": {
+      "case_id": "C09_HIGH_INVITRO_CURRENT_BEHAVIOR",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNKNOWN_STUDY_DESIGN",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "NONHUMAN_EVIDENCE_EXCLUDED_FROM_HIGH_RISK",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "INSUFFICIENT_ELIGIBLE_HUMAN_EVIDENCE",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C10_HIGH_INF_SCORE_CURRENT_BEHAVIOR",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied after non-finite score quarantine.",
+    "expected": {
+      "case_id": "C10_HIGH_INF_SCORE_CURRENT_BEHAVIOR",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "NON_FINITE_SCORE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "quarantined_count": 2
+    }
+  },
+  {
+    "case_id": "C11_HIGH_RAW_UNCALIBRATED",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied after unknown score-scale quarantine.",
+    "expected": {
+      "case_id": "C11_HIGH_RAW_UNCALIBRATED",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNKNOWN_SCORE_SCALE",
+        "UNCALIBRATED_SCORE_SCALE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "quarantined_count": 2
+    }
+  },
+  {
+    "case_id": "C12_HIGH_OLD_COHORT_CONFLICT_SKIPPED",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied on 1995 human cohorts (P0-C and P0-D unchanged).",
+    "expected": {
+      "case_id": "C12_HIGH_OLD_COHORT_CONFLICT_SKIPPED",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "HIGH_RISK_SCORE_AUTHORIZATION_BLOCKED",
+        "MISSING_CALIBRATION_CONTRACT"
+      ],
+      "cumulative_validity": 0.816,
+      "verified_count": 3,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C29_HIGH_COSINE_CONCORDANT",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied on human PE RCTs.",
+    "expected": {
+      "case_id": "C29_HIGH_COSINE_CONCORDANT",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNCALIBRATED_SCORE_SCALE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "HIGH_RISK_SCORE_AUTHORIZATION_BLOCKED",
+        "MISSING_CALIBRATION_CONTRACT"
+      ],
+      "cumulative_validity": 1.468,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C31_HIGH_NAN_COSINE_CURRENT_BEHAVIOR",
+    "change_reason": "Phase 5: HIGH-risk applicability enforcement applied after NaN score quarantine.",
+    "expected": {
+      "case_id": "C31_HIGH_NAN_COSINE_CURRENT_BEHAVIOR",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "NON_FINITE_SCORE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "quarantined_count": 2
+    }
+  }
+]

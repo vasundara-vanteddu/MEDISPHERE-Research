@@ -1,0 +1,15 @@
+include LICENSE
+include README.md
+include CITATION.cff
+include pyproject.toml
+recursive-include docs *.md
+recursive-include examples *.py
+recursive-include evaluation_scripts *.py
+include benchmarks/synthetic_retrieval_benchmark_v1.json
+recursive-include tests *.py *.json
+prune manual-test-env
+prune dist-check
+prune install-check
+prune dist
+prune build
+global-exclude __pycache__ *.py[cod]

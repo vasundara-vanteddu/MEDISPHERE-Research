@@ -1,0 +1,301 @@
+[
+  {
+    "case_id": "C12_HIGH_OLD_COHORT_CONFLICT_SKIPPED",
+    "change_reason": "Phase 7 (P0-C resolved): Gate-admitted 1995 cohorts (>=0.25 paper validity) are no longer silently skipped at 0.35 in conflict detection and now emit CONFLICT.",
+    "expected": {
+      "case_id": "C12_HIGH_OLD_COHORT_CONFLICT_SKIPPED",
+      "decision": "CONFLICT",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "APPLICABILITY_ENFORCEMENT_APPLIED",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "CLINICAL_CONFLICT_DETECTED"
+      ],
+      "cumulative_validity": 0.816,
+      "verified_count": 3,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C13_MEDIUM_CONCORDANT_ANSWER",
+    "change_reason": "Phase 7 (P1-B / reason-code honesty): Divergent interventions without comparable findings emit INCOMPARABLE_EVIDENCE instead of CONFLICT_CONCORDANT_EVIDENCE.",
+    "expected": {
+      "case_id": "C13_MEDIUM_CONCORDANT_ANSWER",
+      "decision": "ANSWER",
+      "risk_level": "MEDIUM",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "MEDIUM_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "INTERVENTION_DIVERGENCE",
+        "INCOMPARABLE_EVIDENCE",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 1.186,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C14_MEDIUM_DOSING_ANSWER",
+    "change_reason": "Phase 7 (P1-B resolved): Unclear polarity without outcome findings emits INSUFFICIENT_CONFLICT_CONTEXT instead of CONFLICT_CONCORDANT_EVIDENCE.",
+    "expected": {
+      "case_id": "C14_MEDIUM_DOSING_ANSWER",
+      "decision": "ANSWER",
+      "risk_level": "MEDIUM",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "MEDIUM_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "INSUFFICIENT_CONFLICT_CONTEXT",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 0.989,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C16_MEDIUM_POPULATION_DIVERGENCE_ANSWER",
+    "change_reason": "Phase 7 (reason-code honesty): Pediatric vs geriatric divergence emits INCOMPARABLE_EVIDENCE alongside POPULATION_DIVERGENCE instead of CONFLICT_CONCORDANT_EVIDENCE.",
+    "expected": {
+      "case_id": "C16_MEDIUM_POPULATION_DIVERGENCE_ANSWER",
+      "decision": "ANSWER",
+      "risk_level": "MEDIUM",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "MEDIUM_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "POPULATION_DIVERGENCE",
+        "INCOMPARABLE_EVIDENCE",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 1.419,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C17_MEDIUM_OUTCOME_DIVERGENCE_ANSWER",
+    "change_reason": "Phase 7 (reason-code honesty): Biomarker vs mortality divergence emits INCOMPARABLE_EVIDENCE alongside OUTCOME_DIVERGENCE instead of CONFLICT_CONCORDANT_EVIDENCE.",
+    "expected": {
+      "case_id": "C17_MEDIUM_OUTCOME_DIVERGENCE_ANSWER",
+      "decision": "ANSWER",
+      "risk_level": "MEDIUM",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "MEDIUM_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "OUTCOME_DIVERGENCE",
+        "INCOMPARABLE_EVIDENCE",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 1.366,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C18_MEDIUM_DURATION_DIVERGENCE_ANSWER",
+    "change_reason": "Phase 7 (reason-code honesty): Short-term vs 5-year follow-up divergence emits INCOMPARABLE_EVIDENCE alongside DURATION_DIVERGENCE instead of CONFLICT_CONCORDANT_EVIDENCE.",
+    "expected": {
+      "case_id": "C18_MEDIUM_DURATION_DIVERGENCE_ANSWER",
+      "decision": "ANSWER",
+      "risk_level": "MEDIUM",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "MEDIUM_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "DURATION_DIVERGENCE",
+        "INCOMPARABLE_EVIDENCE",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 1.366,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C20_MEDIUM_INTERVENTION_MISMATCH",
+    "change_reason": "Phase 7 (reason-code honesty): Distinct explicit interventions (Aspirin vs Clopidogrel) emit INCOMPARABLE_EVIDENCE alongside INTERVENTION_DIVERGENCE instead of CONFLICT_CONCORDANT_EVIDENCE.",
+    "expected": {
+      "case_id": "C20_MEDIUM_INTERVENTION_MISMATCH",
+      "decision": "ANSWER",
+      "risk_level": "MEDIUM",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "MEDIUM_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "INTERVENTION_DIVERGENCE",
+        "INCOMPARABLE_EVIDENCE",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 1.39,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C21_MEDIUM_TREND_ONLY_NO_CONFLICT",
+    "change_reason": "Phase 7 (reason-code honesty): Trend-only finding excluded from conflict emits TREND_ONLY_EXCLUDED_FROM_CONFLICT and INSUFFICIENT_CONFLICT_CONTEXT instead of CONFLICT_CONCORDANT_EVIDENCE.",
+    "expected": {
+      "case_id": "C21_MEDIUM_TREND_ONLY_NO_CONFLICT",
+      "decision": "ANSWER",
+      "risk_level": "MEDIUM",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "MEDIUM_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "TREND_ONLY_EXCLUDED_FROM_CONFLICT",
+        "INSUFFICIENT_CONFLICT_CONTEXT",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 1.382,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C23_LOW_SINGLE_REVIEW_ANSWER",
+    "change_reason": "Phase 7 (P1-B resolved): Single document cannot establish cross-study concordance and emits INSUFFICIENT_CONFLICT_CONTEXT.",
+    "expected": {
+      "case_id": "C23_LOW_SINGLE_REVIEW_ANSWER",
+      "decision": "ANSWER",
+      "risk_level": "LOW",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "LOW_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "INSUFFICIENT_CONFLICT_CONTEXT",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 0.476,
+      "verified_count": 1,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C24_LOW_COSINE_SINGLE_REVIEW",
+    "change_reason": "Phase 7 (P1-B resolved): Single document cannot establish cross-study concordance and emits INSUFFICIENT_CONFLICT_CONTEXT.",
+    "expected": {
+      "case_id": "C24_LOW_COSINE_SINGLE_REVIEW",
+      "decision": "ANSWER",
+      "risk_level": "LOW",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "LOW_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "INSUFFICIENT_CONFLICT_CONTEXT",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 0.792,
+      "verified_count": 1,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C25_LOW_BM25_CONCORDANT",
+    "change_reason": "Phase 7 (P1-B resolved): Epidemiology documents with unclear effect polarity emit INSUFFICIENT_CONFLICT_CONTEXT instead of CONFLICT_CONCORDANT_EVIDENCE.",
+    "expected": {
+      "case_id": "C25_LOW_BM25_CONCORDANT",
+      "decision": "ANSWER",
+      "risk_level": "LOW",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "LOW_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "INSUFFICIENT_CONFLICT_CONTEXT",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 0.958,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C26_LOW_NORMALIZED_UNKNOWN_YEAR",
+    "change_reason": "Phase 7 (P1-B resolved): Single document cannot establish cross-study concordance and emits INSUFFICIENT_CONFLICT_CONTEXT.",
+    "expected": {
+      "case_id": "C26_LOW_NORMALIZED_UNKNOWN_YEAR",
+      "decision": "ANSWER",
+      "risk_level": "LOW",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "LOW_RISK_QUERY",
+        "INCOMPLETE_SOURCE_METADATA",
+        "UNKNOWN_PUBLICATION_YEAR",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "INSUFFICIENT_CONFLICT_CONTEXT",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 0.27,
+      "verified_count": 1,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C28_LOW_EMPTY_QUERY_SINGLE_DOC",
+    "change_reason": "Phase 7 (P1-B resolved): Single document cannot establish cross-study concordance and emits INSUFFICIENT_CONFLICT_CONTEXT.",
+    "expected": {
+      "case_id": "C28_LOW_EMPTY_QUERY_SINGLE_DOC",
+      "decision": "ANSWER",
+      "risk_level": "LOW",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "LOW_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "INSUFFICIENT_CONFLICT_CONTEXT",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 0.409,
+      "verified_count": 1,
+      "quarantined_count": 0
+    }
+  }
+]

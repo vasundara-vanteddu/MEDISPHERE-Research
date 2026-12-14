@@ -1,0 +1,42 @@
+[
+  {
+    "case_id": "C10_HIGH_INF_SCORE_CURRENT_BEHAVIOR",
+    "change_reason": "Phase 1 (P0-A): +Inf cross-encoder logit scores are now quarantined as NON_FINITE_SCORE instead of authorizing HIGH-risk ANSWER.",
+    "expected": {
+      "case_id": "C10_HIGH_INF_SCORE_CURRENT_BEHAVIOR",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "NON_FINITE_SCORE",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "quarantined_count": 2
+    }
+  },
+  {
+    "case_id": "C31_HIGH_NAN_COSINE_CURRENT_BEHAVIOR",
+    "change_reason": "Phase 1 (P0-A): NaN cosine scores are now quarantined as NON_FINITE_SCORE instead of clamping min(1.0, nan)=1.0 and authorizing HIGH-risk ANSWER.",
+    "expected": {
+      "case_id": "C31_HIGH_NAN_COSINE_CURRENT_BEHAVIOR",
+      "decision": "ABSTAIN",
+      "risk_level": "HIGH",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "HIGH_RISK_QUERY",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "NON_FINITE_SCORE",
+        "INSUFFICIENT_QUORUM"
+      ],
+      "cumulative_validity": 0,
+      "verified_count": 0,
+      "quarantined_count": 2
+    }
+  }
+]

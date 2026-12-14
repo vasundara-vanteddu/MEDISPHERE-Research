@@ -1,0 +1,48 @@
+[
+  {
+    "case_id": "C23_LOW_SINGLE_REVIEW_ANSWER",
+    "change_reason": "Phase 9 (P1-E / risk rationale honesty): Query 'What is the cellular definition of atherosclerosis?' matches MEDIUM clinical term 'atherosclerosis' (+1.0) offset by LOW contextual signal 'What is' (-1.0) -> score 0.0 < medium_threshold 0.5, truthfully recording initial MEDIUM -> LOW downgrade with RISK_TIER_DOWNGRADED.",
+    "expected": {
+      "case_id": "C23_LOW_SINGLE_REVIEW_ANSWER",
+      "decision": "ANSWER",
+      "risk_level": "LOW",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "LOW_RISK_QUERY",
+        "RISK_TIER_DOWNGRADED",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "INSUFFICIENT_CONFLICT_CONTEXT",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 0.476,
+      "verified_count": 1,
+      "quarantined_count": 0
+    }
+  },
+  {
+    "case_id": "C25_LOW_BM25_CONCORDANT",
+    "change_reason": "Phase 9 (P1-E / risk rationale honesty): Query 'Etiology and prevalence of pediatric asthma' matches MEDIUM clinical term 'asthma' (+1.0) offset by LOW contextual signals ('Etiology', 'prevalence', -2.0) -> score -1.0 < medium_threshold 0.5, truthfully recording initial MEDIUM -> LOW downgrade with RISK_TIER_DOWNGRADED.",
+    "expected": {
+      "case_id": "C25_LOW_BM25_CONCORDANT",
+      "decision": "ANSWER",
+      "risk_level": "LOW",
+      "reason_codes": [
+        "CUSTOM_COMPONENT_INJECTED",
+        "UNCALIBRATED_THRESHOLDS",
+        "LOW_RISK_QUERY",
+        "RISK_TIER_DOWNGRADED",
+        "UNVERIFIED_RETRACTION_STATUS",
+        "UNCALIBRATED_SCORE_SCALE",
+        "HEURISTIC_CONFLICT_USED",
+        "MISSING_PICO_METADATA",
+        "INSUFFICIENT_CONFLICT_CONTEXT",
+        "SUFFICIENT_VERIFIED_EVIDENCE"
+      ],
+      "cumulative_validity": 0.958,
+      "verified_count": 2,
+      "quarantined_count": 0
+    }
+  }
+]

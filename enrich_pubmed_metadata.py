@@ -111,8 +111,9 @@ def parse_ncbi_esummary_item(item: dict) -> dict:
     # 2. Check for retraction
     pubtypes = [str(pt).strip().lower() for pt in item.get("pubtype", [])]
     title = str(item.get("title", ""))
+    has_ret_pubtype = "retracted publication" in pubtypes
     is_retracted = (
-        "retracted publication" in pubtypes
+        has_ret_pubtype
         or "retraction of:" in title.lower()
         or item.get("hasabstract") == 0 and "retraction" in title.lower()
     )
@@ -136,7 +137,16 @@ def parse_ncbi_esummary_item(item: dict) -> dict:
         "pmid": pmid,
         "publication_year": pub_year,
         "publication_type": resolved_type,
+        "pubtype": item.get("pubtype", []),
         "is_retracted": is_retracted,
+        "retraction_checked": bool(has_ret_pubtype),
+        "retraction_verified": bool(has_ret_pubtype),
+        "retraction_source": "ncbi_esummary",
+        "retraction_signal": (
+            "esummary_pubtype_retracted_publication"
+            if has_ret_pubtype
+            else "esummary_metadata_only"
+        ),
         "journal": journal,
         "pubdate_raw": pubdate,
         "source": "ncbi_esummary",
@@ -222,6 +232,10 @@ def enrich_offline_from_corpus(
             "publication_year": meta.publication_year,
             "publication_type": meta.publication_type,
             "is_retracted": meta.is_retracted,
+            "retraction_checked": False,
+            "retraction_verified": False,
+            "retraction_source": "offline_rule_based",
+            "retraction_signal": "offline_rule_based",
             "journal": None,
             "source": "offline_rule_based",
             "updated_at": datetime.now().isoformat(),

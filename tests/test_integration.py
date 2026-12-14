@@ -8,6 +8,7 @@ All tests use synthetic mock data. These are NOT clinical evaluations.
 They verify system behaviour (routing, schema, backward-compat), not medical accuracy.
 """
 
+import json
 import os
 import sys
 import unittest
@@ -21,6 +22,8 @@ from evidence.tri_state_gate import (
     TriStateGateResult,
     RiskThresholds,
     DEFAULT_RISK_THRESHOLDS,
+    EligibilityStatus,
+    GateConfig,
 )
 from evidence.risk_classifier import RiskLevel
 from evidence.conflict_detector import ConflictAssessment
@@ -357,6 +360,66 @@ class TestShadowModeComparison(unittest.TestCase):
         self.assertIn(result["legacy_decision"], ["ACCEPT", "ABSTAIN"])
         self.assertIn(result["new_decision"], ["ANSWER", "CONFLICT", "ABSTAIN"])
         self.assertIn("divergence_type", result)
+
+
+class TestHostUnifiedEligibilityIntegration(unittest.TestCase):
+    """Host-level regression checks for Phase 6 unified eligibility via evidence.tri_state_gate."""
+
+    def test_host_wrapper_mixed_eligibility_accounting_and_strict_json(self):
+        from medisphere_evidence import (
+            CalibrationProvenance,
+            ScoreContract,
+            ScoreNormalizationConfig,
+            ScoreScale,
+        )
+
+        contract = ScoreContract(
+            contract_id="host-phase6-cos",
+            scale_name=ScoreScale.COSINE_SIMILARITY.value,
+            normalization_method="cosine_clamped_[0,1]",
+            domain_min=-1.0,
+            domain_max=1.0,
+            is_bounded=True,
+            is_calibrated=True,
+            calibration_provenance=CalibrationProvenance(
+                method="isotonic_regression",
+                calibration_dataset="host-test-split",
+            ),
+            allows_high_risk=True,
+        )
+        gate = TriStateEvidenceGate(
+            config=GateConfig(
+                score_normalization=ScoreNormalizationConfig(scale=ScoreScale.COSINE_SIMILARITY),
+                score_contract=contract,
+            )
+        )
+        docs = [
+            {"pmid": "H-INV", "title": "Bad Score", "abstract": "Randomized controlled trial in adults.", "score": float("nan"), "year": 2025, "study_type": "rct"},
+            {"pmid": "H-RET", "title": "RETRACTED: Old Trial", "abstract": "This article has been retracted.", "score": 0.95, "year": 2025, "study_type": "rct"},
+            {"pmid": "H-ANI", "title": "Mouse Study", "abstract": "C57BL/6 mice treated with drug X.", "score": 0.95, "year": 2025, "study_type": "meta_analysis"},
+            {"pmid": "H-OK1", "title": "Adult RCT 1", "abstract": "Randomized controlled trial in 300 adult patients improved survival.", "score": 0.95, "year": 2025, "study_type": "rct"},
+            {"pmid": "H-OK2", "title": "Adult RCT 2", "abstract": "Double-blind randomized controlled trial in 250 adult patients reduced mortality.", "score": 0.93, "year": 2025, "study_type": "rct"},
+        ]
+        res = gate.evaluate("Emergency treatment for acute myocardial infarction", docs)
+        self.assertEqual(res.decision, GateDecision.ANSWER)
+        statuses = {r["source_id"]: r["status"] for r in res.eligibility_records}
+        self.assertEqual(statuses, {
+            "H-INV": EligibilityStatus.INVALID.value,
+            "H-RET": EligibilityStatus.QUARANTINED.value,
+            "H-ANI": EligibilityStatus.VALID_BUT_INELIGIBLE.value,
+            "H-OK1": EligibilityStatus.QUORUM_ELIGIBLE.value,
+            "H-OK2": EligibilityStatus.QUORUM_ELIGIBLE.value,
+        })
+        payload = res.to_dict()
+        self.assertEqual(payload["retrieved_count"], 5)
+        self.assertEqual(payload["invalid_count"], 1)
+        self.assertEqual(payload["quarantined_count"], 2)
+        self.assertEqual(payload["valid_count"], 3)
+        self.assertEqual(payload["ineligible_count"], 1)
+        self.assertEqual(payload["eligible_count"], 2)
+        self.assertEqual(payload["quorum_count"], 2)
+        json.dumps(payload, allow_nan=False)
+        json.dumps(res.quarantined_evidence, allow_nan=False)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "medisphere-evidence: Risk-Aware Biomedical RAG and Tri-State Evidence Verification Toolkit"
+message: "If you use this software in academic research, please cite it using the metadata below."
+type: software
+authors:
+  - name: "MEDISPHERE Research Contributors"
+version: "0.1.0"
+license: MIT
+abstract: >
+  A modular, independently installable biomedical Retrieval-Augmented Generation (RAG)
+  and risk-aware tri-state evidence verification (ANSWER / CONFLICT / ABSTAIN) research
+  toolkit extracted from the MEDISPHERE / MediRAG-Trust project.
+keywords:
+  - biomedical-rag
+  - evidence-verification
+  - tri-state-gate
+  - abstention
+  - reciprocal-rank-fusion

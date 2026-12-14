@@ -1,0 +1,578 @@
+[
+  {
+    "case_id": "C01_HIGH_CONCORDANT_ANSWER",
+    "decision": "ANSWER",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.464,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C02_HIGH_EMERGENCY_ANSWER",
+    "decision": "ANSWER",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.44,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C03_HIGH_DIRECT_CONFLICT",
+    "decision": "CONFLICT",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CLINICAL_CONFLICT_DETECTED"
+    ],
+    "cumulative_validity": 1.469,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C04_HIGH_EMPTY_ABSTAIN",
+    "decision": "ABSTAIN",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "NO_EVIDENCE_SUPPLIED",
+      "INSUFFICIENT_QUORUM"
+    ],
+    "cumulative_validity": 0.0,
+    "verified_count": 0,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C05_HIGH_LOW_SCORE_ABSTAIN",
+    "decision": "ABSTAIN",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "UNKNOWN_STUDY_DESIGN",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "BELOW_RELEVANCE_THRESHOLD",
+      "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+      "INSUFFICIENT_QUORUM"
+    ],
+    "cumulative_validity": 0,
+    "verified_count": 0,
+    "quarantined_count": 2
+  },
+  {
+    "case_id": "C06_HIGH_RETRACTED_ABSTAIN",
+    "decision": "ABSTAIN",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "RETRACTED_SOURCE_QUARANTINED",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "INSUFFICIENT_QUORUM"
+    ],
+    "cumulative_validity": 0.477,
+    "verified_count": 1,
+    "quarantined_count": 1
+  },
+  {
+    "case_id": "C07_HIGH_EOC_QUARANTINED_ABSTAIN",
+    "decision": "ABSTAIN",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "EDITORIAL_CONCERN_QUARANTINED",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "BELOW_RELEVANCE_THRESHOLD",
+      "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+      "INSUFFICIENT_QUORUM"
+    ],
+    "cumulative_validity": 0,
+    "verified_count": 0,
+    "quarantined_count": 2
+  },
+  {
+    "case_id": "C08_HIGH_QUORUM_ONE_ABSTAIN",
+    "decision": "ABSTAIN",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "INSUFFICIENT_QUORUM"
+    ],
+    "cumulative_validity": 0.759,
+    "verified_count": 1,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C09_HIGH_INVITRO_CURRENT_BEHAVIOR",
+    "decision": "ANSWER",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "UNKNOWN_STUDY_DESIGN",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 0.807,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C10_HIGH_INF_SCORE_CURRENT_BEHAVIOR",
+    "decision": "ANSWER",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.678,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C11_HIGH_RAW_UNCALIBRATED",
+    "decision": "ANSWER",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.233,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C12_HIGH_OLD_COHORT_CONFLICT_SKIPPED",
+    "decision": "ANSWER",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 0.816,
+    "verified_count": 3,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C13_MEDIUM_CONCORDANT_ANSWER",
+    "decision": "ANSWER",
+    "risk_level": "MEDIUM",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "MEDIUM_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "INTERVENTION_DIVERGENCE",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.186,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C14_MEDIUM_DOSING_ANSWER",
+    "decision": "ANSWER",
+    "risk_level": "MEDIUM",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "MEDIUM_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 0.989,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C15_MEDIUM_CONFLICT",
+    "decision": "CONFLICT",
+    "risk_level": "MEDIUM",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "MEDIUM_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CLINICAL_CONFLICT_DETECTED"
+    ],
+    "cumulative_validity": 1.359,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C16_MEDIUM_POPULATION_DIVERGENCE_ANSWER",
+    "decision": "ANSWER",
+    "risk_level": "MEDIUM",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "MEDIUM_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "POPULATION_DIVERGENCE",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.419,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C17_MEDIUM_OUTCOME_DIVERGENCE_ANSWER",
+    "decision": "ANSWER",
+    "risk_level": "MEDIUM",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "MEDIUM_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "OUTCOME_DIVERGENCE",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.366,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C18_MEDIUM_DURATION_DIVERGENCE_ANSWER",
+    "decision": "ANSWER",
+    "risk_level": "MEDIUM",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "MEDIUM_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "DURATION_DIVERGENCE",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.366,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C19_MEDIUM_PRECLINICAL_VS_HUMAN",
+    "decision": "ABSTAIN",
+    "risk_level": "MEDIUM",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "MEDIUM_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+      "INSUFFICIENT_QUORUM"
+    ],
+    "cumulative_validity": 0.715,
+    "verified_count": 1,
+    "quarantined_count": 1
+  },
+  {
+    "case_id": "C20_MEDIUM_INTERVENTION_MISMATCH",
+    "decision": "ANSWER",
+    "risk_level": "MEDIUM",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "MEDIUM_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "INTERVENTION_DIVERGENCE",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.39,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C21_MEDIUM_TREND_ONLY_NO_CONFLICT",
+    "decision": "ANSWER",
+    "risk_level": "MEDIUM",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "MEDIUM_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.382,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C22_MEDIUM_SUB_CUMULATIVE_CASE_REPORTS_ABSTAIN",
+    "decision": "ABSTAIN",
+    "risk_level": "MEDIUM",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "MEDIUM_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+      "INSUFFICIENT_QUORUM"
+    ],
+    "cumulative_validity": 0,
+    "verified_count": 0,
+    "quarantined_count": 2
+  },
+  {
+    "case_id": "C23_LOW_SINGLE_REVIEW_ANSWER",
+    "decision": "ANSWER",
+    "risk_level": "LOW",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "LOW_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 0.476,
+    "verified_count": 1,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C24_LOW_COSINE_SINGLE_REVIEW",
+    "decision": "ANSWER",
+    "risk_level": "LOW",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "LOW_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 0.792,
+    "verified_count": 1,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C25_LOW_BM25_CONCORDANT",
+    "decision": "ANSWER",
+    "risk_level": "LOW",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "LOW_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 0.958,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C26_LOW_NORMALIZED_UNKNOWN_YEAR",
+    "decision": "ANSWER",
+    "risk_level": "LOW",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "LOW_RISK_QUERY",
+      "INCOMPLETE_SOURCE_METADATA",
+      "UNKNOWN_PUBLICATION_YEAR",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 0.27,
+    "verified_count": 1,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C27_LOW_IRRELEVANT_ABSTAIN",
+    "decision": "ABSTAIN",
+    "risk_level": "LOW",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "LOW_RISK_QUERY",
+      "INCOMPLETE_SOURCE_METADATA",
+      "UNKNOWN_PUBLICATION_YEAR",
+      "UNKNOWN_STUDY_DESIGN",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "BELOW_RELEVANCE_THRESHOLD",
+      "BELOW_INDIVIDUAL_VALIDITY_FLOOR",
+      "INSUFFICIENT_QUORUM"
+    ],
+    "cumulative_validity": 0,
+    "verified_count": 0,
+    "quarantined_count": 1
+  },
+  {
+    "case_id": "C28_LOW_EMPTY_QUERY_SINGLE_DOC",
+    "decision": "ANSWER",
+    "risk_level": "LOW",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "LOW_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 0.409,
+    "verified_count": 1,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C29_HIGH_COSINE_CONCORDANT",
+    "decision": "ANSWER",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.468,
+    "verified_count": 2,
+    "quarantined_count": 0
+  },
+  {
+    "case_id": "C30_MEDIUM_ONE_RETRACTED_TWO_CONCORDANT_ANSWER",
+    "decision": "ANSWER",
+    "risk_level": "MEDIUM",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "MEDIUM_RISK_QUERY",
+      "RETRACTED_SOURCE_QUARANTINED",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.336,
+    "verified_count": 2,
+    "quarantined_count": 1
+  },
+  {
+    "case_id": "C31_HIGH_NAN_COSINE_CURRENT_BEHAVIOR",
+    "decision": "ANSWER",
+    "risk_level": "HIGH",
+    "reason_codes": [
+      "CUSTOM_COMPONENT_INJECTED",
+      "UNCALIBRATED_THRESHOLDS",
+      "HIGH_RISK_QUERY",
+      "UNVERIFIED_RETRACTION_STATUS",
+      "UNCALIBRATED_SCORE_SCALE",
+      "HEURISTIC_CONFLICT_USED",
+      "MISSING_PICO_METADATA",
+      "CONFLICT_CONCORDANT_EVIDENCE",
+      "SUFFICIENT_VERIFIED_EVIDENCE"
+    ],
+    "cumulative_validity": 1.678,
+    "verified_count": 2,
+    "quarantined_count": 0
+  }
+]
