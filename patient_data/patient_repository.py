@@ -1,4 +1,5 @@
-﻿import json
+import json
+import os
 import sqlite3
 from pathlib import Path
 
@@ -6,14 +7,27 @@ from pathlib import Path
 DB_PATH = Path(__file__).parent / "patients.db"
 
 
+def _active_db_path() -> Path:
+    env_path = os.getenv("MEDISPHERE_PATIENTS_DB", "").strip()
+    return Path(env_path) if env_path else DB_PATH
+
+
 def get_all_patients():
-    if not DB_PATH.exists():
+    db_path = _active_db_path()
+    if not db_path.exists():
         return []
 
-    with sqlite3.connect(DB_PATH) as conn:
+    conn = None
+    try:
+        conn = sqlite3.connect(db_path)
         rows = conn.execute(
             "SELECT id, age, conditions FROM patients ORDER BY id"
         ).fetchall()
+    except sqlite3.OperationalError:
+        return []
+    finally:
+        if conn is not None:
+            conn.close()
 
     return [
         {
@@ -46,14 +60,22 @@ def search_patients(query: str = ""):
 
 
 def get_patient(patient_id: str):
-    if not DB_PATH.exists():
+    db_path = _active_db_path()
+    if not db_path.exists():
         return None
 
-    with sqlite3.connect(DB_PATH) as conn:
+    conn = None
+    try:
+        conn = sqlite3.connect(db_path)
         row = conn.execute(
             "SELECT id, age, conditions FROM patients WHERE id = ?",
             (patient_id,),
         ).fetchone()
+    except sqlite3.OperationalError:
+        return None
+    finally:
+        if conn is not None:
+            conn.close()
 
     if row is None:
         return None

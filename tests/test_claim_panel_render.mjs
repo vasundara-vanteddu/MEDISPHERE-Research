@@ -173,3 +173,57 @@ test('ClaimIntelligencePanel does not crash on malformed non-array fields', () =
   assert.match(html, /Claim Intelligence/)
   assert.match(html, /No extractable clinical claims/)
 })
+
+test('EvidenceTelemetryPanel renders eligibility counts, score scale disclaimer, and toggles cleanly', () => {
+  const { EvidenceTelemetryPanel } = loadWorkspaceExports()
+  assert.equal(typeof EvidenceTelemetryPanel, 'function')
+
+  const html = renderToStaticMarkup(
+    React.createElement(EvidenceTelemetryPanel, {
+      response: {
+        answer: 'Grounded demo answer.',
+        citations: [],
+        insufficient_evidence: false,
+        gate_state: 'ANSWER',
+        risk_level: 'MEDIUM',
+        score_scale: 'normalized',
+        eligibility_counts: {
+          retrieved: 4,
+          invalid: 0,
+          quarantined: 2,
+          valid: 2,
+          eligible: 2,
+          ineligible: 0,
+          quorum: 2,
+          verified: 2,
+        },
+        reason_codes: ['MEDIUM_RISK_QUERY', 'SUFFICIENT_VERIFIED_EVIDENCE'],
+        retrieval_breakdown: [
+          {
+            source_id: 'DEMO-8002',
+            pmid: 'DEMO-8002',
+            title: 'SGLT2 Meta-Analysis',
+            bm25_score: 7.29,
+            bm25_rank: 1,
+            dense_score: 0.637,
+            dense_rank: 1,
+            rrf_score: 1.0,
+            rerank_score: 1.0,
+            rerank_rank: 1,
+            score_scale: 'normalized',
+          },
+        ],
+        applicability: {
+          enforcement_mode: 'configurable',
+          sources: [],
+        },
+      },
+    })
+  )
+
+  assert.match(html, /Evidence Verification Telemetry/)
+  assert.match(html, /not clinical probability/i)
+  assert.match(html, /Retrieval Breakdown/)
+  assert.match(html, /Reason Codes, Applicability, Provenance/)
+  assert.match(html, /Applicability: configurable/)
+})

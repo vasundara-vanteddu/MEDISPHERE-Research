@@ -28,11 +28,12 @@ import {
 } from 'lucide-react'
 import dynamic from 'next/dynamic'
 
-import { submitClinicalQuery } from '@/src/services/api'
+import { getGateInfo, submitClinicalQuery } from '@/src/services/api'
 import type {
   ClaimAnalysis,
   ClaimComparison,
   ClinicalClaim,
+  GateInfoResponse,
   QueryResponse,
 } from '@/src/types/api'
 import type { SyntheticPatient } from '@/src/types/patient'
@@ -80,6 +81,21 @@ export function ClinicalWorkspace() {
   const [errorMessage, setErrorMessage] = useState('')
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [gateInfo, setGateInfo] = useState<GateInfoResponse | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    getGateInfo()
+      .then((info) => {
+        if (!cancelled) setGateInfo(info)
+      })
+      .catch(() => {
+        // Silent optional telemetry banner fallback
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -276,16 +292,33 @@ export function ClinicalWorkspace() {
         <section className="flex min-h-[calc(100vh-7.5rem)] flex-col rounded-2xl border border-border bg-card shadow-soft lg:rounded-l-none lg:rounded-r-2xl">
           <div className="flex items-start justify-between gap-4 border-b border-border px-4 py-4 sm:px-6 sm:py-5">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-evidence">
-                Clinical workspace / stage 02
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-evidence">
+                  Clinical workspace / stage 02
+                </p>
+                {gateInfo?.runtime?.mode && (
+                  <span
+                    className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] ${
+                      gateInfo.runtime.mode === 'demo'
+                        ? 'border-amber-600/30 bg-amber-500/10 text-amber-800'
+                        : 'border-verification/30 bg-verification/10 text-verification'
+                    }`}
+                  >
+                    {gateInfo.runtime.mode === 'demo'
+                      ? `DEMO · Synthetic (${gateInfo.runtime.total_indexed} docs)`
+                      : `FULL · PubMed (${gateInfo.runtime.total_indexed} docs)`}
+                  </span>
+                )}
+              </div>
 
               <h2 className="mt-2 text-[1.7rem] font-semibold tracking-tight">
                 Ask a clinical question
               </h2>
 
               <p className="mt-1 text-sm text-muted-foreground">
-                Answers stay close to the retrieved evidence.
+                {gateInfo?.runtime?.mode === 'demo'
+                  ? 'DEMO mode runs against synthetic sample records (not clinical evidence).'
+                  : 'Answers stay close to the retrieved evidence.'}
               </p>
             </div>
 
@@ -444,24 +477,36 @@ export function ClinicalWorkspace() {
                           type="button"
                           onClick={() =>
                             setQuery(
-                              'What should I consider before iodinated contrast in a patient with renal risk?'
+                              'SGLT2 inhibitors empagliflozin adult heart failure'
                             )
                           }
                           className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground"
                         >
-                          Contrast + renal risk
+                          SGLT2 + heart failure (ANSWER)
                         </button>
 
                         <button
                           type="button"
                           onClick={() =>
                             setQuery(
-                              'What are the peri-procedural anticoagulation considerations?'
+                              'colchicine therapy adult chronic coronary disease'
                             )
                           }
                           className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground"
                         >
-                          Anticoagulation
+                          Colchicine coronary trials (CONFLICT)
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setQuery(
+                              'Emergency vasopressor dosing protocol acute cardiogenic shock'
+                            )
+                          }
+                          className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground"
+                        >
+                          Cardiogenic shock protocol (ABSTAIN)
                         </button>
                       </div>
                     </div>
@@ -712,6 +757,7 @@ export function ClinicalWorkspace() {
                             <div className="flex items-center gap-2 text-xs font-semibold text-warning">
                               <Scale aria-hidden="true" className="size-4 shrink-0" />
                               ⚠ Clinical Evidence Conflict Detected
+                              {riskBadge}
                             </div>
 
                             <button
@@ -830,9 +876,10 @@ export function ClinicalWorkspace() {
                             <div className="flex items-center gap-2 text-xs font-semibold text-warning">
                               <Ban aria-hidden="true" className="size-4 shrink-0" />
                               Insufficient Evidence — Cannot Answer
+                              {riskBadge}
                             </div>
 
-      <button
+                            <button
                               type="button"
                               onClick={() => void copyAnswer()}
                               className="inline-flex items-center gap-1.5 rounded p-1.5 text-muted-foreground hover:bg-card"
@@ -846,8 +893,15 @@ export function ClinicalWorkspace() {
                           </div>
 
                           <p className="mt-3 text-sm leading-7 text-foreground">
-                            {response.abstention_reason ?? response.answer}
+                            {response.answer}
                           </p>
+
+                          {response.abstention_reason &&
+                            response.abstention_reason !== response.answer && (
+                              <p className="mt-2 rounded-lg border border-warning/20 bg-card px-3 py-2 text-xs text-muted-foreground">
+                                Gate detail: {response.abstention_reason}
+                              </p>
+                            )}
 
                           {(response.quarantined_count ?? 0) > 0 && (
                             <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -864,6 +918,8 @@ export function ClinicalWorkspace() {
                         )}
                       </>
                     )}
+
+                    <EvidenceTelemetryPanel response={response} />
 
                     {response.claim_analysis && (
                       <ClaimIntelligencePanel
@@ -1418,11 +1474,14 @@ function EvidenceDrawer({
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-                      Rank {record.rank} / MedCPT reranked
+                      Rank {record.rank} /{' '}
+                      {response?.score_scale
+                        ? response.score_scale.replaceAll('_', ' ')
+                        : 'reranked'}
                     </span>
 
                     <span className="rounded-full bg-verification/10 px-2 py-1 font-mono text-[10px] text-verification">
-                      Score {record.score.toFixed(2)}
+                      Relevance {record.score.toFixed(2)}
                     </span>
                   </div>
 
@@ -1445,5 +1504,287 @@ function EvidenceDrawer({
         </>
       )}
     </AnimatePresence>
+  )
+}
+
+function fmtOptScore(val: number | null | undefined, digits = 3): string {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return '—'
+  return val.toFixed(digits)
+}
+
+export function EvidenceTelemetryPanel({
+  response,
+}: {
+  response: QueryResponse
+}) {
+  const [showRetrieval, setShowRetrieval] = useState(false)
+  const [showDiagnostics, setShowDiagnostics] = useState(false)
+
+  const hasTelemetry =
+    Boolean(response.reason_codes?.length) ||
+    Boolean(response.eligibility_counts) ||
+    Boolean(response.retrieval_breakdown?.length) ||
+    Boolean(response.decision_trace?.length) ||
+    Boolean(response.applicability) ||
+    Boolean(response.provenance)
+
+  if (!hasTelemetry) return null
+
+  const counts = response.eligibility_counts
+  const reasonCodes = response.reason_codes ?? []
+  const breakdown = response.retrieval_breakdown ?? []
+  const trace = response.decision_trace ?? []
+  const appSources = response.applicability?.sources ?? []
+  const provSources = response.provenance?.sources ?? []
+
+  return (
+    <section
+      aria-label="Evidence Gate Telemetry and Retrieval Breakdown"
+      className="mt-6 rounded-xl border border-border bg-background/60 p-4"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+        <div className="flex items-center gap-2">
+          <ShieldCheck
+            aria-hidden="true"
+            className="size-4 shrink-0 text-evidence"
+          />
+          <div>
+            <h3 className="text-sm font-semibold">
+              Evidence Verification Telemetry
+            </h3>
+            <p className="text-[11px] text-muted-foreground">
+              Eligibility accounting, score scale ({response.score_scale || 'unspecified'} — relevance only, not clinical probability), and provenance
+            </p>
+          </div>
+        </div>
+
+        {response.applicability?.enforcement_mode && (
+          <span className="rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+            Applicability: {response.applicability.enforcement_mode}
+          </span>
+        )}
+      </div>
+
+      {counts && (
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-6">
+          {[
+            ['Retrieved', counts.retrieved],
+            ['Valid', counts.valid],
+            ['Eligible', counts.eligible],
+            ['Quorum', counts.quorum],
+            ['Quarantined', counts.quarantined],
+            ['Ineligible', counts.ineligible],
+          ].map(([label, value]) => (
+            <div
+              key={String(label)}
+              className="rounded-lg border border-border bg-card px-2.5 py-2"
+            >
+              <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+                {label}
+              </p>
+              <p className="mt-0.5 font-mono text-sm font-semibold text-foreground">
+                {value}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {breakdown.length > 0 && (
+        <div className="mt-3 rounded-lg border border-border bg-card">
+          <button
+            type="button"
+            onClick={() => setShowRetrieval((cur) => !cur)}
+            aria-expanded={showRetrieval}
+            className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-semibold hover:bg-muted/40"
+          >
+            <span>
+              Retrieval Breakdown — BM25, Dense, RRF &amp; Reranking ({breakdown.length})
+            </span>
+            <ChevronRight
+              aria-hidden="true"
+              className={`size-3.5 text-muted-foreground transition-transform ${
+                showRetrieval ? 'rotate-90' : ''
+              }`}
+            />
+          </button>
+
+          {showRetrieval && (
+            <div className="overflow-x-auto border-t border-border px-3 py-2.5">
+              <table className="w-full min-w-[540px] border-collapse text-left text-[11px]">
+                <thead>
+                  <tr className="border-b border-border font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                    <th className="py-1.5 pr-2">Source</th>
+                    <th className="py-1.5 pr-2">BM25</th>
+                    <th className="py-1.5 pr-2">Dense</th>
+                    <th className="py-1.5 pr-2">RRF</th>
+                    <th className="py-1.5 pr-2">Rerank</th>
+                    <th className="py-1.5">Scale</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/70">
+                  {breakdown.map((row, idx) => (
+                    <tr key={`${row.source_id}-${idx}`}>
+                      <td className="py-2 pr-2">
+                        <span className="block font-mono text-[10px] text-evidence">
+                          {row.pmid || row.source_id}
+                        </span>
+                        <span className="line-clamp-1 text-foreground">
+                          {row.title}
+                        </span>
+                      </td>
+                      <td className="py-2 pr-2 font-mono text-muted-foreground">
+                        {fmtOptScore(row.bm25_score, 2)}
+                        {row.bm25_rank ? ` (#${row.bm25_rank})` : ''}
+                      </td>
+                      <td className="py-2 pr-2 font-mono text-muted-foreground">
+                        {fmtOptScore(row.dense_score, 3)}
+                        {row.dense_rank ? ` (#${row.dense_rank})` : ''}
+                      </td>
+                      <td className="py-2 pr-2 font-mono text-muted-foreground">
+                        {fmtOptScore(row.rrf_score, 3)}
+                      </td>
+                      <td className="py-2 pr-2 font-mono font-semibold text-foreground">
+                        {fmtOptScore(row.rerank_score, 3)}
+                        {row.rerank_rank ? ` (#${row.rerank_rank})` : ''}
+                      </td>
+                      <td className="py-2 font-mono text-[10px] text-muted-foreground">
+                        {row.score_scale || response.score_scale || '—'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+
+      {(reasonCodes.length > 0 ||
+        appSources.length > 0 ||
+        provSources.length > 0 ||
+        trace.length > 0) && (
+        <div className="mt-2.5 rounded-lg border border-border bg-card">
+          <button
+            type="button"
+            onClick={() => setShowDiagnostics((cur) => !cur)}
+            aria-expanded={showDiagnostics}
+            className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-semibold hover:bg-muted/40"
+          >
+            <span>
+              Reason Codes, Applicability, Provenance &amp; Decision Trace ({reasonCodes.length} codes)
+            </span>
+            <ChevronRight
+              aria-hidden="true"
+              className={`size-3.5 text-muted-foreground transition-transform ${
+                showDiagnostics ? 'rotate-90' : ''
+              }`}
+            />
+          </button>
+
+          {showDiagnostics && (
+            <div className="space-y-4 border-t border-border p-3 text-xs">
+              {reasonCodes.length > 0 && (
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                    Reason Codes
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {reasonCodes.map((code) => (
+                      <span
+                        key={code}
+                        className="rounded-md border border-border bg-muted/60 px-2 py-0.5 font-mono text-[10px] text-foreground"
+                      >
+                        {code}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {provSources.length > 0 && (
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                    Source Provenance &amp; Applicability
+                  </p>
+                  <div className="mt-1.5 space-y-1.5">
+                    {provSources.map((prov) => {
+                      const app = appSources.find((a) => a.source_id === prov.source_id)
+                      return (
+                        <div
+                          key={prov.source_id}
+                          className="flex flex-wrap items-center justify-between gap-2 rounded border border-border bg-background/60 px-2.5 py-2 text-[11px]"
+                        >
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono font-semibold text-evidence">
+                              {prov.source_id}
+                            </span>
+                            <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px]">
+                              {prov.status}
+                            </span>
+                            <span>
+                              Year: {prov.publication_year ?? 'Unknown'}{' '}
+                              {prov.year_verified ? '(verified)' : '(unverified)'}
+                            </span>
+                            <span>· {prov.study_type || 'Unknown design'}</span>
+                            {app && (
+                              <span>
+                                · {app.population || app.legacy_tier || 'UNKNOWN'} /{' '}
+                                {app.human_subject_status || 'UNKNOWN'}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex flex-wrap gap-1 font-mono text-[10px]">
+                            {prov.is_retracted && (
+                              <span className="rounded bg-rose-500/15 px-1.5 py-0.5 text-rose-600">
+                                RETRACTED
+                              </span>
+                            )}
+                            {prov.expression_of_concern && (
+                              <span className="rounded bg-warning/15 px-1.5 py-0.5 text-warning">
+                                EXPRESSION OF CONCERN
+                              </span>
+                            )}
+                            {!prov.retraction_verified && (
+                              <span className="rounded bg-muted px-1.5 py-0.5 text-muted-foreground">
+                                Retraction unverified ({prov.retraction_source || 'none'})
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {trace.length > 0 && (
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                    Decision Trace ({trace.length} steps)
+                  </p>
+                  <ol className="mt-1.5 space-y-1">
+                    {trace.map((step, idx) => (
+                      <li
+                        key={`${step.stage}-${idx}`}
+                        className="rounded border border-border/70 bg-background/50 px-2.5 py-1.5 text-[11px]"
+                      >
+                        <span className="font-mono text-[10px] font-semibold uppercase text-evidence">
+                          {step.stage}
+                        </span>{' '}
+                        <span className="font-mono text-[10px] text-muted-foreground">
+                          [{step.outcome}]
+                        </span>{' '}
+                        <span className="text-foreground">{step.detail}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
   )
 }

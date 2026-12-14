@@ -13,9 +13,11 @@ The legacy query() method is preserved for backward compatibility.
 The new query_with_tristate() method returns an enriched response schema.
 """
 
+from backend.retrieval_adapter import UnifiedRetrievalAdapter
+from backend.telemetry import extract_gate_telemetry, format_calibration_note
 from retrieval.reranked_retrieval import retrieve_and_rerank
 from evidence.verification import verify_evidence
-from evidence.tri_state_gate import TriStateEvidenceGate, GateDecision
+from evidence.tri_state_gate import GateConfig, TriStateEvidenceGate, GateDecision
 from generation.llm import generate_grounded_answer, generate_conflict_explanation
 from citations.citation_builder import build_citations
 from evidence.claim_intelligence import analyze_claim_evidence
@@ -43,6 +45,8 @@ class MediRAGPipeline:
     Citation Builder
     """
 
+    runtime_mode = "full"
+
     def __init__(
         self,
         bm25,
@@ -56,7 +60,8 @@ class MediRAGPipeline:
         candidate_k=10,
         top_k=5,
         evidence_threshold=5.0,
-        min_evidence=2
+        min_evidence=2,
+        gate_config: GateConfig | None = None,
     ):
         # ------------------------------------------
         # Retrieval components
@@ -96,18 +101,44 @@ class MediRAGPipeline:
         self.min_evidence = min_evidence
 
         # ------------------------------------------
-        # Tri-State Evidence Gate (Stage 2)
+        # Tri-State Evidence Gate & Unified Adapter
         # ------------------------------------------
 
-        self.tri_state_gate = TriStateEvidenceGate()
+        self.tri_state_gate = TriStateEvidenceGate(config=gate_config)
+        self._last_retrieval_breakdown = []
+        self.adapter = None
+        if corpus:
+            try:
+                self.adapter = UnifiedRetrievalAdapter(
+                    corpus,
+                    mode="full",
+                    bm25_pickle=bm25,
+                    faiss_index=faiss_index,
+                    query_tokenizer=query_tokenizer,
+                    query_model=query_model,
+                    reranker_tokenizer=reranker_tokenizer,
+                    reranker_model=reranker_model,
+                    device=device,
+                )
+            except Exception:
+                self.adapter = None
 
     # ------------------------------------------------------------------
     # Private helpers
     # ------------------------------------------------------------------
 
     def _retrieve(self, question):
-        """Run hybrid retrieval + reranking and return reranked results."""
-        return retrieve_and_rerank(
+        """Run unified hybrid retrieval + reranking and capture stage breakdown."""
+        if self.adapter is not None:
+            docs, breakdown = self.adapter.retrieve_with_breakdown(
+                question,
+                candidate_k=self.candidate_k,
+                top_k=self.top_k,
+            )
+            self._last_retrieval_breakdown = breakdown
+            return docs
+
+        docs = retrieve_and_rerank(
             query=question,
             bm25=self.bm25,
             query_tokenizer=self.query_tokenizer,
@@ -120,6 +151,78 @@ class MediRAGPipeline:
             candidate_k=self.candidate_k,
             top_k=self.top_k,
         )
+        self._last_retrieval_breakdown = [
+            {
+                "source_id": str(d.get("pmid") or f"doc_{i}"),
+                "pmid": str(d.get("pmid") or ""),
+                "title": str(d.get("title") or ""),
+                "rerank_score": d.get("score"),
+                "rerank_rank": i,
+                "score_scale": str(d.get("score_scale") or "cross_encoder_logit"),
+            }
+            for i, d in enumerate(docs, start=1)
+        ]
+        return docs
+
+    def ingest_documents(
+        self,
+        records,
+        *,
+        chunk: bool = False,
+        max_words: int = 250,
+        overlap_words: int = 40,
+        deduplicate: bool = True,
+    ):
+        """Ingest additional biomedical documents into the runtime adapter cleanly."""
+        if self.adapter is None:
+            self.adapter = UnifiedRetrievalAdapter(
+                self.corpus or [],
+                mode="full",
+                bm25_pickle=self.bm25,
+                faiss_index=self.faiss_index,
+                query_tokenizer=self.query_tokenizer,
+                query_model=self.query_model,
+                reranker_tokenizer=self.reranker_tokenizer,
+                reranker_model=self.reranker_model,
+                device=self.device,
+            )
+        return self.adapter.ingest_documents(
+            records,
+            chunk=chunk,
+            max_words=max_words,
+            overlap_words=overlap_words,
+            deduplicate=deduplicate,
+        )
+
+    def search_evidence(
+        self,
+        query: str = "",
+        *,
+        method: str = "all",
+        limit: int = 20,
+        include_retracted: bool = True,
+        applicability: str | None = None,
+    ):
+        """Browse or search indexed FULL-mode documents with provenance."""
+        if self.adapter is None:
+            raise RuntimeError("No indexed corpus adapter is initialized.")
+        return self.adapter.search_evidence(
+            query,
+            method=method,
+            limit=limit,
+            include_retracted=include_retracted,
+            applicability=applicability,
+        )
+
+    def get_gate_metadata(self):
+        cfg = self.tri_state_gate.config
+        return {
+            "mode": "full",
+            "total_indexed": len(self.adapter.documents) if self.adapter else len(self.corpus or []),
+            "score_scale": self.adapter.score_scale if self.adapter else "cross_encoder_logit",
+            "require_calibrated_contract_for_high_risk": cfg.require_calibrated_contract_for_high_risk,
+            "applicability_mode": cfg.applicability_policy.mode.value,
+        }
 
     def _run_claim_analysis(self, decision, verified):
         """
@@ -246,6 +349,12 @@ class MediRAGPipeline:
 
         # Claim-level evidence intelligence (skipped on ABSTAIN, never blocks /query)
         claim_analysis = self._run_claim_analysis(decision, verified)
+        scale = self.adapter.score_scale if self.adapter is not None else "cross_encoder_logit"
+        telemetry = extract_gate_telemetry(
+            gate_result,
+            getattr(self, "_last_retrieval_breakdown", []),
+            score_scale=scale,
+        )
 
         # ------------------------------------------------------------------
         # Route based on gate decision
@@ -255,11 +364,11 @@ class MediRAGPipeline:
             # ANSWER: Grounded Qwen generation from verified evidence
             answer = generate_grounded_answer(
                 query=question,
-                
+
                 evidence_results=verified,
                 max_new_tokens=400,
             )
-            return {
+            payload = {
                 "answer": answer,
                 "citations": citations,
                 "insufficient_evidence": False,
@@ -274,6 +383,8 @@ class MediRAGPipeline:
                 "claim_analysis": claim_analysis,
                 "quarantined_count": len(quarantined),
             }
+            payload.update(telemetry)
+            return payload
 
         elif decision == GateDecision.CONFLICT:
             # CONFLICT: Neutral conflict explanation, no consensus-seeking
@@ -304,7 +415,7 @@ class MediRAGPipeline:
 
             conflicting_citations = build_citations(conflict_docs)
 
-            return {
+            payload = {
                 "answer": answer,
                 "citations": citations,
                 "insufficient_evidence": False,
@@ -319,6 +430,8 @@ class MediRAGPipeline:
                 "claim_analysis": claim_analysis,
                 "quarantined_count": len(quarantined),
             }
+            payload.update(telemetry)
+            return payload
 
         else:
             # ABSTAIN: No LLM call. Return structured abstention message.
@@ -331,14 +444,16 @@ class MediRAGPipeline:
                     f" {len(quarantined)} source(s) were excluded from consideration "
                     f"due to retraction or editorial concern flags."
                 )
+            cal_note = format_calibration_note(telemetry["reason_codes"])
 
             answer = (
                 "Insufficient reliable evidence is available to answer this question safely."
-                + quarantine_note +
+                + quarantine_note
+                + cal_note +
                 " Please consult current clinical guidelines and a qualified healthcare professional."
             )
 
-            return {
+            payload = {
                 "answer": answer,
                 "citations": [],
                 "insufficient_evidence": True,
@@ -353,6 +468,8 @@ class MediRAGPipeline:
                 "claim_analysis": claim_analysis,
                 "quarantined_count": len(quarantined),
             }
+            payload.update(telemetry)
+            return payload
 
     # ------------------------------------------------------------------
     # Legacy method — preserved for backward compatibility

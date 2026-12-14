@@ -1,0 +1,99 @@
+{
+  "dataset_name": "medisphere_synthetic_demo_corpus_v1",
+  "is_synthetic": true,
+  "clinical_disclaimer": "SYNTHETIC DEMO CORPUS ONLY — NOT REAL CLINICAL EVIDENCE. For local software demonstration and testing only; never use for patient care.",
+  "documents": [
+    {
+      "pmid": "DEMO-8001",
+      "source_id": "DEMO-8001",
+      "title": "[SYNTHETIC] SGLT2 Inhibitors in Adult Heart Failure: Empagliflozin Trial",
+      "abstract": "SYNTHETIC DEMO RECORD: Randomized controlled trial in 1200 adults with chronic heart failure showed empagliflozin SGLT2 inhibitor therapy significantly improved survival and reduced hospitalization (p < 0.01).",
+      "publication_year": 2024,
+      "study_type": "rct",
+      "human_subject_status": "HUMAN_PARTICIPANTS",
+      "is_synthetic": true
+    },
+    {
+      "pmid": "DEMO-8002",
+      "source_id": "DEMO-8002",
+      "title": "[SYNTHETIC] SGLT2 Inhibitors Empagliflozin Adult Heart Failure Meta-Analysis",
+      "abstract": "SYNTHETIC DEMO RECORD: Systematic review and meta-analysis of SGLT2 inhibitors across adult heart failure cohorts confirmed improved clinical survival outcomes (p < 0.001).",
+      "publication_year": 2023,
+      "study_type": "meta_analysis",
+      "human_subject_status": "HUMAN_PARTICIPANTS",
+      "is_synthetic": true
+    },
+    {
+      "pmid": "DEMO-8003",
+      "source_id": "DEMO-8003",
+      "title": "RETRACTED: Unverified Supplement for Adult Heart Failure",
+      "abstract": "SYNTHETIC DEMO RECORD: This article has been retracted by the editor due to fabricated outcome data.",
+      "publication_year": 2024,
+      "study_type": "rct",
+      "is_retracted": true,
+      "retraction_checked": true,
+      "retraction_verified": true,
+      "is_synthetic": true
+    },
+    {
+      "pmid": "DEMO-8004",
+      "source_id": "DEMO-8004",
+      "title": "[SYNTHETIC] Colchicine Therapy Significantly Reduced Cardiovascular Events in Chronic Coronary Disease: Trial A",
+      "abstract": "SYNTHETIC DEMO RECORD: Randomized controlled trial in 800 adult patients with chronic coronary disease found low-dose colchicine therapy demonstrated efficacy and significantly reduced recurrent cardiovascular events (p < 0.01).",
+      "publication_year": 2024,
+      "study_type": "rct",
+      "human_subject_status": "HUMAN_PARTICIPANTS",
+      "is_synthetic": true
+    },
+    {
+      "pmid": "DEMO-8005",
+      "source_id": "DEMO-8005",
+      "title": "[SYNTHETIC] Colchicine Therapy Failed to Improve Outcomes in Chronic Coronary Disease: Trial B",
+      "abstract": "SYNTHETIC DEMO RECORD: Multicenter randomized controlled trial in 950 adult patients with chronic coronary disease found low-dose colchicine therapy failed to reduce cardiovascular events and showed no clinical benefit (HR 1.04, p = 0.61).",
+      "publication_year": 2024,
+      "study_type": "rct",
+      "human_subject_status": "HUMAN_PARTICIPANTS",
+      "is_synthetic": true
+    },
+    {
+      "pmid": "DEMO-8006",
+      "source_id": "DEMO-8006",
+      "title": "[SYNTHETIC] Metformin Therapy in Adults with Type 2 Diabetes: Cohort Study",
+      "abstract": "SYNTHETIC DEMO RECORD: Prospective cohort study in adults with type 2 diabetes demonstrated sustained glycemic improvement and reduced HbA1c with metformin therapy.",
+      "publication_year": 2024,
+      "study_type": "cohort",
+      "human_subject_status": "HUMAN_PARTICIPANTS",
+      "is_synthetic": true
+    },
+    {
+      "pmid": "DEMO-8007",
+      "source_id": "DEMO-8007",
+      "title": "[SYNTHETIC] Metformin Outcomes in Adult Type 2 Diabetes: Systematic Review",
+      "abstract": "SYNTHETIC DEMO RECORD: Systematic review and meta-analysis in adult patients with type 2 diabetes confirmed improved glycemic control with first-line metformin therapy.",
+      "publication_year": 2023,
+      "study_type": "meta_analysis",
+      "human_subject_status": "HUMAN_PARTICIPANTS",
+      "is_synthetic": true
+    },
+    {
+      "pmid": "DEMO-8008",
+      "source_id": "DEMO-8008",
+      "title": "Expression of Concern: Unconfirmed Biomarker Assay in Acute Sepsis",
+      "abstract": "SYNTHETIC DEMO RECORD: Editorial expression of concern issued pending statistical verification of biomarker assay sensitivity.",
+      "publication_year": 2024,
+      "study_type": "cohort",
+      "expression_of_concern": true,
+      "is_synthetic": true
+    },
+    {
+      "pmid": "DEMO-8009",
+      "source_id": "DEMO-8009",
+      "title": "[SYNTHETIC] Preclinical Murine Study of Experimental Vasopressor Protocol in Cardiogenic Shock",
+      "abstract": "SYNTHETIC DEMO RECORD: In vivo experiment in 40 C57BL/6 mice with induced acute cardiogenic shock evaluated experimental vasopressor infusion.",
+      "publication_year": 2024,
+      "study_type": "preclinical",
+      "human_subject_status": "NO_HUMAN_SUBJECTS",
+      "is_synthetic": true
+    }
+  ]
+}

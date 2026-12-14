@@ -75,11 +75,12 @@ The core risk-aware tri-state evidence verification engine is now packaged as an
 
 ```text
 MEDISPHERE-Research/
-├── app/                     # Next.js App Router pages (/, /workspace, /evidence, /patients, /about)
-├── backend/                 # FastAPI application (app.py, main.py)
+├── app/                     # Next.js App Router pages (/, /workspace, /evidence, /patients, /evaluation, /about)
+├── backend/                 # FastAPI application (app.py, main.py, retrieval_adapter.py, evaluation_service.py, telemetry.py)
 ├── citations/               # Deterministic PubMed citation builder
 ├── components/              # Shared UI primitives
 ├── database/                # Database package placeholder
+├── demo/                    # Lightweight synthetic corpus & CPU-only DEMO pipeline
 ├── evaluation/              # Reproducible synthetic evaluation runner (delegates to medisphere_evidence.evaluation)
 ├── evidence/                # Thin compatibility wrappers preserving app imports & signatures
 ├── experiments/             # Threshold calibration scripts and recorded experiment outputs
@@ -92,17 +93,19 @@ MEDISPHERE-Research/
 │   ├── examples/
 │   └── docs/
 ├── paper/                   # Manuscript sources and compiled research paper artifacts
-├── patient_data/            # patient_repository.py (no patients.db included)
+├── patient_data/            # patient_repository.py & seed_synthetic_patients.py (no patients.db tracked)
 ├── preprocess/              # Benchmark dataset splitting helper
 ├── public/                  # Static icons and placeholder assets
-├── reranking/               # MedCPT cross-encoder reranking
+├── reranking/               # MedCPT cross-encoder reranking compatibility wrapper
 ├── retrieval/               # BM25, MedCPT dense retrieval, RRF, and loaders
-├── src/                     # Frontend workspace UI, API client, types, and synthetic demo fixtures
-├── tests/                   # Unit, regression, API, and frontend Claim Intelligence tests
-├── config.py                # Model IDs, retrieval counts, and artifact paths
+├── scripts/                 # Cross-platform utility scripts (start_demo.py)
+├── src/                     # Frontend workspace UI, evidence library, evaluation dashboard, API client, and types
+├── tests/                   # Unit, regression, DEMO, backend integration, and frontend component tests
+├── config.py                # Model IDs, runtime mode resolution, retrieval counts, and artifact paths
 ├── enrich_pubmed_metadata.py# Offline/NCBI eSummary metadata cache enrichment CLI
-├── pipeline.py              # Central MediRAGPipeline orchestration
-├── requirements.txt         # Python dependencies
+├── pipeline.py              # Central MediRAGPipeline orchestration (FULL mode)
+├── requirements-demo.txt    # Lightweight CPU-only dependencies for DEMO mode & tests
+├── requirements.txt         # Full ML + backend dependencies (including PyTorch, Transformers, FAISS)
 ├── package.json             # Frontend dependencies
 └── .env.example             # Environment variable placeholders
 ```
@@ -128,82 +131,144 @@ Large datasets, generated indexes, and model weights are excluded from Git track
 
 ---
 
-## 7. Installation & Configuration
+## 7. Quick-Start Guide for Teammates (Clean Clone)
 
-### Python Environment
+### 7.1 Prerequisites
+
+- **Python** >= 3.10 (3.11 recommended)
+- **Node.js** >= 20 and **pnpm** (recommended, matches `pnpm-lock.yaml`) or **npm**
+- Git
+
+### 7.2 Installation
+
+Create a virtual environment and install either the lightweight **DEMO** dependencies (fast, CPU-only, works on Windows/macOS/Linux without CUDA or ML downloads) or the **FULL** ML stack:
 
 ```powershell
+# Python environment
 python -m venv .venv
-.\.venv\Scripts\activate
-pip install -r requirements.txt
+.\.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+
+# Lightweight DEMO mode + toolkit + test suite (recommended for clean clones)
+pip install -r requirements-demo.txt
+
+# OR Full ML stack (CUDA PyTorch + Transformers + FAISS + MedCPT)
+# pip install -r requirements.txt
 ```
 
-### Frontend Environment
+Install frontend packages:
 
 ```powershell
-npm install
-# or, if using a clean pnpm workspace without package-lock.json:
-# pnpm install
+pnpm install --frozen-lockfile
+# or with npm if pnpm is not installed:
+# npm install
 ```
 
-### Environment Variables
+### 7.3 Environment Configuration
 
-Copy `.env.example` to `.env.local` and adjust if your backend runs on a non-default port:
+Copy `.env.example` to `.env.local` in the repository root and keep the safe `demo` defaults unless running `full` mode:
 
 ```env
 NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+MEDISPHERE_MODE=demo
+MEDISPHERE_SEED_DEMO_PATIENTS=true
+MEDISPHERE_ENABLE_LLM=false
 ```
 
----
+### 7.4 One-Command DEMO Startup (Cross-Platform)
 
-## 8. Running the Application
-
-Running the full interactive system requires three local processes:
-
-1. **Local `llama.cpp` Server** (`http://127.0.0.1:8080`, configured in `generation/llm.py`):
-   ```powershell
-   llama-server -m <path-to-qwen2.5-7b-instruct.gguf> --host 127.0.0.1 --port 8080 -ngl <gpu-layers>
-   ```
-2. **FastAPI Backend** (`http://127.0.0.1:8000`, requires `data/pubmed_corpus/pubmed_abstracts_final.json` and `artifacts/`):
-   ```powershell
-   .\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
-   ```
-3. **Next.js Frontend** (`http://localhost:3000`):
-   ```powershell
-   npm run dev
-   ```
-
-Key API endpoints:
-- `GET /health` — Backend health check
-- `GET /gate-info` — Tri-state evidence gate configuration summary
-- `POST /query` — Run retrieval, tri-state gate, grounded/conflict/abstain response, and Claim Intelligence
-- `GET /patients`, `GET /patients/{patient_id}` — Optional patient context lookup (returns `[]` when no `patients.db` is present)
-
----
-
-## 9. Running Tests & Evaluation
-
-The unit, regression, API, and frontend component tests run **without** requiring the corpus, FAISS/BM25 indexes, GPU, or a live `llama.cpp` server (using synthetic fixtures and mocked extraction):
+A lightweight stdlib launcher starts both the FastAPI backend (`MEDISPHERE_MODE=demo`) and the Next.js dev frontend cleanly:
 
 ```powershell
-# Standalone toolkit unit & integration tests (can run in an isolated venv with zero ML deps)
-python -m unittest discover -s medisphere-evidence\tests -v
+# Preflight check only
+.\.venv\Scripts\python.exe scripts/start_demo.py --check
 
-# Backend & Evidence Gate test suite
-.\.venv\Scripts\python.exe -m pytest tests -v
+# Launch backend (:8000) + frontend (:3000)
+.\.venv\Scripts\python.exe scripts/start_demo.py
+```
+
+Open `http://127.0.0.1:3000` (or `http://localhost:3000`) and explore `/workspace`, `/evidence`, `/patients`, `/evaluation`, and `/about`.
+
+### 7.5 Manual Backend & Frontend Startup
+
+#### Backend (`FastAPI`, port `8000`)
+
+```powershell
+# DEMO mode (default on clean clone)
+$env:MEDISPHERE_MODE="demo"       # bash/zsh: export MEDISPHERE_MODE=demo
+.\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+
+# FULL mode (requires local corpus, BM25/FAISS indexes, MedCPT weights & llama.cpp server)
+$env:MEDISPHERE_MODE="full"
+.\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+```
+
+#### Frontend (`Next.js`, port `3000`)
+
+```powershell
+pnpm dev
+# Or production build & serve:
+pnpm run build
+pnpm start
+```
+
+### 7.6 Understanding `DEMO` Mode vs. `FULL` Mode
+
+- **`DEMO` mode (`MEDISPHERE_MODE=demo`)**:
+  - Uses only the included synthetic corpus at `demo/synthetic_biomedical_corpus.json` (`9` synthetic records) and deterministically seeds 3 synthetic patients (`MRG-1042`, `MRG-2087`, `MRG-3119`) into SQLite (`patient_data/patients.db`, gitignored) when `MEDISPHERE_SEED_DEMO_PATIENTS=true`.
+  - Runs pure-Python `BM25Retriever`, `TfidfDenseEncoder`, `DenseRetriever`, `HybridRetriever` (RRF), `LexicalOverlapReranker`, and the `TriStateEvidenceGate` from `medisphere-evidence` — no PubMed corpus, FAISS, PyTorch, MedCPT, or `llama.cpp` required.
+  - Supports in-memory biomedical document ingestion (`POST /ingest` on `/evidence`), live retrieval telemetry & reason codes on `/workspace`, synthetic benchmark inspection/execution on `/evaluation`, and demo presets:
+    - `ANSWER`: `SGLT2 inhibitors empagliflozin adult heart failure`
+    - `CONFLICT`: `colchicine therapy adult chronic coronary disease`
+    - `ABSTAIN`: `Emergency vasopressor dosing protocol acute cardiogenic shock`
+- **`FULL` mode (`MEDISPHERE_MODE=full`)**:
+  - Requires `data/pubmed_corpus/pubmed_abstracts_final.json`, `artifacts/bm25_index.pkl`, `artifacts/faiss_index.bin`, Hugging Face `ncbi/MedCPT-*` weights (`torch` + `transformers` + `faiss`), and a running `llama-server` (`Qwen2.5-7B-Instruct` GGUF at `http://127.0.0.1:8080`).
+  - If any required artifact is missing, `backend/app.py` fails fast with `FileNotFoundError` listing the exact missing paths and recommending `MEDISPHERE_MODE=demo`.
+
+### 7.7 API Endpoints
+
+- `GET /health` — Backend readiness status
+- `GET /gate-info` — Tri-state gate configuration, risk levels, and active `runtime` (`mode`, `total_indexed`, `corpus_source`)
+- `POST /query` — Run retrieval, tri-state gate (`ANSWER` / `CONFLICT` / `ABSTAIN`), citations, Claim Intelligence, and retrieval/eligibility telemetry
+- `GET /evidence` — Search/filter indexed corpus (`q`, `method`, `applicability`, `include_retracted`)
+- `POST /ingest` — Validate, optionally chunk, and index biomedical documents in memory for the current session
+- `GET /evaluation` — Inspect synthetic benchmarks, pooled human relevance assessments (`Batch 5`), and recorded pilot experiments
+- `POST /evaluation/run` — Run `synthetic_benchmark` or `synthetic_retrieval` safely on demand
+- `GET /patients`, `GET /patients/{patient_id}` — Lookup synthetic patient context (returns `[]` / `404` safely if no DB exists)
+
+### 7.8 Troubleshooting
+
+- **CUDA `torch` error on `pip install -r requirements.txt`**: On CPU-only/macOS machines or for DEMO work, install `pip install -r requirements-demo.txt` instead (or install PyTorch from the matching `--extra-index-url`).
+- **Missing `patients.db`**: In `DEMO` mode with `MEDISPHERE_SEED_DEMO_PATIENTS=true`, the DB seeds automatically on startup; you can also run `python -m patient_data.seed_synthetic_patients`.
+- **Frontend cannot reach backend (`127.0.0.1:8000`)**: Confirm `NEXT_PUBLIC_API_URL` in `.env.local` matches the backend host/port (note Next.js bakes `NEXT_PUBLIC_*` at `next build` time for production `next start`) and that port `8000` is free.
+- **Standalone toolkit check**: Verify zero-dependency `medisphere-evidence` independence via `python -m pytest medisphere-evidence/tests -q`.
+
+> **Synthetic-Data & Non-Clinical Research Disclaimer**: Both `DEMO` mode corpus records/patients and `Evaluation` synthetic benchmarks are artificial research fixtures. MEDISPHERE is an experimental B.Tech/research prototype and must **never** be used for medical diagnosis, treatment, or clinical decision-making.
+
+---
+
+## 8. Running Tests & Evaluation
+
+The unit, regression, DEMO, API, and frontend component tests run **without** requiring the PubMed corpus, FAISS/BM25 indexes, GPU, or a live `llama.cpp` server (using synthetic fixtures and mocked extraction):
+
+```powershell
+# Standalone toolkit unit & integration tests (zero-dependency core)
+.\.venv\Scripts\python.exe -m pytest medisphere-evidence/tests -q
+
+# Backend, DEMO mode, & Stage 3 integration test suite
+.\.venv\Scripts\python.exe -m pytest tests -q
 
 # Synthetic evaluation framework
-.\.venv\Scripts\python.exe evaluation\eval_framework.py
+.\.venv\Scripts\python.exe evaluation/eval_framework.py
 
-# Frontend TypeScript check, Claim Intelligence render test, and production build
-npx tsc --noEmit
-node --test tests\test_claim_panel_render.mjs
-npm run build
+# Frontend component tests, TypeScript check, and production build
+node --test tests/test_claim_panel_render.mjs
+pnpm exec tsc --noEmit
+pnpm run build
 ```
 
 ---
 
-## 10. Known Limitations
+## 9. Known Limitations
 
 - **Not clinically validated**: All thresholds (`DEFAULT_RISK_THRESHOLDS`), risk-classifier patterns, and validity weights are uncalibrated prototype defaults. Automated tests verify software behavior on synthetic or mocked inputs, not clinical accuracy.
 - **Incomplete retraction coverage**: NCBI eSummary `pubtype` covers confirmed retractions only when online enrichment has been run; full PubMed XML `CommentsCorrections` parsing and Retraction Watch synchronization are not implemented.
@@ -213,6 +278,6 @@ npm run build
 
 ---
 
-## 11. License
+## 10. License
 
 See [LICENSE](LICENSE). Upstream datasets, MedCPT models, and Qwen2.5 weights remain governed by their respective licenses.

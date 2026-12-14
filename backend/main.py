@@ -12,14 +12,14 @@ Endpoints:
 Response schema is backward-compatible: all new fields are Optional with defaults.
 """
 
-from typing import List, Optional, Union
+from typing import Any, Dict, List, Optional, Union
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from fastapi.middleware.cors import CORSMiddleware
 
-from pipeline import MediRAGPipeline
-
+from backend.evaluation_service import get_evaluation_reports, run_safe_evaluation
+from medisphere_evidence.schemas import _sanitize_json_value
 from patient_data.patient_repository import (
     get_all_patients,
     get_patient,
@@ -109,13 +109,26 @@ class ClaimAnalysisModel(BaseModel):
     extraction_status: List[ClaimExtractionStatusModel] = Field(default_factory=list)
 
 
+class IngestRequest(BaseModel):
+    documents: List[Dict[str, Any]] = Field(default_factory=list)
+    chunk: bool = False
+    max_words: int = 250
+    overlap_words: int = 40
+    deduplicate: bool = True
+
+
+class EvaluationRunRequest(BaseModel):
+    kind: str = "synthetic_benchmark"
+    include_ablations: bool = True
+
+
 class QueryResponse(BaseModel):
     # --- Legacy fields (always present) ---
     answer: str
     citations: List[CitationModel] = Field(default_factory=list)
     insufficient_evidence: bool = False
 
-    # --- Tri-State Gate fields (new, optional for backward compat) ---
+    # --- Tri-State Gate fields (optional for backward compat) ---
     gate_state: Optional[str] = None           # "ANSWER" | "CONFLICT" | "ABSTAIN"
     risk_level: Optional[str] = None           # "HIGH" | "MEDIUM" | "LOW"
     evidence_sufficiency: Optional[str] = None # Human-readable gate reason
@@ -127,12 +140,23 @@ class QueryResponse(BaseModel):
     quarantined_count: Optional[int] = None
     claim_analysis: Optional[ClaimAnalysisModel] = None
 
+    # --- Stage 3 Toolkit Telemetry fields (optional, JSON-safe) ---
+    reason_codes: Optional[List[str]] = None
+    eligibility_counts: Optional[Dict[str, int]] = None
+    eligibility_records: Optional[List[Dict[str, Any]]] = None
+    uncertainty: Optional[Dict[str, Any]] = None
+    decision_trace: Optional[List[Dict[str, Any]]] = None
+    retrieval_breakdown: Optional[List[Dict[str, Any]]] = None
+    score_scale: Optional[str] = None
+    applicability: Optional[Dict[str, Any]] = None
+    provenance: Optional[Dict[str, Any]] = None
+
 
 # ------------------------------------------------------------------
 # App factory
 # ------------------------------------------------------------------
 
-def create_app(pipeline: MediRAGPipeline):
+def create_app(pipeline: Any):
     app = FastAPI(
         title="MediSphere API",
         description=(
@@ -176,7 +200,7 @@ def create_app(pipeline: MediRAGPipeline):
     @app.get("/gate-info")
     def gate_info():
         """Return metadata about the active evidence gate."""
-        return {
+        info: Dict[str, Any] = {
             "gate": "tri-state",
             "version": "2.0",
             "risk_levels": ["HIGH", "MEDIUM", "LOW"],
@@ -186,6 +210,102 @@ def create_app(pipeline: MediRAGPipeline):
                 "Thresholds are configurable and have not been clinically validated."
             ),
         }
+        if hasattr(pipeline, "get_gate_metadata"):
+            try:
+                info["runtime"] = _sanitize_json_value(pipeline.get_gate_metadata())
+            except Exception:
+                pass
+        return info
+
+    @app.get("/evidence")
+    def list_evidence(
+        q: str = "",
+        method: str = "all",
+        limit: int = 20,
+        include_retracted: bool = True,
+        applicability: Optional[str] = None,
+    ):
+        """Search or browse actual indexed biomedical evidence records."""
+        if not hasattr(pipeline, "search_evidence"):
+            raise HTTPException(
+                status_code=501,
+                detail="Live evidence search is not supported by the active pipeline.",
+            )
+        try:
+            res = pipeline.search_evidence(
+                query=q,
+                method=method,
+                limit=limit,
+                include_retracted=include_retracted,
+                applicability=applicability,
+            )
+            return _sanitize_json_value(res)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        except Exception:
+            return JSONResponse(
+                status_code=500,
+                content={"detail": "An internal error occurred while searching evidence."},
+            )
+
+    @app.post("/ingest")
+    def ingest_evidence_documents(request: IngestRequest):
+        """Preprocess, optionally chunk, and index biomedical documents at runtime."""
+        if not request.documents:
+            raise HTTPException(
+                status_code=400,
+                detail="'documents' must contain at least one biomedical record.",
+            )
+        if not hasattr(pipeline, "ingest_documents"):
+            raise HTTPException(
+                status_code=501,
+                detail="Document ingestion is not supported by the active pipeline.",
+            )
+        try:
+            res = pipeline.ingest_documents(
+                request.documents,
+                chunk=request.chunk,
+                max_words=request.max_words,
+                overlap_words=request.overlap_words,
+                deduplicate=request.deduplicate,
+            )
+            return _sanitize_json_value(res)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        except Exception:
+            return JSONResponse(
+                status_code=500,
+                content={"detail": "An internal error occurred during document ingestion."},
+            )
+
+    @app.get("/evaluation")
+    def list_evaluation_reports():
+        """Return available evaluation reports cleanly separating synthetic and human benchmarks."""
+        try:
+            return get_evaluation_reports()
+        except Exception:
+            return JSONResponse(
+                status_code=500,
+                content={"detail": "Unable to load evaluation reports cleanly."},
+            )
+
+    @app.post("/evaluation/run")
+    def run_evaluation(request: EvaluationRunRequest):
+        """Run a safe, bounded, in-memory deterministic synthetic evaluation."""
+        try:
+            return run_safe_evaluation(
+                kind=request.kind,
+                include_ablations=request.include_ablations,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except Exception:
+            return JSONResponse(
+                status_code=500,
+                content={"detail": "An internal error occurred while running synthetic evaluation."},
+            )
 
     @app.get("/patients")
     def list_patients(search: str = ""):
@@ -234,10 +354,11 @@ def create_app(pipeline: MediRAGPipeline):
             )
 
         # Validate and return through Pydantic model
+        safe_payload = _sanitize_json_value(raw)
         try:
-            return QueryResponse(**raw)
+            return QueryResponse(**safe_payload)
         except Exception:
-            safe_raw = dict(raw)
+            safe_raw = dict(safe_payload)
             safe_raw["claim_analysis"] = {
                 "status": "failed",
                 "reason": "Claim analysis output could not be validated.",

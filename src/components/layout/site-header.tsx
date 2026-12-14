@@ -9,6 +9,7 @@ const links = [
   { href: '/workspace', label: 'Clinical Workspace' },
   { href: '/evidence', label: 'Evidence Library' },
   { href: '/patients', label: 'Patient Lookup' },
+  { href: '/evaluation', label: 'Evaluation' },
   { href: '/about', label: 'About' },
 ]
 
